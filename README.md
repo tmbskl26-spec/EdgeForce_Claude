@@ -30,10 +30,38 @@ profitable, automatable edge type, not just classic same-contract arbitrage.
 - `src/lib/contractSignature.ts` — structured numeric-threshold extraction
   (asset, direction, threshold, unit) plus a text-similarity fallback, used to
   decide whether two quotes from different venues are the same contract.
+- `src/lib/categoryClassifier.ts` — keyword classifier used to route a
+  contract into the numeric-equivalence path or the text-similarity fallback.
+- `src/lib/providers/` — public-feed fetchers for Kalshi and Polymarket,
+  each with its normalization logic exported separately so it's testable
+  without a network call. **Known limitation:** both feeds only give a
+  YES-side quote; neither provides a genuine two-sided NO order book, so
+  `noAsk` is left undefined rather than approximated. `singleVenueOverround`
+  will not fire on this data until a real order-book (CLOB-level) feed is
+  added.
+- `src/lib/runner.ts` — wires both feeds into every strategy that can run
+  fully automatically (everything except #3, which needs a caller-supplied
+  assertion — see `logicalConsistency.ts`).
+- `src/cli.ts` — `npm run scan` runs it: fetches both feeds, runs every
+  automatic strategy, prints the report as JSON.
 - `src/lib/strategies/` — one file per detection method (see `BACKLOG.md` for
   the full ranked list and status of each).
 - `tests/` — one test file per `src/lib` module.
 
+## Running it
+
+```
+npm install
+npm run scan            # fetch both feeds live and print opportunities
+npm run scan -- --fee=0.02   # override the flat taker-fee assumption
+npm run verify           # typecheck + full test suite, no network needed
+```
+
+Everything `npm run scan` prints is `status: 'candidate'` — detect-and-alert
+only. See each strategy module's header comment for exactly what it does
+and doesn't verify before you act on anything it surfaces.
+
 ## Status
 
-Early scaffold. See `BACKLOG.md` for what's built, what's next, and why.
+4 of 7 backlog strategies built and tested, wired to live public feeds.
+See `BACKLOG.md` for what's built, what's next, and why.

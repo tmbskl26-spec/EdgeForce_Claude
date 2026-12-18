@@ -14,7 +14,7 @@ const signatureUrl=toDataUrl(transpile(
 let strategySource=read('../src/lib/strategies/calendarTermStructure.ts');
 strategySource=strategySource
  .replace("import type {ContractQuote,Opportunity} from '../types';\n","")
- .replace("from '../contractSignature'","from '"+signatureUrl+"'");
+ .replace("from '../contractSignature.ts'","from '"+signatureUrl+"'");
 
 const {evaluateCalendarPair,scanCalendarTermStructure}=await import(toDataUrl(transpile(strategySource)));
 

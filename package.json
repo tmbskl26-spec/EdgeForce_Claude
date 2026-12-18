@@ -10,9 +10,11 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
+    "scan": "node --experimental-strip-types src/cli.ts",
     "verify": "npm run typecheck && npm run test"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "typescript": "^5.6.3"
   }
 }

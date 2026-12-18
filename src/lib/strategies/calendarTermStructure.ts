@@ -23,7 +23,7 @@
 // (but related) contracts, not asserting they're the same bet.
 
 import type {ContractQuote,Opportunity} from '../types';
-import {extractNumericSignature} from '../contractSignature';
+import {extractNumericSignature} from '../contractSignature.ts';
 
 function impliedProbability(quote:ContractQuote):number|undefined{
  if(quote.yesAsk!==undefined&&quote.yesBid!==undefined)return (quote.yesAsk+quote.yesBid)/2;

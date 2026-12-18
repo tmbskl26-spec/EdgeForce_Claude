@@ -14,7 +14,7 @@
 // liquidity/volume are carried through on the quote so a caller can filter.
 
 import type {ContractQuote,FeeModel,Opportunity} from '../types';
-import {equivalentContractPair} from '../contractSignature';
+import {equivalentContractPair} from '../contractSignature.ts';
 
 function impliedNoAsk(quote:ContractQuote):number|undefined{
  if(quote.noAsk!==undefined)return quote.noAsk;

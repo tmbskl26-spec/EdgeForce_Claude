@@ -16,7 +16,7 @@ const signatureUrl=toDataUrl(transpile(
 let strategySource=read('../src/lib/strategies/crossVenueArbitrage.ts');
 strategySource=strategySource
  .replace("import type {ContractQuote,FeeModel,Opportunity} from '../types';\n","")
- .replace("from '../contractSignature'","from '"+signatureUrl+"'");
+ .replace("from '../contractSignature.ts'","from '"+signatureUrl+"'");
 
 const {evaluateCrossVenuePair,scanCrossVenueArbitrage}=await import(toDataUrl(transpile(strategySource)));
 

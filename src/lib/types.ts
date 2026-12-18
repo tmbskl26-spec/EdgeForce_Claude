@@ -1,0 +1,47 @@
+// Shared types for every venue and strategy module in this repo.
+//
+// analyticsOnly/executionEnabled are not decoration: every quote and every
+// opportunity this scanner produces carries them, and they are always
+// `true`/`false` respectively. Nothing in this repo places an order.
+
+export type Venue=string;
+
+export type MarketCategory=
+ |'SPORTS'|'POLITICS'|'ECONOMICS'|'CRYPTO'|'WEATHER'|'TECH'
+ |'ENTERTAINMENT'|'GEOPOLITICS'|'SCIENCE'|'LEGAL'|'FINANCE'|'OTHER';
+
+export type ContractQuote={
+ id:string;
+ venue:Venue;
+ category:MarketCategory;
+ title:string;
+ /** Probability (0..1) a resolved-YES holder could sell at right now. */
+ yesBid?:number;
+ /** Probability (0..1) it costs to buy YES right now. */
+ yesAsk?:number;
+ /** Probability (0..1) it costs to buy NO right now, if quoted directly. */
+ noAsk?:number;
+ volume?:number;
+ liquidity?:number;
+ expiresAt?:string;
+ analyticsOnly:true;
+ executionEnabled:false;
+};
+
+export type FeeModel={
+ /** Flat taker fee rate applied to each leg's notional (e.g. 0.01 = 1%). */
+ takerFeeRate:number;
+};
+
+export type OpportunityStatus='candidate'|'requires_manual_verification'|'rejected';
+
+export type Opportunity={
+ strategy:string;
+ status:OpportunityStatus;
+ legs:ContractQuote[];
+ /** Expected profit per $1 of notional, after fees, before confirming equivalence/depth. */
+ estimatedProfitPerDollar?:number;
+ reason:string;
+ analyticsOnly:true;
+ executionEnabled:false;
+};

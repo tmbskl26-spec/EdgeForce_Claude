@@ -14,11 +14,12 @@ spread regardless of outcome. The entire difficulty is contract-equivalence
 math itself, which is one line. Lowest risk, most mechanical, built first.
 `src/lib/strategies/crossVenueArbitrage.ts`.
 
-## 2. Single-venue overround/underround scalping
+## 2. Single-venue overround/underround scalping — **BUILT**
 Within one venue's own order book, YES-ask + NO-ask summing to meaningfully
 less than 1 (after fees) is a standalone arbitrage with no cross-venue
 matching risk at all — pure order-book math. Lower edge size than #1 usually,
-but zero contract-equivalence risk. Not yet built.
+but zero contract-equivalence risk.
+`src/lib/strategies/singleVenueOverround.ts`.
 
 ## 3. Logical/combinatorial consistency violations
 Related markets within or across venues that are logically constrained
@@ -31,13 +32,17 @@ exclusion, union bounds) per category — harder to generalize than #1/#2 but
 structurally very similar to the numeric-signature work already done for
 threshold markets. Not yet built.
 
-## 4. Calendar/resolution-date term-structure arbitrage
+## 4. Calendar/resolution-date term-structure arbitrage — **BUILT**
 The same question at different horizons (e.g. "BTC above $100k by Dec 31"
 vs. "by Jan 31") has a monotonic probability relationship — the later date
-can never be priced lower than the earlier one. Violations are detectable
-with the same numeric-signature extraction as #1, just comparing expiry
-instead of requiring it to match. Natural extension of `contractSignature.ts`.
-Not yet built.
+can never be priced lower than the earlier one, since the later contract's
+resolving event is a superset of the earlier one's. Built on the same
+numeric-signature extraction as #1, comparing expiry instead of requiring it
+to match; RANGE contracts are excluded since they aren't monotonic in time.
+Works within one venue or across two — unlike #1, it doesn't need
+`equivalentContractPair`'s cross-venue equivalence check, since it's
+explicitly comparing two *different* (but logically related) contracts.
+`src/lib/strategies/calendarTermStructure.ts`.
 
 ## 5. Stale-quote / latency reaction edges
 Thin-liquidity markets whose quote lags a fast-moving *public* information
@@ -63,6 +68,9 @@ be built with explicit, conservative guardrails once 1–4 are mature.
 
 ---
 
-**Current status:** #1 built with tests. Next up: #2 (single-venue
-overround), since it shares no contract-matching risk with #1 and is the
-fastest path to a second genuinely independent, low-risk strategy.
+**Current status:** #1, #2 and #4 built with tests (26 passing). Next up:
+#3 (logical/combinatorial consistency violations), since it reuses the same
+numeric-signature infrastructure as #1/#4 but needs a small per-category
+ontology of known logical relationships (implication, mutual exclusion,
+union bounds) before it can be built safely — scoping that ontology is the
+next piece of work, not a quick follow-on.

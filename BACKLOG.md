@@ -21,16 +21,23 @@ matching risk at all — pure order-book math. Lower edge size than #1 usually,
 but zero contract-equivalence risk.
 `src/lib/strategies/singleVenueOverround.ts`.
 
-## 3. Logical/combinatorial consistency violations
+## 3. Logical/combinatorial consistency violations — **BUILT**
 Related markets within or across venues that are logically constrained
 relative to each other (e.g. "wins the primary" must have probability >=
-"wins the general" when nomination is required; "rate cut in December" and
-"rate cut in January" bound "rate cut by end of January") sometimes get
-priced inconsistently because they're traded as separate markets. Requires a
-small ontology of known logical relationships (implication, mutual
-exclusion, union bounds) per category — harder to generalize than #1/#2 but
-structurally very similar to the numeric-signature work already done for
-threshold markets. Not yet built.
+"wins the general" when nomination is required; a field of candidates'
+win-probabilities must sum to ~1) sometimes get priced inconsistently
+because they're traded as separate markets. Deliberately does NOT try to
+auto-detect which contracts are related — that's an entity-resolution
+problem title text can't answer reliably, and getting it wrong manufactures
+fake opportunities (a missed candidate makes a real field look
+underpriced). Instead it takes the relationship as an explicit,
+caller-supplied assertion (which two contracts, which bound, why it holds)
+and only checks whether quoted prices actually respect it; every result's
+`reason` says plainly that the asserted relationship itself still needs
+independent confirmation.
+`src/lib/strategies/logicalConsistency.ts` — implication bound
+(`evaluateImplicationBound`) plus exhaustive mutually-exclusive group
+under/overround (`evaluateExhaustiveGroupUnderround`/`Overround`).
 
 ## 4. Calendar/resolution-date term-structure arbitrage — **BUILT**
 The same question at different horizons (e.g. "BTC above $100k by Dec 31"
@@ -68,9 +75,10 @@ be built with explicit, conservative guardrails once 1–4 are mature.
 
 ---
 
-**Current status:** #1, #2 and #4 built with tests (26 passing). Next up:
-#3 (logical/combinatorial consistency violations), since it reuses the same
-numeric-signature infrastructure as #1/#4 but needs a small per-category
-ontology of known logical relationships (implication, mutual exclusion,
-union bounds) before it can be built safely — scoping that ontology is the
-next piece of work, not a quick follow-on.
+**Current status:** #1, #2, #3 and #4 built with tests (33 passing). That's
+every mechanical, caller-verifiable arbitrage/consistency strategy in the
+backlog. Remaining items (#5 latency edges, #6 maker rebates, #7 settlement
+divergence) are each a materially bigger lift — real-time data
+infrastructure, a different risk profile, or explicit dispute-handling
+guardrails — rather than a natural extension of what's built, so the next
+piece of work is scoping one of those properly, not a quick follow-on.

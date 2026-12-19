@@ -75,6 +75,10 @@ export type KalshiEventsFetchResult=
 
 export async function fetchKalshiEvents(baseUrl=process.env.KALSHI_API_BASE_URL||'https://api.elections.kalshi.com/trade-api/v2'):Promise<KalshiEventsFetchResult>{
  try{
+  // A live run on 2026-12-19 hit exactly 2000 rows (200/page * the old
+  // maxPages=10 default) on both venues at once — a strong sign that was
+  // the safety-bound cutting the pagination off, not real end-of-data, so
+  // the default is raised well above what's been observed live so far.
   const rows=await paginateKalshiEvents(async cursor=>{
    const controller=new AbortController();
    const timer=setTimeout(()=>controller.abort(),8000);
@@ -89,7 +93,7 @@ export async function fetchKalshiEvents(baseUrl=process.env.KALSHI_API_BASE_URL|
    }finally{
     clearTimeout(timer);
    }
-  });
+  },30);
   return {ok:true,events:normalizeKalshiEvents({events:rows})};
  }catch(error){
   return {ok:false,events:[],error:error instanceof Error?error.message:'Kalshi events request failed'};

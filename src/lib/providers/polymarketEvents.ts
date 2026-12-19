@@ -70,6 +70,10 @@ export async function fetchPolymarketEvents(
  pageSize=100
 ):Promise<PolymarketEventsFetchResult>{
  try{
+  // Same observation as kalshiEvents.ts: a live run on 2026-12-19 hit
+  // exactly 2000 rows (100/page * the old maxPages=20 default) on both
+  // venues at once, a strong sign of safety-bound truncation rather than
+  // real end-of-data — raised well above what's been observed live so far.
   const rows=await paginatePolymarketEvents(async(offset,limit)=>{
    const controller=new AbortController();
    const timer=setTimeout(()=>controller.abort(),8000);
@@ -84,7 +88,7 @@ export async function fetchPolymarketEvents(
    }finally{
     clearTimeout(timer);
    }
-  },pageSize);
+  },pageSize,60);
   return {ok:true,events:normalizePolymarketEvents(rows)};
  }catch(error){
   return {ok:false,events:[],error:error instanceof Error?error.message:'Polymarket events request failed'};

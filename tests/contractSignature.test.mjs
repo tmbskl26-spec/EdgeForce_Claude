@@ -103,3 +103,40 @@ test('extracts a narrow political vote-share subject when explicitly phrased',()
  const sig=extractNumericSignature('Will Jane Smith win with above 50% of the vote?','POLITICS');
  assert.equal(sig.asset,'JANE_SMITH');assert.equal(sig.direction,'ABOVE');assert.equal(sig.threshold,50);assert.equal(sig.unit,'PERCENT');
 });
+
+test('extracts a player-prop signature from prose and Kalshi-joined title styles',()=>{
+ const prose=extractNumericSignature('LeBron James Over 7.5 Rebounds',"SPORTS");
+ assert.equal(prose.asset,'LEBRON_JAMES_REBOUNDS');assert.equal(prose.direction,'ABOVE');assert.equal(prose.threshold,7.5);assert.equal(prose.unit,'COUNT');
+
+ const joined=extractNumericSignature('LeBron James rebounds — 8 or more — Yes','SPORTS');
+ assert.equal(joined.asset,'LEBRON_JAMES_REBOUNDS');assert.equal(joined.direction,'ABOVE');assert.equal(joined.threshold,8);
+
+ const under=extractNumericSignature('Nikola Jokic Under 10.5 Assists','SPORTS');
+ assert.equal(under.asset,'NIKOLA_JOKIC_ASSISTS');assert.equal(under.direction,'BELOW');assert.equal(under.threshold,10.5);
+});
+
+test('rejects the classic player-prop false positive: same words, different line',()=>{
+ const a=quote('Kalshi','SPORTS','LeBron James Over 7.5 Rebounds','2026-12-25');
+ const b=quote('Polymarket','SPORTS','LeBron James Over 8.5 Rebounds','2026-12-25');
+ const result=equivalentContractPair(a,b);
+ assert.equal(result.equivalent,false);
+ assert.match(result.reason,/numeric threshold mismatch/);
+ assert.ok(titleSimilarity(a.title,b.title)>=.78);
+});
+
+test('accepts matching player-prop lines across venues and rejects different players or stats',()=>{
+ const a=quote('Kalshi','SPORTS','LeBron James Over 7.5 Rebounds','2026-12-25');
+ const b=quote('Polymarket','SPORTS','LeBron James rebounds — 7.5 or more — Yes','2026-12-25');
+ assert.equal(equivalentContractPair(a,b).equivalent,true);
+
+ const differentPlayer=quote('Polymarket','SPORTS','Nikola Jokic Over 7.5 Rebounds','2026-12-25');
+ assert.equal(equivalentContractPair(a,differentPlayer).equivalent,false);
+
+ const differentStat=quote('Polymarket','SPORTS','LeBron James Over 7.5 Assists','2026-12-25');
+ assert.equal(equivalentContractPair(a,differentStat).equivalent,false);
+});
+
+test('player-prop titles with no stat keyword or no leading name fall back to null (text-similarity-safe)',()=>{
+ assert.equal(extractNumericSignature('Will the Lakers beat the Celtics tonight?','SPORTS'),null);
+ assert.equal(extractNumericSignature('Over 7.5 Rebounds for LeBron James','SPORTS'),null);
+});

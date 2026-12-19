@@ -32,13 +32,25 @@ profitable, automatable edge type, not just classic same-contract arbitrage.
   decide whether two quotes from different venues are the same contract.
 - `src/lib/categoryClassifier.ts` — keyword classifier used to route a
   contract into the numeric-equivalence path or the text-similarity fallback.
-- `src/lib/providers/` — public-feed fetchers for Kalshi and Polymarket,
-  each with its normalization logic exported separately so it's testable
-  without a network call. **Known limitation:** both feeds only give a
-  YES-side quote; neither provides a genuine two-sided NO order book, so
-  `noAsk` is left undefined rather than approximated. `singleVenueOverround`
-  will not fire on this data until a real order-book (CLOB-level) feed is
-  added.
+- `src/lib/providers/` — public-feed fetchers for Kalshi and Polymarket.
+  Both fully paginate (Kalshi's `cursor`, Polymarket's `offset` — gamma-api
+  silently caps a requested `limit` well below what's asked for, so a
+  single request undercounts real coverage) and both have normalization
+  logic exported separately so it's testable without a network call.
+  **Known limitations:**
+  - both feeds only give a YES-side quote; neither provides a genuine
+    two-sided NO order book, so `noAsk` is left undefined rather than
+    approximated. `singleVenueOverround` will not fire on this data until a
+    real order-book (CLOB-level) feed is added.
+  - Polymarket player-prop markets may live under `/events` or a
+    sports-specific grouping this doesn't query yet — a thin player-prop
+    count from `/markets` isn't evidence those markets don't exist there.
+- `src/lib/categoryClassifier.ts` and `contractSignature.ts` now include
+  structured matching for basketball player props (points/rebounds/
+  assists/steals/blocks — "LeBron James Over 7.5 Rebounds"), same
+  {player+stat, direction, line} extraction approach as the crypto/
+  economics/politics numeric matching, for the same reason: "Over 7.5
+  Rebounds" and "Over 8.5 Rebounds" share every word but the line.
 - `src/lib/runner.ts` — wires both feeds into every strategy that can run
   fully automatically (everything except #3, which needs a caller-supplied
   assertion — see `logicalConsistency.ts`).

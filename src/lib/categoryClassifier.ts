@@ -10,7 +10,7 @@
 import type {MarketCategory} from './types';
 
 const CATEGORY_RULES:Array<[MarketCategory,RegExp]>=[
- ['SPORTS',/\b(nfl|nba|wnba|mlb|nhl|ncaa|football|basketball|baseball|hockey|soccer|tennis|ufc|mma|golf|world cup|super bowl|championship|playoffs?|formula 1|f1|cricket|rugby)\b/i],
+ ['SPORTS',/\b(nfl|nba|wnba|mlb|nhl|ncaa|football|basketball|baseball|hockey|soccer|tennis|ufc|mma|golf|world cup|super bowl|championship|playoffs?|formula 1|f1|cricket|rugby|rebounds?|boards?|assists?|steals?|blocks?|three[- ]?pointers?|double-double|triple-double)\b/i],
  ['POLITICS',/\b(election|president|senate|house|congress|governor|democrat|republican|primary|nominee|vote|ballot|poll|midterm|cabinet)\b/i],
  ['ECONOMICS',/\b(fed|federal reserve|inflation|cpi|gdp|unemployment|jobs report|interest rate|rate cut|rate hike|recession|tariff|payroll|pce)\b/i],
  ['CRYPTO',/\b(bitcoin|btc|ethereum|eth|crypto|solana|sol|token|blockchain|dogecoin|xrp|stablecoin)\b/i],

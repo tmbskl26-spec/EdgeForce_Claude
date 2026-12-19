@@ -18,8 +18,8 @@ function loadProvider(path){
  return import(toDataUrl(transpile(source)));
 }
 
-const {normalizeKalshiMarkets}=await loadProvider('../src/lib/providers/kalshi.ts');
-const {normalizePolymarketMarkets}=await loadProvider('../src/lib/providers/polymarket.ts');
+const {normalizeKalshiMarkets,paginateKalshiMarkets}=await loadProvider('../src/lib/providers/kalshi.ts');
+const {normalizePolymarketMarkets,paginatePolymarketMarkets}=await loadProvider('../src/lib/providers/polymarket.ts');
 
 test('normalizeKalshiMarkets builds a joined title, classifies category, and keeps only quoted markets',()=>{
  const quotes=normalizeKalshiMarkets({markets:[
@@ -71,4 +71,66 @@ test('normalizePolymarketMarkets rejects out-of-range probabilities as bad data'
   {id:'1',question:'Bad data market',bestBid:'1.5',bestAsk:'-0.2'}
  ]);
  assert.equal(quotes.length,0);
+});
+
+test('paginateKalshiMarkets follows the cursor until the server stops returning one',()=>{
+ const pages=[
+  {markets:[{ticker:'A'},{ticker:'B'}],cursor:'next-1'},
+  {markets:[{ticker:'C'}],cursor:'next-2'},
+  {markets:[{ticker:'D'}]} // no cursor: last page
+ ];
+ let calls=0;
+ const rows=paginateKalshiMarkets(async cursor=>{
+  assert.equal(cursor,calls===0?undefined:`next-${calls}`);
+  return pages[calls++];
+ });
+ return rows.then(result=>{
+  assert.equal(calls,3);
+  assert.deepEqual(result.map(r=>r.ticker),['A','B','C','D']);
+ });
+});
+
+test('paginateKalshiMarkets stops at maxPages even if the server keeps sending a cursor',async()=>{
+ let calls=0;
+ const rows=await paginateKalshiMarkets(async()=>{
+  calls++;
+  return {markets:[{ticker:String(calls)}],cursor:'always-more'};
+ },3);
+ assert.equal(calls,3);
+ assert.equal(rows.length,3);
+});
+
+test('paginateKalshiMarkets stops immediately on an empty page',async()=>{
+ let calls=0;
+ const rows=await paginateKalshiMarkets(async()=>{
+  calls++;
+  return {markets:[],cursor:'should-be-ignored'};
+ });
+ assert.equal(calls,1);
+ assert.equal(rows.length,0);
+});
+
+test('paginatePolymarketMarkets pages by offset until a short page signals the end',async()=>{
+ const pages=[
+  Array.from({length:3},(_,i)=>({id:String(i)})),
+  Array.from({length:3},(_,i)=>({id:String(3+i)})),
+  Array.from({length:1},(_,i)=>({id:String(6+i)})) // shorter than pageSize: last page
+ ];
+ const calls=[];
+ const rows=await paginatePolymarketMarkets(async(offset,limit)=>{
+  calls.push([offset,limit]);
+  return pages[calls.length-1];
+ },3);
+ assert.deepEqual(calls,[[0,3],[3,3],[6,3]]);
+ assert.equal(rows.length,7);
+});
+
+test('paginatePolymarketMarkets stops at maxPages even if every page is full',async()=>{
+ let calls=0;
+ const rows=await paginatePolymarketMarkets(async(offset,limit)=>{
+  calls++;
+  return Array.from({length:limit},(_,i)=>({id:String(offset+i)}));
+ },5,4);
+ assert.equal(calls,4);
+ assert.equal(rows.length,20);
 });

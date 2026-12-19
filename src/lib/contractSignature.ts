@@ -17,10 +17,17 @@
 // nothing without a normalized location, and collapsing cities into one
 // generic asset would silently merge unrelated markets, which is worse than
 // falling back to text similarity.
+//
+// SPORTS gets the same treatment, but only for player-prop markets ("LeBron
+// James Over 7.5 Rebounds"): the exact bug this module exists to catch for
+// crypto ("Bitcoin above $90,000" vs "$100,000") shows up identically here
+// — "...Over 7.5 Rebounds" and "...Over 8.5 Rebounds" share every word but
+// the line. Non-prop sports titles (moneylines, spreads — no player+stat
+// pair to anchor on) fall back to text similarity exactly as before.
 
 import type {ContractQuote,MarketCategory} from './types';
 
-export type NumericUnit='USD'|'PERCENT';
+export type NumericUnit='USD'|'PERCENT'|'COUNT';
 export type NumericDirection='ABOVE'|'BELOW'|'RANGE';
 
 export type NumericContractSignature={
@@ -33,7 +40,7 @@ export type NumericContractSignature={
 
 // Categories where the contract's identity hinges on a number rather than
 // on the title's wording alone.
-export const NUMERIC_EQUIVALENCE_CATEGORIES=new Set<MarketCategory>(['CRYPTO','ECONOMICS','FINANCE','POLITICS']);
+export const NUMERIC_EQUIVALENCE_CATEGORIES=new Set<MarketCategory>(['CRYPTO','ECONOMICS','FINANCE','POLITICS','SPORTS']);
 
 const ASSET_RULES:Array<[string,RegExp]>=[
  ['BTC',/\b(bitcoin|btc)\b/i],
@@ -52,9 +59,53 @@ const ASSET_RULES:Array<[string,RegExp]>=[
  ['OIL',/\boil\b|\bwti\b|\bcrude\b/i]
 ];
 
-const ABOVE=/\b(above|over|exceed(?:s|ed)?|more than|higher than|at least|or higher|or above|greater than|reach(?:es|ed)?|hit|surpass(?:es|ed)?|win(?:s)? (?:with|by))\b/i;
-const BELOW=/\b(below|under|less than|lower than|at most|or lower|or below|falls? below|drops? below)\b/i;
+const ABOVE=/\b(above|over|exceed(?:s|ed)?|more than|higher than|at least|or higher|or above|or more|greater than|reach(?:es|ed)?|hit|surpass(?:es|ed)?|win(?:s)? (?:with|by))\b/i;
+const BELOW=/\b(below|under|less than|lower than|at most|or lower|or below|or fewer|falls? below|drops? below)\b/i;
 const BETWEEN=/\bbetween\b/i;
+
+const STAT_RULES:Array<[string,RegExp]>=[
+ ['POINTS',/\b(points?|pts)\b/i],
+ ['REBOUNDS',/\b(rebounds?|boards?|reb)\b/i],
+ ['ASSISTS',/\b(assists?|ast)\b/i],
+ ['STEALS',/\b(steals?|stl)\b/i],
+ ['BLOCKS',/\b(blocks?|blk)\b/i],
+ ['THREES',/\b(three[- ]?pointers?|threes|3[- ]?pointers?|3pt)\b/i]
+];
+
+// Player-prop subject has no fixed vocabulary either, so the player's name
+// is read as the capitalized phrase at the very start of the (interrogative-
+// stripped) title — the common "<Player Name> ..." or Kalshi-style
+// "<Player Name> <stat> — <line> — Yes" shape. A title phrased the other
+// way round ("Over 7.5 Rebounds for LeBron James") won't match: that's a
+// missed match (falls back to text similarity), never a wrong one, which
+// is the safe failure direction for this module.
+function extractPlayerPropSignature(title:string):NumericContractSignature|null{
+ const stripped=title.replace(/^\s*(will|does|is|did|can|could|would)\s+/i,'');
+ // Capped at two capitalized words (the common first+last name case) rather
+ // than three, so a following capitalized verb ("Over", "Under", "Scores")
+ // isn't swept into the name. A genuinely three-word surname is a known,
+ // accepted miss here — it falls back to text similarity, not a wrong name.
+ const nameMatch=stripped.match(/^([A-Z][a-zA-Z.'-]+(?:\s[A-Z][a-zA-Z.'-]+){0,1})\b/);
+ if(!nameMatch||!nameMatch[1])return null;
+ // A title that opens with the direction word itself ("Over 7.5 Rebounds
+ // for LeBron James") would otherwise be misread as a player named "Over" —
+ // reject rather than fabricate a name.
+ if(ABOVE.test(nameMatch[1])||BELOW.test(nameMatch[1]))return null;
+
+ let statSymbol:string|undefined;
+ for(const [symbol,pattern] of STAT_RULES)if(pattern.test(stripped)){statSymbol=symbol;break;}
+ if(!statSymbol)return null;
+
+ const numberMatch=stripped.match(/(\d+(?:\.\d+)?)\+?/);
+ if(!numberMatch||!numberMatch[1])return null;
+ const threshold=Number(numberMatch[1]);
+ if(!Number.isFinite(threshold))return null;
+
+ const asset=nameMatch[1].trim().toUpperCase().replace(/\s+/g,'_')+'_'+statSymbol;
+ if(BELOW.test(stripped))return {asset,direction:'BELOW',threshold,unit:'COUNT'};
+ if(ABOVE.test(stripped))return {asset,direction:'ABOVE',threshold,unit:'COUNT'};
+ return null;
+}
 
 function parseNumber(raw:string,suffix?:string):number{
  const n=Number(raw.replace(/,/g,''));
@@ -106,6 +157,8 @@ function extractPoliticalSubject(title:string):string|null{
 }
 
 export function extractNumericSignature(title:string,category:MarketCategory):NumericContractSignature|null{
+ if(category==='SPORTS')return extractPlayerPropSignature(title);
+
  let asset:string|undefined;
  for(const [symbol,pattern] of ASSET_RULES){
   if(pattern.test(title)){asset=symbol;break;}
@@ -136,7 +189,7 @@ export function numericSignaturesCompatible(
  toleranceRatio=.01
 ):{compatible:boolean;reason:string}{
  if(a.asset!==b.asset)return {compatible:false,reason:'different underlying asset or indicator'};
- if(a.unit!==b.unit)return {compatible:false,reason:'different unit (e.g. USD vs percent)'};
+ if(a.unit!==b.unit)return {compatible:false,reason:'different unit (e.g. USD vs percent vs stat count)'};
  if(a.direction!==b.direction)return {compatible:false,reason:'different comparison direction (above vs below vs range)'};
  const close=(x:number,y:number)=>Math.abs(x-y)<=Math.max(1,Math.abs(y))*toleranceRatio;
  if(!close(a.threshold,b.threshold))return {compatible:false,reason:'threshold values differ beyond tolerance'};

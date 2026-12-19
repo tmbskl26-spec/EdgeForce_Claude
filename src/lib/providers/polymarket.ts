@@ -59,19 +59,56 @@ export type PolymarketFetchResult=
  |{ok:true;quotes:ContractQuote[]}
  |{ok:false;quotes:ContractQuote[];error:string};
 
+// gamma-api silently caps `limit` well below what you ask for (observed: a
+// request for 500 came back with only 100 rows) and has no cursor — you
+// page it with `offset`, and the only reliable "no more pages" signal is a
+// page shorter than the requested page size. Split out as a pure function
+// (page-fetching injected) so pagination itself is unit-testable without a
+// network call; `maxPages` is a safety bound, not a real expectation.
+//
+// Known gap: this only reads the general /markets endpoint. Polymarket's
+// sports player-prop markets may be organized under /events or a
+// sports-specific grouping this doesn't query yet — if /markets alone comes
+// back thin on player props relative to what's visible on polymarket.com,
+// that's the next thing to check, not evidence props don't exist there.
+export async function paginatePolymarketMarkets(
+ fetchPage:(offset:number,limit:number)=>Promise<GammaMarket[]>,
+ pageSize=100,
+ maxPages=20
+):Promise<GammaMarket[]>{
+ const rows:GammaMarket[]=[];
+ for(let page=0;page<maxPages;page++){
+  const pageRows=await fetchPage(page*pageSize,pageSize);
+  rows.push(...pageRows);
+  if(pageRows.length<pageSize)break;
+ }
+ return rows;
+}
+
 export async function fetchPolymarketMarkets(
- url=process.env.POLYMARKET_GAMMA_URL||'https://gamma-api.polymarket.com/markets?closed=false&limit=500&order=volumeNum&ascending=false'
+ baseUrl=process.env.POLYMARKET_GAMMA_URL||'https://gamma-api.polymarket.com/markets',
+ pageSize=100
 ):Promise<PolymarketFetchResult>{
- const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),8000);
  try{
-  const res=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
-  if(!res.ok)return {ok:false,quotes:[],error:`HTTP ${res.status}`};
-  const rows=await res.json() as GammaMarket[];
+  const rows=await paginatePolymarketMarkets(async(offset,limit)=>{
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),8000);
+   try{
+    const url=new URL(baseUrl);
+    url.searchParams.set('closed','false');
+    url.searchParams.set('order','volumeNum');
+    url.searchParams.set('ascending','false');
+    url.searchParams.set('limit',String(limit));
+    url.searchParams.set('offset',String(offset));
+    const res=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
+    if(!res.ok)throw new Error(`HTTP ${res.status}`);
+    return await res.json() as GammaMarket[];
+   }finally{
+    clearTimeout(timer);
+   }
+  },pageSize);
   return {ok:true,quotes:normalizePolymarketMarkets(rows)};
  }catch(error){
   return {ok:false,quotes:[],error:error instanceof Error?error.message:'Polymarket request failed'};
- }finally{
-  clearTimeout(timer);
  }
 }

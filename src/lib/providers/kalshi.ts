@@ -73,20 +73,48 @@ export type KalshiFetchResult=
  |{ok:true;quotes:ContractQuote[]}
  |{ok:false;quotes:ContractQuote[];error:string};
 
+// Kalshi's markets endpoint pages with a `cursor` token rather than a total
+// count, and a requested `limit` can be silently capped server-side — the
+// only reliable way to get every open market is to keep following the
+// cursor until the server stops returning one. Split out as a pure function
+// (page-fetching injected) so pagination itself is unit-testable without a
+// network call; `maxPages` is a safety bound against an unexpectedly long
+// or looping cursor chain, not a real expectation of that many pages.
+export async function paginateKalshiMarkets(
+ fetchPage:(cursor?:string)=>Promise<KalshiMarketsResponse>,
+ maxPages=10
+):Promise<KalshiMarket[]>{
+ const rows:KalshiMarket[]=[];
+ let cursor:string|undefined;
+ for(let page=0;page<maxPages;page++){
+  const response=await fetchPage(cursor);
+  const pageRows=Array.isArray(response.markets)?response.markets:[];
+  rows.push(...pageRows);
+  if(!response.cursor||pageRows.length===0)break;
+  cursor=response.cursor;
+ }
+ return rows;
+}
+
 export async function fetchKalshiMarkets(baseUrl=process.env.KALSHI_API_BASE_URL||'https://api.elections.kalshi.com/trade-api/v2'):Promise<KalshiFetchResult>{
- const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),8000);
  try{
-  const url=new URL(baseUrl.replace(/\/$/,'')+'/markets');
-  url.searchParams.set('status','open');
-  url.searchParams.set('limit','1000');
-  const res=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
-  if(!res.ok)return {ok:false,quotes:[],error:`HTTP ${res.status}`};
-  const payload=await res.json() as KalshiMarketsResponse;
-  return {ok:true,quotes:normalizeKalshiMarkets(payload)};
+  const rows=await paginateKalshiMarkets(async cursor=>{
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),8000);
+   try{
+    const url=new URL(baseUrl.replace(/\/$/,'')+'/markets');
+    url.searchParams.set('status','open');
+    url.searchParams.set('limit','1000');
+    if(cursor)url.searchParams.set('cursor',cursor);
+    const res=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
+    if(!res.ok)throw new Error(`HTTP ${res.status}`);
+    return await res.json() as KalshiMarketsResponse;
+   }finally{
+    clearTimeout(timer);
+   }
+  });
+  return {ok:true,quotes:normalizeKalshiMarkets({markets:rows})};
  }catch(error){
   return {ok:false,quotes:[],error:error instanceof Error?error.message:'Kalshi request failed'};
- }finally{
-  clearTimeout(timer);
  }
 }

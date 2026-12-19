@@ -1,0 +1,64 @@
+name: Scan public prediction-market feeds
+
+# This is the only place this project's live-feed code actually runs against
+# the real internet: the sandbox this was developed in has an outbound
+# allowlist that blocks api.elections.kalshi.com and gamma-api.polymarket.com,
+# so `npm run scan` could only be verified there with both feeds failing
+# gracefully. GitHub-hosted runners have ordinary internet access, so this
+# workflow is the real verification point for "does this actually reach the
+# feeds and find anything" — read its run logs and job summary, not just the
+# diff, to see whether it's working.
+#
+# Detect-and-alert only: this workflow reads public market data and reports
+# findings. It never places an order and never writes any trading
+# credentials.
+
+on:
+  schedule:
+    - cron: '23 * * * *' # hourly, offset from the hour to avoid the top-of-hour crowd
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm ci
+
+      - run: npm run verify
+
+      - name: Run live scan
+        id: scan
+        run: |
+          node --experimental-strip-types src/cli.ts > scan-report.json 2> scan-summary.txt
+          cat scan-summary.txt
+          echo "---"
+          cat scan-report.json
+
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo "## Prediction-market scan"
+            echo
+            echo '```'
+            cat scan-summary.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload full report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scan-report
+          path: scan-report.json
+          retention-days: 14

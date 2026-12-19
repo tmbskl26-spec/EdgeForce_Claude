@@ -77,3 +77,24 @@ and doesn't verify before you act on anything it surfaces.
 
 4 of 7 backlog strategies built and tested, wired to live public feeds.
 See `BACKLOG.md` for what's built, what's next, and why.
+
+Pagination fixed for both feeds (Kalshi cursor-paginated, Polymarket
+offset-paginated with a silently-capped page size) — a live run now sees
+~5,600 Kalshi quotes and ~2,000 Polymarket quotes instead of 25/100.
+
+Player-prop (in-game stat) equivalence matching added for SPORTS markets
+(points/rebounds/assists/steals/blocks/threes), reusing the same
+asset/direction/threshold/unit signature as crypto/economics/finance/
+political markets. Not yet confirmed firing on a live opportunity — only
+unit-tested so far. Known gap: Polymarket's `/markets` endpoint may
+under-cover player-prop markets that live under `/events` or a
+sports-specific grouping; not yet investigated.
+
+A live run on 2026-12-19 surfaced a real `calendar-term-structure` false
+positive: two Polymarket Bitcoin contracts phrased "above $46,000 on
+December 19" vs "...on December 20" are independent point-in-time
+snapshots, not a cumulative barrier — a probability drop between them is
+not necessarily mispricing. Fixed by requiring explicit "by <date>"
+(barrier) phrasing on both legs and rejecting "on <month>" (snapshot)
+phrasing; see the header comment in
+`src/lib/strategies/calendarTermStructure.ts` for the full reasoning.

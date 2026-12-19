@@ -60,6 +60,25 @@ test('does not compare mismatched asset, direction, threshold, or RANGE contract
  assert.equal(evaluateCalendarPair(base,range),null);
 });
 
+test('rejects "on <date>" snapshot phrasing even when the naive probability check would flag a violation (real false positive found via a live Polymarket run, 2026-12-19)',()=>{
+ const earlier=quote('Polymarket','Will the price of Bitcoin be above $46,000 on December 19?','2026-12-19T17:00:00Z',{yesBid:.925,yesAsk:.945});
+ const later=quote('Polymarket','Will the price of Bitcoin be above $46,000 on December 20?','2026-12-20T17:00:00Z',{yesBid:.815,yesAsk:.835});
+ assert.equal(evaluateCalendarPair(earlier,later),null);
+});
+
+test('rejects phrasing with neither an explicit "by" nor an explicit "on <month>" cue (ambiguous — stay conservative)',()=>{
+ const earlier=quote('Kalshi','Bitcoin above $100,000 — Dec 31, 2026','2026-12-31',{yesBid:.60,yesAsk:.62});
+ const later=quote('Polymarket','Bitcoin above $100,000 — Jan 31, 2027','2027-01-31',{yesBid:.45,yesAsk:.47});
+ assert.equal(evaluateCalendarPair(earlier,later),null);
+});
+
+test('still flags a violation when only one side is reworded but both keep "by" phrasing',()=>{
+ const earlier=quote('Kalshi','Will BTC be above $100,000 by December 31, 2026?','2026-12-31',{yesBid:.60,yesAsk:.62});
+ const later=quote('Polymarket','Will BTC trade above $100,000 by January 31, 2027?','2027-01-31',{yesBid:.45,yesAsk:.47});
+ const opportunity=evaluateCalendarPair(earlier,later);
+ assert.ok(opportunity);
+});
+
 test('scanCalendarTermStructure finds and sorts violations across a mixed quote set',()=>{
  const quotes=[
   quote('Kalshi','Will Bitcoin be above $100,000 by Dec 31, 2026?','2026-12-31',{yesBid:.70,yesAsk:.72}),

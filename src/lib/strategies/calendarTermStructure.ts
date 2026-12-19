@@ -21,6 +21,22 @@
 // expiries differ — it does not need equivalentContractPair's cross-venue
 // equivalence check, because it is explicitly comparing two *different*
 // (but related) contracts, not asserting they're the same bet.
+//
+// CRITICAL caveat, found via a live run against real Polymarket data
+// (2026-12-19): the superset argument above only holds for "by <date>"
+// (cumulative/barrier) semantics — "will BTC ever trade above $100,000 by
+// Jan 31" — where every path counted by the earlier contract is also
+// counted by the later one. It does NOT hold for "on <date>" (point-in-time
+// snapshot) semantics — "will BTC be above $46,000 on December 19" vs
+// "...on December 20" — because those are two *independent* snapshots of
+// price at two different instants, with no subset/superset relationship:
+// probability can legitimately fall from one day to the next (e.g. if the
+// market expects a decline), and that is not an arbitrage. A real live run
+// flagged exactly this pair as a false-positive "violation" before this
+// check was added. So this strategy now requires both titles to use
+// cumulative/"by"-style phrasing and explicitly rejects "on <date>"
+// snapshot phrasing, even though that discards some real titles (safer to
+// miss a case than to fabricate one).
 
 import type {ContractQuote,Opportunity} from '../types';
 import {extractNumericSignature} from '../contractSignature.ts';
@@ -32,9 +48,24 @@ function impliedProbability(quote:ContractQuote):number|undefined{
  return undefined;
 }
 
+const MONTH_NAMES='jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?';
+const BARRIER_PHRASE=/\bby\b/i;
+const SNAPSHOT_PHRASE=new RegExp(`\\bon\\b\\s+(?:${MONTH_NAMES})\\b`,'i');
+
+// Conservative on purpose: requires an explicit "by" (cumulative/barrier)
+// cue and rejects an explicit "on <month>" (point-in-time snapshot) cue.
+// A title with neither cue (ambiguous phrasing) is also rejected, since the
+// monotonicity argument is only safe to assert when the title affirmatively
+// says "by".
+function isCumulativeBarrierPhrasing(title:string):boolean{
+ return BARRIER_PHRASE.test(title)&&!SNAPSHOT_PHRASE.test(title);
+}
+
 export function evaluateCalendarPair(a:ContractQuote,b:ContractQuote,toleranceProbability=.02):Opportunity|null{
  if(!a.expiresAt||!b.expiresAt)return null;
  if(a.category!==b.category)return null;
+
+ if(!isCumulativeBarrierPhrasing(a.title)||!isCumulativeBarrierPhrasing(b.title))return null;
 
  const sigA=extractNumericSignature(a.title,a.category);
  const sigB=extractNumericSignature(b.title,b.category);

@@ -6,10 +6,31 @@
 // 'OTHER' if nothing matches. Simple on purpose: a wrong classification
 // just routes a contract to the text-similarity fallback instead of the
 // numeric-signature path, it doesn't silently fabricate a match.
-
+//
+// Title keywords alone systematically miss venue-labeled markets whose
+// title has no domain keyword in it at all — a generic moneyline/spread
+// market ("Lakers vs. Celtics — Who wins?") has no stat keyword and no
+// league keyword, so it fell to OTHER on title text alone even though it's
+// obviously a sports market. Found via a live run (2026-12-19) showing
+// OTHER (6378) vastly outnumbering SPORTS (251) in the category breakdown.
+//
+// The fix is the `venueCategory` hint both providers already pass through
+// (Kalshi's/Polymarket's own per-market category/tag field — often
+// literally "Sports", "Politics", "Crypto", "Business"), checked as its own
+// pass with its own, deliberately more generic word list. It is kept
+// separate from TITLE_RULES rather than folded into one combined-text
+// check: a bare word like "tech" or "sports" is safe to match against a
+// short venue-supplied label field, but unsafe against free-text titles,
+// where it would collide with real proper nouns ("Georgia Tech",
+// "Virginia Tech" are common college sports market subjects; matching
+// bare "tech" against the title would misfile them as TECH before SPORTS
+// ever got a look, since school names carry none of SPORTS' keywords
+// either). Title keywords are checked first (the more specific signal);
+// the venue category label is the fallback when the title alone doesn't
+// give it away.
 import type {MarketCategory} from './types';
 
-const CATEGORY_RULES:Array<[MarketCategory,RegExp]>=[
+const TITLE_RULES:Array<[MarketCategory,RegExp]>=[
  ['SPORTS',/\b(nfl|nba|wnba|mlb|nhl|ncaa|football|basketball|baseball|hockey|soccer|tennis|ufc|mma|golf|world cup|super bowl|championship|playoffs?|formula 1|f1|cricket|rugby|rebounds?|boards?|assists?|steals?|blocks?|three[- ]?pointers?|double-double|triple-double)\b/i],
  ['POLITICS',/\b(election|president|senate|house|congress|governor|democrat|republican|primary|nominee|vote|ballot|poll|midterm|cabinet)\b/i],
  ['ECONOMICS',/\b(fed|federal reserve|inflation|cpi|gdp|unemployment|jobs report|interest rate|rate cut|rate hike|recession|tariff|payroll|pce)\b/i],
@@ -23,8 +44,24 @@ const CATEGORY_RULES:Array<[MarketCategory,RegExp]>=[
  ['FINANCE',/\b(stock|s&p|nasdaq|dow|oil|gold|treasury|yield|earnings|ipo|market cap|mortgage|bond|commodity)\b/i]
 ];
 
+// Matched only against the venue's own category/tag field, never the
+// title — see header comment for why bare words like "tech" or "sports"
+// are only safe there.
+const VENUE_LABEL_RULES:Array<[MarketCategory,RegExp]>=[
+ ['SPORTS',/\bsports?\b/i],
+ ['POLITICS',/\bpolitics?\b|\bpolitical\b|\belections?\b/i],
+ ['ECONOMICS',/\beconomy\b|\beconomics?\b/i],
+ ['CRYPTO',/\bcrypto(?:currency)?\b/i],
+ ['TECH',/\btech(?:nology)?\b/i],
+ ['ENTERTAINMENT',/\bentertainment\b|\bpop culture\b/i],
+ ['GEOPOLITICS',/\bgeopolitics\b|\bworld affairs\b/i],
+ ['LEGAL',/\blegal\b/i],
+ ['FINANCE',/\bfinance\b|\bfinancial\b|\bbusiness\b/i]
+];
+
 export function classifyMarketCategory(title:string,venueCategory?:string):MarketCategory{
- const text=(venueCategory??'')+' '+title;
- for(const [category,pattern] of CATEGORY_RULES)if(pattern.test(text))return category;
+ for(const [category,pattern] of TITLE_RULES)if(pattern.test(title))return category;
+ const label=(venueCategory??'').trim();
+ if(label)for(const [category,pattern] of VENUE_LABEL_RULES)if(pattern.test(label))return category;
  return 'OTHER';
 }

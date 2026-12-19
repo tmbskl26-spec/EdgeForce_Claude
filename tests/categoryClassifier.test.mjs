@@ -25,3 +25,18 @@ test('uses the venue-supplied category hint as a fallback signal',()=>{
 test('returns OTHER for titles matching no known category',()=>{
  assert.equal(classifyMarketCategory('Will Zorblatt win the regional spelling bee?'),'OTHER');
 });
+
+test('classifies a generic moneyline/spread title with no league or stat keyword via the venue category label (live-run gap, 2026-12-19)',()=>{
+ assert.equal(classifyMarketCategory('Lakers vs. Celtics — Who wins?','Sports'),'SPORTS');
+ assert.equal(classifyMarketCategory('Will this pass the Senate committee vote before recess?','Politics'),'POLITICS');
+ assert.equal(classifyMarketCategory('Q4 outlook for the sector','Business'),'FINANCE');
+});
+
+test('does not let a bare venue-label word in the TITLE collide with an unrelated subject (Georgia Tech, Virginia Tech)',()=>{
+ assert.equal(classifyMarketCategory('Will Georgia Tech cover the spread against Virginia Tech?'),'OTHER');
+ assert.equal(classifyMarketCategory('Will Georgia Tech cover the spread against Virginia Tech?','Sports'),'SPORTS');
+});
+
+test('title keywords win over a conflicting or absent venue label',()=>{
+ assert.equal(classifyMarketCategory('Will Bitcoin be above $100,000?','Sports'),'CRYPTO');
+});

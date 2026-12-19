@@ -90,6 +90,19 @@ unit-tested so far. Known gap: Polymarket's `/markets` endpoint may
 under-cover player-prop markets that live under `/events` or a
 sports-specific grouping; not yet investigated.
 
+`categoryClassifier.ts` was under-matching real sports/politics/etc.
+markets whose title has no domain keyword at all (a plain moneyline market
+like "Lakers vs. Celtics — Who wins?" has no league or stat word in it) —
+a live run on 2026-12-19 showed `OTHER=6378` vastly outnumbering
+`SPORTS=251`. Fixed by also checking the venue's own per-market
+category/tag field (Kalshi's/Polymarket's `category`, already passed in
+but only matched against title keywords before) against a second,
+deliberately more generic word list, used only as a fallback when the
+title itself gives no keyword match — kept separate from the title-keyword
+list on purpose, since a bare word like "tech" or "sports" is safe against
+a short venue label but would misfire against free text (e.g. "Georgia
+Tech" as a college-sports subject).
+
 A live run on 2026-12-19 surfaced a real `calendar-term-structure` false
 positive: two Polymarket Bitcoin contracts phrased "above $46,000 on
 December 19" vs "...on December 20" are independent point-in-time

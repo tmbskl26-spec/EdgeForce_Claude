@@ -90,6 +90,20 @@ unit-tested so far. Known gap: Polymarket's `/markets` endpoint may
 under-cover player-prop markets that live under `/events` or a
 sports-specific grouping; not yet investigated.
 
+Added event-level discovery (`src/lib/providers/kalshiEvents.ts`,
+`src/lib/providers/polymarketEvents.ts`, `src/lib/eventDiscovery.ts`,
+`npm run discover` / `src/cli-events.ts`, `.github/workflows/discover.yml`):
+queries both venues' *event*-level listings (one game, one asset-price
+milestone, one economic release — not individual markets) and catalogs real
+event ids/titles grouped by SPORTS, CRYPTO, and FINANCE ("stocks"). This is
+a discovery/catalog tool, not a new strategy — it exists so real event ids
+are visible (not just aggregate counts) and as the direct way to chase down
+Polymarket's `/events` player-prop coverage gap (go fetch a specific
+event's nested markets once you have its real id). Field names for both
+venues' event endpoints are best-effort, same honesty caveat as the
+market-level feeds: unverified from this sandbox, verified for real only by
+the `discover.yml` workflow run.
+
 `categoryClassifier.ts` was under-matching real sports/politics/etc.
 markets whose title has no domain keyword at all (a plain moneyline market
 like "Lakers vs. Celtics — Who wins?" has no league or stat word in it) —

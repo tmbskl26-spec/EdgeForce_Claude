@@ -1,0 +1,61 @@
+name: Discover real event ids (sports, crypto, stocks)
+
+# Dispatch-only companion to scan.yml: catalogs real event-level ids and
+# titles from both venues, grouped by category (SPORTS/CRYPTO/FINANCE), by
+# printing cli-events.ts's output straight into this run's own log and job
+# summary. Same reason this exists as a workflow at all — this project's
+# sandbox cannot reach api.elections.kalshi.com or gamma-api.polymarket.com,
+# so a GitHub-hosted runner's ordinary internet access is the only real way
+# to see live event ids. Not scheduled on a cron: this is an occasional
+# discovery/catalog task, not something that needs hourly re-running.
+#
+# Detect-and-alert only: reads public market data, places no orders, writes
+# no trading credentials.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm ci
+
+      - run: npm run verify
+
+      - name: Run event discovery
+        id: discover
+        run: |
+          node --experimental-strip-types src/cli-events.ts > events-report.json 2> events-summary.txt
+          cat events-summary.txt
+          echo "---"
+          cat events-report.json
+
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo "## Event discovery (sports, crypto, stocks)"
+            echo
+            echo '```'
+            cat events-summary.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload full report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: events-report
+          path: events-report.json
+          retention-days: 14

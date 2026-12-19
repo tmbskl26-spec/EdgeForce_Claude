@@ -45,3 +45,15 @@ export type Opportunity={
  analyticsOnly:true;
  executionEnabled:false;
 };
+
+/** An event-level (not market-level) listing from a venue: one game, one
+ * economic release, one asset-price milestone — something that can group
+ * several individual contracts/markets underneath it. Used by the event
+ * discovery modules to catalog real event identifiers per category rather
+ * than only ever seeing individual market rows. */
+export type DiscoveredEvent={
+ venue:Venue;
+ eventId:string;
+ title:string;
+ category:MarketCategory;
+};

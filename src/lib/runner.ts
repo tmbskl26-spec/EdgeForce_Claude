@@ -25,6 +25,10 @@ export type ScanOpportunities={
 export type ScanReport={
  generatedAt:string;
  feeds:FeedStatus[];
+ /** Quote count per category, combined across venues — the cheap way to confirm
+  * real coverage (e.g. "is SPORTS actually full of player props") without
+  * printing every individual quote. */
+ categoryBreakdown:Record<string,number>;
  opportunities:ScanOpportunities;
 };
 
@@ -34,6 +38,12 @@ export function scanAllStrategies(quotes:ContractQuote[],fees:FeeModel=DEFAULT_F
   singleVenueOverround:scanSingleVenueOverround(quotes,fees),
   calendarTermStructure:scanCalendarTermStructure(quotes)
  };
+}
+
+export function categoryBreakdownOf(quotes:ContractQuote[]):Record<string,number>{
+ const breakdown:Record<string,number>={};
+ for(const quote of quotes)breakdown[quote.category]=(breakdown[quote.category]??0)+1;
+ return breakdown;
 }
 
 export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport>{
@@ -50,6 +60,7 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
  return {
   generatedAt:new Date().toISOString(),
   feeds,
+  categoryBreakdown:categoryBreakdownOf(quotes),
   opportunities:scanAllStrategies(quotes,fees)
  };
 }

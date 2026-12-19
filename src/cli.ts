@@ -31,7 +31,12 @@ async function main(){
  const feedSummary=report.feeds
   .map(f=>f.ok?`${f.venue}=${f.count} quotes`:`${f.venue}=FAILED (${f.error})`)
   .join(', ');
+ const categorySummary=Object.entries(report.categoryBreakdown)
+  .sort((a,b)=>b[1]-a[1])
+  .map(([category,count])=>`${category}=${count}`)
+  .join(', ')||'(none)';
  console.error(`\nFeeds: ${feedSummary}`);
+ console.error(`By category: ${categorySummary}`);
  console.error(`Opportunities found: ${total} — all status 'candidate', none independently verified or executable.`);
 }
 

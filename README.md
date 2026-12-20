@@ -118,6 +118,20 @@ Both market providers (`kalshi.ts`, `polymarket.ts`) now thread an optional
 `eventId` through (`event_ticker`/`series_ticker` for Kalshi, `eventId` or
 nested `events[0].id` for Polymarket) so quotes can be joined to events.
 
+The first live run with the event-category join wired in (2026-12-19)
+showed both event feeds failing: `Kalshi events=HTTP 429` (rate limited —
+caused by fetching Kalshi's markets and events feeds concurrently, doubling
+peak request rate to one host) and `Polymarket events=HTTP 422` on a later
+pagination page (plausible once deep offset pagination outruns the venue's
+constantly-changing total event count). Both event providers' fetch
+functions discarded ALL already-fetched pages on any single page's HTTP
+failure — a real bug independent of the rate limit. Fixed by: (1)
+sequencing each venue's own two feeds instead of fetching all four with one
+Promise.all (the two venues still run in parallel with each other), and
+(2) treating a non-first-page HTTP failure as "stop pagination here" rather
+than throwing away everything collected so far — only a first-page failure
+is treated as a real feed outage.
+
 `categoryClassifier.ts` was under-matching real sports/politics/etc.
 markets whose title has no domain keyword at all (a plain moneyline market
 like "Lakers vs. Celtics — Who wins?" has no league or stat word in it) —

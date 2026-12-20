@@ -88,7 +88,17 @@ export async function fetchKalshiEvents(baseUrl=process.env.KALSHI_API_BASE_URL|
     url.searchParams.set('limit','200');
     if(cursor)url.searchParams.set('cursor',cursor);
     const res=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
-    if(!res.ok)throw new Error(`HTTP ${res.status}`);
+    if(!res.ok){
+     // A live run (2026-12-19) got HTTP 429 here when this ran concurrently
+     // with fetchKalshiMarkets (runner.ts now sequences the two per-venue
+     // to cut peak request rate, but a transient rate limit or outage can
+     // still happen). The first page failing is a real failure — surface
+     // it. A LATER page failing should not discard everything already
+     // fetched: treat it as "stop here", same as a naturally empty page,
+     // so the caller gets a partial-but-real result instead of nothing.
+     if(!cursor)throw new Error(`HTTP ${res.status}`);
+     return {events:[]};
+    }
     return await res.json() as KalshiEventsResponse;
    }finally{
     clearTimeout(timer);

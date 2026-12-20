@@ -83,7 +83,17 @@ export async function fetchPolymarketEvents(
     url.searchParams.set('limit',String(limit));
     url.searchParams.set('offset',String(offset));
     const res=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
-    if(!res.ok)throw new Error(`HTTP ${res.status}`);
+    if(!res.ok){
+     // A live run (2026-12-19) got HTTP 422 here on a later page —
+     // plausible once deep offset pagination outruns the venue's current
+     // (volatile, constantly changing) total event count. The first page
+     // failing is a real failure — surface it. A later page failing
+     // should not discard everything already fetched: treat it as "stop
+     // here", same as a naturally short page, so the caller gets a
+     // partial-but-real result instead of nothing.
+     if(offset===0)throw new Error(`HTTP ${res.status}`);
+     return [];
+    }
     return await res.json() as GammaEvent[];
    }finally{
     clearTimeout(timer);

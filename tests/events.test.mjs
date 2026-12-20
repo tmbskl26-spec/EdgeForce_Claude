@@ -64,6 +64,21 @@ test('normalizePolymarketEvents falls back to slug or a synthetic id when id is 
  assert.equal(events[1].eventId,'polymarket-event-1');
 });
 
+test('paginateKalshiEvents just stops (no error) when fetchPage returns an empty page with no cursor',async()=>{
+ // Exercises the same shape fetchKalshiEvents falls back to on a later-page
+ // HTTP failure (2026-12-19 live run hit HTTP 429 on a later page) — the
+ // pagination helper itself doesn't know about HTTP, so this just confirms
+ // an empty/no-cursor page ends the loop cleanly and keeps prior rows.
+ const pages=[
+  {events:[{event_ticker:'A'}],cursor:'next-1'},
+  {events:[]}
+ ];
+ let calls=0;
+ const rows=await paginateKalshiEvents(async()=>pages[calls++]);
+ assert.equal(calls,2);
+ assert.deepEqual(rows.map(r=>r.event_ticker),['A']);
+});
+
 test('paginateKalshiEvents follows the cursor until the server stops returning one',async()=>{
  const pages=[
   {events:[{event_ticker:'A'},{event_ticker:'B'}],cursor:'next-1'},
@@ -76,6 +91,18 @@ test('paginateKalshiEvents follows the cursor until the server stops returning o
  });
  assert.equal(calls,2);
  assert.deepEqual(rows.map(r=>r.event_ticker),['A','B','C']);
+});
+
+test('paginatePolymarketEvents just stops (no error) when fetchPage returns a short page',async()=>{
+ // Exercises the same shape fetchPolymarketEvents falls back to on a
+ // later-page HTTP failure (2026-12-19 live run hit HTTP 422 on a later
+ // page) — the pagination helper itself doesn't know about HTTP, so this
+ // just confirms a short page ends the loop cleanly and keeps prior rows.
+ const pages=[[{id:'0'},{id:'1'}],[]];
+ let calls=0;
+ const rows=await paginatePolymarketEvents(async()=>pages[calls++],2);
+ assert.equal(calls,2);
+ assert.deepEqual(rows.map(r=>r.id),['0','1']);
 });
 
 test('paginatePolymarketEvents pages by offset until a short page signals the end',async()=>{

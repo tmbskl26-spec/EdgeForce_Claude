@@ -55,8 +55,23 @@ export function categoryBreakdownOf(quotes:ContractQuote[]):Record<string,number
 }
 
 export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport>{
- const [kalshi,polymarket,kalshiEvents,polymarketEvents]=await Promise.all([
-  fetchKalshiMarkets(),fetchPolymarketMarkets(),fetchKalshiEvents(),fetchPolymarketEvents()
+ // Each venue's own two feeds (markets + events) are fetched sequentially,
+ // not with Promise.all, to avoid doubling peak concurrent request rate
+ // against that one host — a live run (2026-12-19) got Kalshi's events
+ // feed rate-limited (HTTP 429) specifically when both of Kalshi's feeds
+ // were fetched at once. The two *venues* still run in parallel with each
+ // other, since they're separate hosts with separate rate limits.
+ const [[kalshi,kalshiEvents],[polymarket,polymarketEvents]]=await Promise.all([
+  (async():Promise<[Awaited<ReturnType<typeof fetchKalshiMarkets>>,Awaited<ReturnType<typeof fetchKalshiEvents>>]>=>{
+   const kalshiResult=await fetchKalshiMarkets();
+   const kalshiEventsResult=await fetchKalshiEvents();
+   return [kalshiResult,kalshiEventsResult];
+  })(),
+  (async():Promise<[Awaited<ReturnType<typeof fetchPolymarketMarkets>>,Awaited<ReturnType<typeof fetchPolymarketEvents>>]>=>{
+   const polymarketResult=await fetchPolymarketMarkets();
+   const polymarketEventsResult=await fetchPolymarketEvents();
+   return [polymarketResult,polymarketEventsResult];
+  })()
  ]);
  const rawQuotes=[...kalshi.quotes,...polymarket.quotes];
  const feeds:FeedStatus[]=[

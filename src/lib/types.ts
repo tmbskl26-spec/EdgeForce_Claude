@@ -14,6 +14,13 @@ export type ContractQuote={
  id:string;
  venue:Venue;
  category:MarketCategory;
+ /** The venue's own event-level identifier this market belongs to, when the
+  * market-level feed exposes one (e.g. Kalshi's event_ticker, Polymarket's
+  * nested event id). Lets eventCategoryJoin.ts reclassify a quote using the
+  * same event-level category data that eventDiscovery.ts proved reliable,
+  * for markets whose own title has no usable keyword. Optional: strategies
+  * that don't care about this can ignore it entirely. */
+ eventId?:string;
  title:string;
  /** Probability (0..1) a resolved-YES holder could sell at right now. */
  yesBid?:number;

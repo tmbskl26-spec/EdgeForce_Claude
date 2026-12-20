@@ -26,9 +26,12 @@ const calendarUrl=toDataUrl(transpile(
 
 let runnerSource=read('../src/lib/runner.ts');
 runnerSource=runnerSource
- .replace("import type {ContractQuote,FeeModel,Opportunity} from './types';\n","")
+ .replace("import type {ContractQuote,DiscoveredEvent,FeeModel,Opportunity} from './types';\n","")
  .replace(/^import \{fetchKalshiMarkets\}.*\n/m,"")
  .replace(/^import \{fetchPolymarketMarkets\}.*\n/m,"")
+ .replace(/^import \{fetchKalshiEvents\}.*\n/m,"")
+ .replace(/^import \{fetchPolymarketEvents\}.*\n/m,"")
+ .replace(/^import \{buildEventCategoryIndex,applyEventCategoryJoin\}.*\n/m,"")
  .replace("from './strategies/crossVenueArbitrage.ts'","from '"+crossVenueUrl+"'")
  .replace("from './strategies/singleVenueOverround.ts'","from '"+overroundUrl+"'")
  .replace("from './strategies/calendarTermStructure.ts'","from '"+calendarUrl+"'");

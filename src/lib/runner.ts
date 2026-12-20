@@ -5,12 +5,15 @@
 // — see that module's header comment for why that's a hard requirement,
 // not an oversight.
 
-import type {ContractQuote,FeeModel,Opportunity} from './types';
+import type {ContractQuote,DiscoveredEvent,FeeModel,Opportunity} from './types';
 import {fetchKalshiMarkets} from './providers/kalshi.ts';
 import {fetchPolymarketMarkets} from './providers/polymarket.ts';
+import {fetchKalshiEvents} from './providers/kalshiEvents.ts';
+import {fetchPolymarketEvents} from './providers/polymarketEvents.ts';
 import {scanCrossVenueArbitrage} from './strategies/crossVenueArbitrage.ts';
 import {scanSingleVenueOverround} from './strategies/singleVenueOverround.ts';
 import {scanCalendarTermStructure} from './strategies/calendarTermStructure.ts';
+import {buildEventCategoryIndex,applyEventCategoryJoin} from './eventCategoryJoin.ts';
 
 export const DEFAULT_FEES:FeeModel={takerFeeRate:.01};
 
@@ -29,6 +32,11 @@ export type ScanReport={
   * real coverage (e.g. "is SPORTS actually full of player props") without
   * printing every individual quote. */
  categoryBreakdown:Record<string,number>;
+ /** Transparency on the event-category join (eventCategoryJoin.ts): whether
+  * each venue's event-level feed could be fetched, and how many OTHER
+  * quotes it actually reclassified. If the events feeds fail, the scan
+  * still runs on title-only classification rather than failing outright. */
+ eventJoin:{feeds:FeedStatus[];reclassifiedCount:number};
  opportunities:ScanOpportunities;
 };
 
@@ -47,8 +55,10 @@ export function categoryBreakdownOf(quotes:ContractQuote[]):Record<string,number
 }
 
 export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport>{
- const [kalshi,polymarket]=await Promise.all([fetchKalshiMarkets(),fetchPolymarketMarkets()]);
- const quotes=[...kalshi.quotes,...polymarket.quotes];
+ const [kalshi,polymarket,kalshiEvents,polymarketEvents]=await Promise.all([
+  fetchKalshiMarkets(),fetchPolymarketMarkets(),fetchKalshiEvents(),fetchPolymarketEvents()
+ ]);
+ const rawQuotes=[...kalshi.quotes,...polymarket.quotes];
  const feeds:FeedStatus[]=[
   kalshi.ok
    ?{venue:'Kalshi',ok:true,count:kalshi.quotes.length}
@@ -57,10 +67,24 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
    ?{venue:'Polymarket',ok:true,count:polymarket.quotes.length}
    :{venue:'Polymarket',ok:false,count:0,error:polymarket.error}
  ];
+ const eventJoinFeeds:FeedStatus[]=[
+  kalshiEvents.ok
+   ?{venue:'Kalshi events',ok:true,count:kalshiEvents.events.length}
+   :{venue:'Kalshi events',ok:false,count:0,error:kalshiEvents.error},
+  polymarketEvents.ok
+   ?{venue:'Polymarket events',ok:true,count:polymarketEvents.events.length}
+   :{venue:'Polymarket events',ok:false,count:0,error:polymarketEvents.error}
+ ];
+ const events:DiscoveredEvent[]=[
+  ...(kalshiEvents.ok?kalshiEvents.events:[]),
+  ...(polymarketEvents.ok?polymarketEvents.events:[])
+ ];
+ const {quotes,reclassifiedCount}=applyEventCategoryJoin(rawQuotes,buildEventCategoryIndex(events));
  return {
   generatedAt:new Date().toISOString(),
   feeds,
   categoryBreakdown:categoryBreakdownOf(quotes),
+  eventJoin:{feeds:eventJoinFeeds,reclassifiedCount},
   opportunities:scanAllStrategies(quotes,fees)
  };
 }

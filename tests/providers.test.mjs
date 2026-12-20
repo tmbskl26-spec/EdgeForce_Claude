@@ -41,6 +41,17 @@ test('normalizeKalshiMarkets builds a joined title, classifies category, and kee
  assert.equal(q.executionEnabled,false);
 });
 
+test('normalizeKalshiMarkets passes through event_ticker (falling back to series_ticker) as eventId for the event-category join',()=>{
+ const quotes=normalizeKalshiMarkets({markets:[
+  {ticker:'A',event_ticker:'EVT-1',series_ticker:'SER-1',title:'With event ticker',yes_bid_dollars:'0.5'},
+  {ticker:'B',series_ticker:'SER-2',title:'Series ticker only',yes_bid_dollars:'0.5'},
+  {ticker:'C',title:'Neither',yes_bid_dollars:'0.5'}
+ ]});
+ assert.equal(quotes[0].eventId,'EVT-1');
+ assert.equal(quotes[1].eventId,'SER-2');
+ assert.equal(quotes[2].eventId,undefined);
+});
+
 test('normalizeKalshiMarkets drops non-positive or non-numeric prices',()=>{
  const quotes=normalizeKalshiMarkets({markets:[
   {ticker:'A',title:'Zero-priced market',yes_bid_dollars:'0',yes_ask_dollars:'0'},
@@ -64,6 +75,17 @@ test('normalizePolymarketMarkets reads bestBid/bestAsk, classifies category, and
  assert.equal(q.volume,5000);
  assert.equal(q.expiresAt,'2026-12-31T00:00:00Z');
  assert.equal(q.noAsk,undefined);
+});
+
+test('normalizePolymarketMarkets reads eventId directly or from a nested events[0].id for the event-category join',()=>{
+ const quotes=normalizePolymarketMarkets([
+  {id:'1',question:'Direct eventId',bestBid:'0.5',eventId:'evt-direct'},
+  {id:'2',question:'Nested events array',bestBid:'0.5',events:[{id:'evt-nested'}]},
+  {id:'3',question:'Neither',bestBid:'0.5'}
+ ]);
+ assert.equal(quotes[0].eventId,'evt-direct');
+ assert.equal(quotes[1].eventId,'evt-nested');
+ assert.equal(quotes[2].eventId,undefined);
 });
 
 test('normalizePolymarketMarkets rejects out-of-range probabilities as bad data',()=>{

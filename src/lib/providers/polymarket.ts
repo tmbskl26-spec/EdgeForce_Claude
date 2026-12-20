@@ -22,6 +22,12 @@ export type GammaMarket={
  bestAsk?:string|number;
  endDate?:string;
  end_date_iso?:string;
+ /** gamma-api market rows reference their parent event in one of these
+  * shapes depending on which query produced them — field name unverified
+  * from this sandbox (same honesty caveat as the rest of this module), so
+  * both are read defensively and either is accepted. */
+ eventId?:string;
+ events?:Array<{id?:string}>;
 };
 
 function numberValue(value:unknown):number|undefined{
@@ -51,6 +57,8 @@ export function normalizePolymarketMarkets(rows:GammaMarket[]):ContractQuote[]{
   if(volume!==undefined&&volume>0)quote.volume=volume;
   if(liquidity!==undefined&&liquidity>0)quote.liquidity=liquidity;
   if(expiresAt)quote.expiresAt=expiresAt;
+  const eventId=row.eventId||row.events?.[0]?.id;
+  if(eventId)quote.eventId=eventId;
   return quote;
  }).filter(q=>q.title&&(q.yesBid!==undefined||q.yesAsk!==undefined));
 }

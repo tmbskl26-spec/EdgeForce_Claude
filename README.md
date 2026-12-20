@@ -104,6 +104,20 @@ venues' event endpoints are best-effort, same honesty caveat as the
 market-level feeds: unverified from this sandbox, verified for real only by
 the `discover.yml` workflow run.
 
+Added the market↔event category join (`src/lib/eventCategoryJoin.ts`),
+wired into `runLiveScan`: the main scan now also fetches both venues'
+event-level feeds in parallel with the market-level ones, and any quote
+whose own title classified as OTHER gets reclassified using its parent
+event's category — exactly the event-level classification the discovery
+feed already proved correct (SPORTS=834 there vs SPORTS=247 on the
+market-level feed alone, from the same live run). A quote that already has
+a specific category is never overridden. `ScanReport.eventJoin` reports
+both event feeds' status and how many quotes were actually reclassified,
+so this is honest about whether it did anything, not just that it ran.
+Both market providers (`kalshi.ts`, `polymarket.ts`) now thread an optional
+`eventId` through (`event_ticker`/`series_ticker` for Kalshi, `eventId` or
+nested `events[0].id` for Polymarket) so quotes can be joined to events.
+
 `categoryClassifier.ts` was under-matching real sports/politics/etc.
 markets whose title has no domain keyword at all (a plain moneyline market
 like "Lakers vs. Celtics — Who wins?" has no league or stat word in it) —

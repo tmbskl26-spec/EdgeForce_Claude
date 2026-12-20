@@ -14,6 +14,8 @@ import {classifyMarketCategory} from '../categoryClassifier.ts';
 
 export type KalshiMarket={
  ticker?:string;
+ event_ticker?:string;
+ series_ticker?:string;
  title?:string;
  subtitle?:string;
  yes_sub_title?:string;
@@ -65,6 +67,7 @@ export function normalizeKalshiMarkets(payload:KalshiMarketsResponse):ContractQu
   if(volume!==undefined&&volume>0)quote.volume=volume;
   if(liquidity!==undefined&&liquidity>0)quote.liquidity=liquidity;
   if(expiresAt)quote.expiresAt=expiresAt;
+  if(row.event_ticker||row.series_ticker)quote.eventId=row.event_ticker||row.series_ticker;
   return quote;
  }).filter(q=>q.title&&(q.yesBid!==undefined||q.yesAsk!==undefined));
 }

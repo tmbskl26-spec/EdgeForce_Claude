@@ -35,7 +35,12 @@ async function main(){
   .sort((a,b)=>b[1]-a[1])
   .map(([category,count])=>`${category}=${count}`)
   .join(', ')||'(none)';
+ const eventJoinSummary=report.eventJoin.feeds
+  .map(f=>f.ok?`${f.venue}=${f.count} events`:`${f.venue}=FAILED (${f.error})`)
+  .join(', ');
  console.error(`\nFeeds: ${feedSummary}`);
+ console.error(`Event feeds (for category join): ${eventJoinSummary}`);
+ console.error(`Quotes reclassified from OTHER via event-category join: ${report.eventJoin.reclassifiedCount}`);
  console.error(`By category: ${categorySummary}`);
  console.error(`Opportunities found: ${total} — all status 'candidate', none independently verified or executable.`);
 }

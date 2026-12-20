@@ -1,0 +1,51 @@
+name: Check CORS headers on both venues' public APIs
+
+# One-off diagnostic, not part of the scan pipeline. Answers a specific
+# question: can a page running in someone's browser (not a server) call
+# api.elections.kalshi.com / gamma-api.polymarket.com directly? That needs
+# the venue's own CORS response headers (Access-Control-Allow-Origin),
+# which is a different question from "can a server reach them at all" —
+# every other workflow here already answers that one (yes). This checks it
+# with a real browser-style preflight from a GitHub-hosted runner, since
+# this project's sandbox can't reach either host to check it directly.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  cors-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Kalshi — simple GET with an Origin header
+        run: |
+          echo "### Kalshi: GET /trade-api/v2/markets with Origin: https://example.com"
+          curl -s -D - -o /dev/null \
+            -H "Origin: https://example.com" \
+            "https://api.elections.kalshi.com/trade-api/v2/markets?limit=1"
+
+      - name: Kalshi — CORS preflight (OPTIONS)
+        run: |
+          echo "### Kalshi: OPTIONS preflight"
+          curl -s -D - -o /dev/null -X OPTIONS \
+            -H "Origin: https://example.com" \
+            -H "Access-Control-Request-Method: GET" \
+            "https://api.elections.kalshi.com/trade-api/v2/markets?limit=1"
+
+      - name: Polymarket — simple GET with an Origin header
+        run: |
+          echo "### Polymarket: GET /markets with Origin: https://example.com"
+          curl -s -D - -o /dev/null \
+            -H "Origin: https://example.com" \
+            "https://gamma-api.polymarket.com/markets?limit=1"
+
+      - name: Polymarket — CORS preflight (OPTIONS)
+        run: |
+          echo "### Polymarket: OPTIONS preflight"
+          curl -s -D - -o /dev/null -X OPTIONS \
+            -H "Origin: https://example.com" \
+            -H "Access-Control-Request-Method: GET" \
+            "https://gamma-api.polymarket.com/markets?limit=1"

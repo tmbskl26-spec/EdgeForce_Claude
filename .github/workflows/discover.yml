@@ -11,12 +11,18 @@ name: Discover real event ids (sports, crypto, stocks)
 #
 # Detect-and-alert only: reads public market data, places no orders, writes
 # no trading credentials.
+#
+# This also commits the latest report to data/events-report.json on main,
+# so the live dashboard (an HTML page with no server of its own) can fetch
+# it over plain HTTPS from raw.githubusercontent.com — GitHub Actions
+# artifacts require auth to download and can't be fetched client-side, but a
+# committed file in a public repo can.
 
 on:
   workflow_dispatch: {}
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   discover:
@@ -59,3 +65,18 @@ jobs:
           name: events-report
           path: events-report.json
           retention-days: 14
+
+      - name: Publish latest report for the live dashboard
+        if: always()
+        continue-on-error: true # best-effort: a failed publish shouldn't fail an otherwise-successful run
+        run: |
+          mkdir -p data
+          cp events-report.json data/events-report.json
+          if [ -n "$(git status --porcelain data/events-report.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/events-report.json
+            git commit -m "Update latest events report"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

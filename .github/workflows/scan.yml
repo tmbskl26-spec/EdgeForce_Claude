@@ -12,6 +12,12 @@ name: Scan public prediction-market feeds
 # Detect-and-alert only: this workflow reads public market data and reports
 # findings. It never places an order and never writes any trading
 # credentials.
+#
+# This also commits the latest report to data/scan-report.json on main, so
+# the live dashboard (an HTML page with no server of its own) can fetch it
+# over plain HTTPS from raw.githubusercontent.com — GitHub Actions artifacts
+# require auth to download and can't be fetched client-side, but a committed
+# file in a public repo can.
 
 on:
   schedule:
@@ -19,7 +25,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   scan:
@@ -62,3 +68,18 @@ jobs:
           name: scan-report
           path: scan-report.json
           retention-days: 14
+
+      - name: Publish latest report for the live dashboard
+        if: always()
+        continue-on-error: true # best-effort: a failed publish shouldn't fail an otherwise-successful scan
+        run: |
+          mkdir -p data
+          cp scan-report.json data/scan-report.json
+          if [ -n "$(git status --porcelain data/scan-report.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/scan-report.json
+            git commit -m "Update latest scan report"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

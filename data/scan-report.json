@@ -1,11 +1,10 @@
 {
-  "generatedAt": "2026-12-20T23:02:42.784Z",
+  "generatedAt": "2026-12-20T23:58:46.538Z",
   "feeds": [
     {
       "venue": "Kalshi",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429"
+      "ok": true,
+      "count": 3072
     },
     {
       "venue": "Polymarket",
@@ -14,11 +13,11 @@
     }
   ],
   "categoryBreakdown": {
-    "GEOPOLITICS": 239,
-    "OTHER": 401,
-    "POLITICS": 505,
+    "OTHER": 3474,
+    "GEOPOLITICS": 238,
+    "POLITICS": 504,
     "SPORTS": 263,
-    "CRYPTO": 189,
+    "CRYPTO": 190,
     "ECONOMICS": 64,
     "TECH": 214,
     "ENTERTAINMENT": 38,
@@ -32,7 +31,7 @@
       {
         "venue": "Kalshi events",
         "ok": true,
-        "count": 200
+        "count": 800
       },
       {
         "venue": "Polymarket events",
@@ -40,7 +39,7 @@
         "count": 2100
       }
     ],
-    "reclassifiedCount": 404
+    "reclassifiedCount": 403
   },
   "opportunities": {
     "crossVenueArbitrage": [],

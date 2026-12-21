@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Edgeforce scanner — live</title>
+<meta name="description" content="Live dashboard pulling real-time data directly from Kalshi and Polymarket: feed health, category coverage, and discovered events for sports, crypto, and finance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand"><h1>Edgeforce scanner</h1><span class="tag">Kalshi · Polymarket — live</span></div>
+      <span class="updated" id="updated">—</span>
+    </div>
+    <div class="refresh-row">
+      <button id="refreshBtn" type="button">Refresh now</button>
+      <label class="auto"><input type="checkbox" id="autoToggle"> Auto-refresh every 60s</label>
+    </div>
+  </header>
+
+  <div id="loadState" class="state"><div class="spinner"></div>Connecting to Kalshi and Polymarket…</div>
+
+  <div id="content" hidden>
+    <div class="status-grid" id="statusGrid"></div>
+
+    <div class="panel">
+      <h2>Category coverage</h2>
+      <p class="sub">Combined live quote count per category across both venues, fetched just now.</p>
+      <div class="bars" id="categoryBars"></div>
+      <div class="join-note" id="joinNote"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Discovered events</h2>
+      <p class="sub">Real, live event ids from each venue's event-level feed, for sports, crypto, and finance.</p>
+      <div class="tabs" id="evtTabs"></div>
+      <input type="text" class="evt-search" id="evtSearch" placeholder="Filter by title or event id…">
+      <div class="evt-count" id="evtCount"></div>
+      <div class="evt-list" id="evtList"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Opportunities</h2>
+      <p class="sub">Not computed on this page — see why below.</p>
+      <p class="evt-empty" style="padding:10px 0;text-align:left;">
+        This page shows live feed health, category coverage, and discovered events only. Opportunity
+        detection (cross-venue arbitrage, single-venue overround, calendar-term structure) runs on a
+        schedule in <a href="https://github.com/tmbskl26-spec/EdgeForce_Claude" target="_blank" rel="noopener">the repo's GitHub Actions scanner</a>,
+        which writes <code class="mono">data/scan-report.json</code> — kept there on purpose rather than
+        duplicated here, so there's one source of truth for anything that claims to find an opportunity.
+        Every opportunity that scanner finds is <span class="mono">status: candidate</span>,
+        detect-and-alert only — nothing in this project places an order.
+      </p>
+    </div>
+  </div>
+
+  <footer class="meta">
+    Polymarket is fetched directly from your browser (it allows cross-origin requests). Kalshi blocks
+    that, so it's fetched through this site's own serverless function instead — both calls happen fresh
+    on every refresh. Source: <a href="https://github.com/tmbskl26-spec/EdgeForce_Claude" target="_blank" rel="noopener">tmbskl26-spec/EdgeForce_Claude</a>.
+  </footer>
+</div>
+
+<script src="classifier.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* Same dark-terminal design language as the project's Claude Artifact
+   dashboard — kept visually consistent on purpose. This page's CSP is
+   whatever Netlify serves by default (none of Artifacts' connect-src
+   restriction), which is exactly why it can fetch Polymarket directly. */
+:root{
+  --bg:#f3f2ee; --panel:#ffffff; --panel2:#ece9e2; --border:#ddd8cc;
+  --fg:#1c1a16; --sub:#6b6557; --accent:#0f7a52; --accent-soft:#e4f3ec;
+  --warn:#9a6a00; --warn-soft:#fbf0d9; --bad:#a6342a; --bad-soft:#fbe8e5;
+  --ok:#0f7a52;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d100e; --panel:#161b17; --panel2:#1d231e; --border:#2b332c;
+    --fg:#eef0ea; --sub:#9aa294; --accent:#52e3a4; --accent-soft:#132821;
+    --warn:#e3b64f; --warn-soft:#2b2311; --bad:#ff6b5e; --bad-soft:#2b1613;
+    --ok:#52e3a4;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d100e; --panel:#161b17; --panel2:#1d231e; --border:#2b332c;
+  --fg:#eef0ea; --sub:#9aa294; --accent:#52e3a4; --accent-soft:#132821;
+  --warn:#e3b64f; --warn-soft:#2b2311; --bad:#ff6b5e; --bad-soft:#2b1613;
+  --ok:#52e3a4;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:860px;margin:0 auto;padding-bottom:64px;}
+h1,h2,h3{font-family:var(--font-display);margin:0;letter-spacing:-.01em;}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+a{color:var(--accent);}
+
+header.top{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:5;
+  background:var(--bg);border-bottom:1px solid var(--border);
+  padding:14px 0 12px;margin-bottom:18px;
+}
+.brand-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.brand{display:flex;align-items:baseline;gap:8px;}
+.brand h1{font-size:1.3rem;font-weight:700;}
+.brand .tag{font-size:.68rem;color:var(--sub);text-transform:uppercase;letter-spacing:.08em;}
+.updated{font-size:.74rem;color:var(--sub);white-space:nowrap;}
+.refresh-row{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;}
+button{font-family:var(--font-body);cursor:pointer;border:1px solid var(--border);background:var(--panel2);color:var(--fg);
+  border-radius:8px;padding:7px 13px;font-size:.8rem;font-weight:600;}
+button:hover{border-color:var(--accent);}
+button:disabled{opacity:.55;cursor:default;}
+.auto{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--sub);}
+
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:18px;}
+.status-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+.status-card .venue{font-size:.72rem;color:var(--sub);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;}
+.pill.ok{background:var(--accent-soft);color:var(--ok);}
+.pill.bad{background:var(--bad-soft);color:var(--bad);}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.status-card .count{font-family:var(--font-mono);font-size:1.15rem;margin-top:6px;}
+.status-card .err{font-size:.7rem;color:var(--bad);margin-top:4px;word-break:break-word;}
+
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px;}
+.panel h2{font-size:1rem;margin-bottom:2px;}
+.panel .sub{font-size:.78rem;color:var(--sub);margin:2px 0 12px;}
+
+.bars{display:flex;flex-direction:column;gap:7px;}
+.bar-row{display:grid;grid-template-columns:96px 1fr 46px;align-items:center;gap:8px;font-size:.78rem;}
+.bar-row .label{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bar-track{background:var(--panel2);border-radius:5px;height:9px;overflow:hidden;}
+.bar-fill{height:100%;background:var(--accent);border-radius:5px;}
+.bar-row .n{text-align:right;font-family:var(--font-mono);color:var(--sub);}
+
+.join-note{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--sub);margin-top:10px;}
+.join-note b{color:var(--fg);font-family:var(--font-mono);}
+
+.tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap;}
+.tabs button[data-cat]{background:transparent;border:1px solid var(--border);}
+.tabs button[data-cat].active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+.evt-search{width:100%;margin-bottom:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;
+  background:var(--panel2);color:var(--fg);font-size:.82rem;font-family:var(--font-body);}
+.evt-search:focus{outline:1px solid var(--accent);}
+.evt-list{display:flex;flex-direction:column;gap:1px;max-height:420px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;}
+.evt-row{display:flex;flex-direction:column;gap:2px;padding:9px 11px;background:var(--panel);border-bottom:1px solid var(--border);}
+.evt-row:last-child{border-bottom:none;}
+.evt-row .id-line{display:flex;gap:8px;align-items:baseline;min-width:0;}
+.evt-row .venue-tag{font-size:.64rem;font-weight:700;text-transform:uppercase;color:var(--sub);flex:none;}
+.evt-row .id{font-family:var(--font-mono);font-size:.74rem;color:var(--accent);min-width:0;overflow-x:auto;white-space:nowrap;}
+.evt-row .title{font-size:.84rem;}
+.evt-empty{padding:28px 10px;text-align:center;color:var(--sub);font-size:.85rem;}
+.evt-count{font-size:.74rem;color:var(--sub);margin-bottom:8px;}
+
+.state{padding:30px 10px;text-align:center;color:var(--sub);font-size:.88rem;}
+.state.error{color:var(--bad);}
+.spinner{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--border);border-top-color:var(--accent);
+  margin:0 auto 10px;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion: reduce){.spinner{animation-duration:2.4s;}}
+
+footer.meta{font-size:.72rem;color:var(--sub);text-align:center;margin-top:8px;}
+footer.meta a{color:var(--sub);text-decoration:underline;}
+
+@media(max-width:480px){
+  .bar-row{grid-template-columns:72px 1fr 40px;}
+}

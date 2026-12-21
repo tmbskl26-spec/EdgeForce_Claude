@@ -73,6 +73,68 @@ Everything `npm run scan` prints is `status: 'candidate'` — detect-and-alert
 only. See each strategy module's header comment for exactly what it does
 and doesn't verify before you act on anything it surfaces.
 
+## Live dashboard (`web/`, Netlify)
+
+`web/` is a plain static site, separate from the Claude Artifact dashboard
+and from the scanner's own Node/TypeScript code — it exists because an
+Artifact's Content-Security-Policy only allows `fetch()` to the artifact's
+own origin (confirmed via a real-viewer check that showed an explicit CSP
+violation calling an outside host), so the Artifact dashboard can only ever
+show a snapshot, refreshed when it's republished. A plain site hosted
+outside an Artifact has no such restriction, so this one is genuinely
+live: it calls both venues again on every page load and on every refresh.
+
+What it can and can't call directly, verified for real (not guessed) via
+`.github/workflows/cors-check.yml` dispatched against the actual APIs:
+
+- **Polymarket** (`gamma-api.polymarket.com`) sent
+  `access-control-allow-origin: *` on both a plain `GET` and an `OPTIONS`
+  preflight carrying a browser `Origin` header — any web page can call it
+  directly. `web/app.js` does, with no backend involved.
+- **Kalshi** (`api.elections.kalshi.com`) returned `HTTP 403` with no CORS
+  headers at all to the same two requests — it actively refuses a browser
+  calling it from another origin, needs-no-API-key or not. A
+  server-to-server call is unaffected (this repo's own scanner already
+  makes one, hourly, via GitHub Actions), so Kalshi is read through
+  `netlify/functions/kalshi.mjs` instead, a small serverless function that
+  runs on Netlify's own servers and that `web/app.js` calls same-site.
+
+Layout:
+- `web/index.html`, `web/styles.css`, `web/app.js`, `web/classifier.js` —
+  the page itself. Visually matches the Claude Artifact dashboard on
+  purpose (same dark-terminal design), but every number on it is live.
+- `netlify/functions/kalshi.mjs` + `netlify/functions/lib/classifier.mjs` —
+  the Kalshi proxy function and its classifier.
+- `netlify.toml` — tells Netlify `web/` is the publish directory and
+  `netlify/functions` is the functions directory.
+
+**Deliberate scope limit, stated plainly:** this page shows live feed
+health, live category coverage, and live discovered events. It does not
+reimplement cross-venue arbitrage / single-venue overround / calendar-term
+strategy detection in browser JS — that logic stays in
+`src/lib/strategies/*.ts`, running on the existing GitHub Actions schedule,
+so there is exactly one place anything calls itself an "opportunity"
+rather than two copies that could quietly drift apart. The page says this
+to whoever's looking at it and links back to the repo's own scan report.
+
+**Why there are two hand-ported classifier copies** (`netlify/functions/lib/classifier.mjs`,
+`web/classifier.js`) instead of importing `src/lib/categoryClassifier.ts`:
+a Netlify Function bundles independently (esbuild, no shared build step
+into this repo's TypeScript), and a browser can't `import` a `.ts` file at
+all. Both copies carry a comment saying to update them by hand if the
+original changes — small and explicit beats a fragile cross-bundle import.
+
+**What's verified here vs. what needs a real Netlify deploy to verify:**
+syntax-checked (`node --check`) and the Kalshi function's pagination and
+field-mapping logic exercised against a mocked `fetch`, matching the
+already-unit-tested TypeScript originals line for line. What this sandbox
+*can't* verify — because its outbound proxy blocks both APIs, same as
+everywhere else in this project — is the function actually running on
+Netlify's infrastructure and a real browser actually calling both venues
+live. That needs deploying `web/` + `netlify/functions/` to an actual
+Netlify site (pointing it at this repo, or `netlify deploy`), which needs
+your Netlify account — not something this sandbox has credentials for.
+
 ## Status
 
 4 of 7 backlog strategies built and tested, wired to live public feeds.

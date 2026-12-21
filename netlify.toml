@@ -1,0 +1,37 @@
+# Netlify config for the "web/" static dashboard.
+#
+# Why this exists at all: a Claude Artifact can only fetch same-origin data
+# (its Content-Security-Policy blocks every external host) — confirmed via
+# a real-viewer check that showed a CSP violation calling
+# raw.githubusercontent.com directly from inside a published Artifact. That
+# is a platform rule on Artifacts specifically, not a CORS problem, so a
+# plain site hosted here (no such CSP) is the way to get a genuinely live
+# dashboard instead of a refresh-on-request snapshot.
+#
+# What's genuinely live from here, and why, per a dedicated CORS check run
+# via GitHub Actions (.github/workflows/cors-check.yml) against the real
+# APIs, not guessed:
+#   - Polymarket (gamma-api.polymarket.com) sends
+#     `access-control-allow-origin: *` on both GET and the OPTIONS
+#     preflight — a browser can call it directly, so web/app.js does.
+#   - Kalshi (api.elections.kalshi.com) returned HTTP 403 with no CORS
+#     headers to both a simple GET and an OPTIONS preflight carrying a
+#     browser-style Origin header — it actively blocks direct browser
+#     calls. A server-to-server call still works fine (that's exactly what
+#     this repo's own GitHub Actions scanner already does), so Kalshi is
+#     read through the kalshi() function below instead, which runs on
+#     Netlify's servers, not in the visitor's browser.
+
+[build]
+  publish = "web"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Let a visitor's browser cache nothing stale for long, since the whole
+# point of this page is to show live data.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "no-cache"

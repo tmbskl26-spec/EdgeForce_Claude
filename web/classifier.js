@@ -1,0 +1,40 @@
+// Hand-ported mirror of src/lib/categoryClassifier.ts — see
+// netlify/functions/lib/classifier.mjs for why this is a copy rather than
+// an import (three runtimes: Node/TS scanner, Netlify Function, browser).
+// KEEP IN SYNC BY HAND with src/lib/categoryClassifier.ts.
+"use strict";
+
+var TITLE_RULES = [
+ ['SPORTS',/\b(nfl|nba|wnba|mlb|nhl|ncaa|football|basketball|baseball|hockey|soccer|tennis|ufc|mma|golf|world cup|super bowl|championship|playoffs?|formula 1|f1|cricket|rugby|rebounds?|boards?|assists?|steals?|blocks?|three[- ]?pointers?|double-double|triple-double)\b/i],
+ ['POLITICS',/\b(election|president|senate|house|congress|governor|democrat|republican|primary|nominee|vote|ballot|poll|midterm|cabinet)\b/i],
+ ['ECONOMICS',/\b(fed|federal reserve|inflation|cpi|gdp|unemployment|jobs report|interest rate|rate cut|rate hike|recession|tariff|payroll|pce)\b/i],
+ ['CRYPTO',/\b(bitcoin|btc|ethereum|eth|crypto|solana|sol|token|blockchain|dogecoin|xrp|stablecoin)\b/i],
+ ['WEATHER',/\b(weather|temperature|rain|snow|hurricane|storm|tornado|precipitation|heat|cold|wind|landfall)\b/i],
+ ['TECH',/\b(ai|artificial intelligence|openai|apple|google|microsoft|nvidia|tesla|spacex|launch|iphone|software|chip|semiconductor|robotaxi)\b/i],
+ ['ENTERTAINMENT',/\b(movie|film|box office|oscar|emmy|grammy|album|song|celebrity|netflix|tv|show|award|streaming)\b/i],
+ ['GEOPOLITICS',/\b(war|ceasefire|invasion|ukraine|russia|china|taiwan|israel|iran|nato|sanction|treaty|military|missile|peace deal)\b/i],
+ ['SCIENCE',/\b(science|space|nasa|climate|vaccine|fda|drug|trial|research|asteroid|moon|mars|spacecraft)\b/i],
+ ['LEGAL',/\b(court|supreme court|lawsuit|ruling|judge|indictment|conviction|trial|legal|ban|regulation|appeal)\b/i],
+ ['FINANCE',/\b(stock|s&p|nasdaq|dow|oil|gold|treasury|yield|earnings|ipo|market cap|mortgage|bond|commodity)\b/i]
+];
+
+var VENUE_LABEL_RULES = [
+ ['SPORTS',/\bsports?\b/i],
+ ['POLITICS',/\bpolitics?\b|\bpolitical\b|\belections?\b/i],
+ ['ECONOMICS',/\beconomy\b|\beconomics?\b/i],
+ ['CRYPTO',/\bcrypto(?:currency)?\b/i],
+ ['TECH',/\btech(?:nology)?\b/i],
+ ['ENTERTAINMENT',/\bentertainment\b|\bpop culture\b/i],
+ ['GEOPOLITICS',/\bgeopolitics\b|\bworld affairs\b/i],
+ ['LEGAL',/\blegal\b/i],
+ ['FINANCE',/\bfinance\b|\bfinancial\b|\bbusiness\b/i]
+];
+
+function classifyMarketCategory(title, venueCategory) {
+ for (var i = 0; i < TITLE_RULES.length; i++) if (TITLE_RULES[i][1].test(title)) return TITLE_RULES[i][0];
+ var label = (venueCategory == null ? '' : venueCategory).trim();
+ if (label) for (var j = 0; j < VENUE_LABEL_RULES.length; j++) if (VENUE_LABEL_RULES[j][1].test(label)) return VENUE_LABEL_RULES[j][0];
+ return 'OTHER';
+}
+
+window.EdgeforceClassifier = { classifyMarketCategory: classifyMarketCategory };

@@ -1,0 +1,80 @@
+name: Check Polymarket US vs polymarket.com and event-nested player props
+
+# One-off diagnostic, not part of the scan pipeline. Two specific questions
+# this repo has never checked, raised by the user pasting a real polymarket.us
+# page showing single-game player props (e.g. "Ivica Zubac 20+ points") for
+# a specific NBA game that do NOT show up anywhere in this repo's own
+# events-report.json (checked 2026-12-21: of 934 discovered SPORTS events,
+# only season-long leaderboard markets matched prop keywords — zero
+# single-game player props):
+#
+#   1. Is polymarket.us (the CFTC-regulated US entity, per its own footer:
+#      "Polymarket US is operated by QCX LLC d/b/a Polymarket US, a
+#      CFTC-regulated Designated Contract Market") served by a DIFFERENT API
+#      host than gamma-api.polymarket.com, which is all this repo has ever
+#      queried? If so, this scanner may have been reading the wrong venue's
+#      data this whole time for anything US-specific.
+#   2. Separately: does a specific game EVENT's own response (fetched by id
+#      or slug, not the flat /markets or /events list) include a nested
+#      markets array with the individual player-prop contracts, i.e. are
+#      player props only reachable by fetching one event at a time rather
+#      than ever appearing in a flat list?
+#
+# This sandbox can't reach any of these hosts directly (same network
+# restriction behind every other diagnostic workflow here), so this runs on
+# a GitHub-hosted runner instead and reports raw, unedited output.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the real polymarket.us game page and look for its API host(s)
+        run: |
+          echo "### GET https://polymarket.us/sports/nba/nba-ind-lac-2026-12-20"
+          curl -s -L "https://polymarket.us/sports/nba/nba-ind-lac-2026-12-20" -o page.html
+          echo "bytes: $(wc -c < page.html)"
+          echo "--- any *.polymarket* or api-looking hostnames referenced in the page/scripts ---"
+          grep -Eo '"[a-zA-Z0-9.-]*polymarket[a-zA-Z0-9.-]*"' page.html | sort -u | head -50
+          grep -Eo 'https?://[a-zA-Z0-9.-]*\.(polymarket|polymarketexchange)\.[a-zA-Z]+[a-zA-Z0-9./_-]*' page.html | sort -u | head -50
+          echo "--- script src attributes (to fetch bundles for a deeper host search if needed) ---"
+          grep -Eo '<script[^>]*src="[^"]+"' page.html | sed -E 's/.*src="([^"]+)".*/\1/' | sort -u | head -30
+
+      - name: Try candidate US-specific API hosts directly
+        run: |
+          for host in \
+            "gamma-api.polymarket.us" \
+            "data-api.polymarket.us" \
+            "clob.polymarket.us" \
+            "strapi-matic.polymarket.us" \
+            "polymarket.us/api" \
+          ; do
+            echo "### https://$host/markets?limit=1"
+            curl -s -o /dev/null -w "status=%{http_code}\n" "https://$host/markets?limit=1" || echo "(connection failed)"
+          done
+
+      - name: gamma-api.polymarket.com — flat markets filtered by this game's slug
+        run: |
+          echo "### GET /markets?slug=nba-ind-lac-2026-12-20"
+          curl -s "https://gamma-api.polymarket.com/markets?slug=nba-ind-lac-2026-12-20" | head -c 3000
+          echo
+          echo "### GET /markets?slug=nba-ind-lac-2026-12-20&limit=50 (in case slug needs variants)"
+          curl -s "https://gamma-api.polymarket.com/markets?limit=5&order=volumeNum&ascending=false&closed=false" | head -c 500
+
+      - name: gamma-api.polymarket.com — event by slug, looking for a nested markets array
+        run: |
+          echo "### GET /events?slug=nba-ind-lac-2026-12-20"
+          curl -s "https://gamma-api.polymarket.com/events?slug=nba-ind-lac-2026-12-20" -o event.json
+          echo "bytes: $(wc -c < event.json)"
+          head -c 4000 event.json
+          echo
+          echo "--- does the response contain a nested 'markets' key? ---"
+          grep -o '"markets"' event.json | wc -l
+          echo "--- any player-stat keywords (points/rebounds/assists/etc) anywhere in this event's response? ---"
+          grep -Eio '"[^"]*(points?|rebounds?|assists?|steals?|blocks?)[^"]*"' event.json | sort -u | head -30

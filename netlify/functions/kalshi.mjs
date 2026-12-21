@@ -136,4 +136,10 @@ export default async (request) => {
  }
 };
 
-export const config = { path: '/.netlify/functions/kalshi' };
+// No `export const config = { path: ... }` here on purpose: a Netlify
+// Agent Runner deploy (2026-12-20) found that setting path to this
+// function's own reserved default path ('/.netlify/functions/kalshi')
+// makes Netlify refuse to route it at all — the endpoint 404'd and the
+// dashboard's Kalshi feed never loaded. Every Netlify Function is already
+// served at /.netlify/functions/<name> with no config needed; only set
+// `config.path` to move a function to a custom route.

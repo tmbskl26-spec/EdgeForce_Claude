@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T23:54:48.551Z",
+  "generatedAt": "2026-12-22T01:31:53.759Z",
   "feeds": [
     {
       "venue": "Kalshi",
@@ -15,16 +15,16 @@
   ],
   "categoryBreakdown": {
     "GEOPOLITICS": 241,
-    "OTHER": 402,
-    "POLITICS": 511,
-    "SPORTS": 261,
-    "CRYPTO": 175,
+    "OTHER": 408,
+    "POLITICS": 509,
+    "SPORTS": 262,
+    "CRYPTO": 176,
     "ECONOMICS": 66,
-    "TECH": 221,
-    "ENTERTAINMENT": 32,
+    "TECH": 218,
+    "ENTERTAINMENT": 30,
     "FINANCE": 72,
     "SCIENCE": 7,
-    "WEATHER": 10,
+    "WEATHER": 9,
     "LEGAL": 1
   },
   "eventJoin": {
@@ -41,7 +41,7 @@
         "count": 2100
       }
     ],
-    "reclassifiedCount": 410
+    "reclassifiedCount": 407
   },
   "opportunities": {
     "crossVenueArbitrage": [],

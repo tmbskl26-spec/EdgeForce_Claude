@@ -1,0 +1,60 @@
+name: Check a free live-scores API for live game status and team names
+
+# One-off diagnostic, not part of any pipeline yet. Scoping the
+# "live-market-flow watch" feature (user request, 2026-12-22, after
+# watching a Kalshi "Robert Thomas 1+ assists" market swing 46%<->96%
+# several times during a live NHL game) needs a way to know, at any
+# moment, which games are currently live/in-progress and their team
+# names, so Kalshi/Polymarket markets can be matched to only the games
+# actually worth polling frequently. ESPN's public scoreboard API is
+# commonly used for this (keyless, no auth), but this repo has never
+# actually called it -- this checks it for real instead of assuming.
+#
+# This sandbox can't reach site.api.espn.com directly (same network
+# restriction behind every other diagnostic workflow here), so this runs
+# on a GitHub-hosted runner and reports raw, unedited output.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: NHL scoreboard (today)
+        run: |
+          echo "### GET site.api.espn.com/.../hockey/nhl/scoreboard"
+          curl -s -D - "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard" -o nhl.json
+          echo "bytes: $(wc -c < nhl.json)"
+          echo "--- event count ---"
+          grep -o '"id":"[0-9]*"' nhl.json | wc -l
+          echo "--- status/state fields present? (want something like STATUS_IN_PROGRESS / in) ---"
+          grep -Eo '"state":"[a-z]*"' nhl.json | sort -u
+          grep -Eo '"detail":"[^"]*"' nhl.json | sort -u | head -10
+          echo "--- team names/abbreviations sample ---"
+          grep -Eo '"abbreviation":"[A-Z]*"' nhl.json | sort -u | head -20
+          echo "--- one full event object, pretty-ish, for shape ---"
+          head -c 2500 nhl.json
+
+      - name: NBA scoreboard (today)
+        run: |
+          echo "### GET site.api.espn.com/.../basketball/nba/scoreboard"
+          curl -s -o nba.json -w "status=%{http_code}\n" "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+          echo "bytes: $(wc -c < nba.json)"
+          grep -Eo '"state":"[a-z]*"' nba.json | sort -u
+          grep -Eo '"abbreviation":"[A-Z]*"' nba.json | sort -u | head -20
+
+      - name: NFL scoreboard (today) and rate-limit sanity (5 quick repeats)
+        run: |
+          echo "### GET site.api.espn.com/.../football/nfl/scoreboard"
+          curl -s -o nfl.json -w "status=%{http_code}\n" "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+          echo "bytes: $(wc -c < nfl.json)"
+          echo "--- 5 quick repeated calls, to see if there's an obvious rate limit on tight polling ---"
+          for i in 1 2 3 4 5; do
+            curl -s -o /dev/null -w "call $i: status=%{http_code} time=%{time_total}s\n" "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard"
+            sleep 1
+          done

@@ -73,6 +73,40 @@ Everything `npm run scan` prints is `status: 'candidate'` — detect-and-alert
 only. See each strategy module's header comment for exactly what it does
 and doesn't verify before you act on anything it surfaces.
 
+## Player-prop markets (`polymarketEventMarkets.ts`)
+
+Confirmed live (2026-12-21, `.github/workflows/polymarket-us-check.yml`, dispatched
+against the real API — not guessed): Polymarket's per-player-stat prop
+markets (e.g. "Aaron Nesmith Over 1.5 Rebounds?") do not appear in the flat
+`/markets` feed under any pagination, and don't appear as their own rows in
+the flat `/events` feed either. For a real game
+(`nba-ind-lac-2026-12-20`), `GET /markets?slug=nba-ind-lac-2026-12-20`
+returned `[]`, while `GET /events?slug=nba-ind-lac-2026-12-20` returned one
+event carrying a nested `"markets"` array with dozens of real, individually
+tradeable prop contracts. The same run also ruled out a "Polymarket US has
+its own API" theory raised by the user pasting a real `polymarket.us`
+game page — `gamma-api.polymarket.us`, `data-api.polymarket.us` and
+`clob.polymarket.us` all fail to resolve, so `polymarket.us` is a frontend
+on the exact same `gamma-api.polymarket.com` backend this repo already
+queries.
+
+So `runLiveScan` now does one more thing after fetching both venues'
+markets and events: for every Polymarket event discovered in the SPORTS
+category, it fetches that event's own `/events?slug=X` response and pulls
+out its nested markets (`fetchEventMarketsBatch`, 8 at a time — a bounded
+worker pool, not one request per event in a burst, for the same
+rate-limit reason `kalshiEvents.ts`'s later-page handling exists). Quotes
+already present in the flat feed are not duplicated (deduped by id).
+Individual event fetch failures are tolerated — one bad slug or a
+rate-limited request drops that one event's props, not the whole scan —
+and the count of attempted/failed events and quotes added is reported in
+`ScanReport.polymarketEventMarkets`, printed by the CLI.
+
+Kalshi wasn't affected by this gap: its `/markets` feed is already
+paginated with no filter, so any Kalshi player-prop markets (if Kalshi
+lists any) were already included — the missing-props problem was
+Polymarket-specific.
+
 ## Live dashboard (`web/`, Netlify)
 
 `web/` is a plain static site, separate from the Claude Artifact dashboard

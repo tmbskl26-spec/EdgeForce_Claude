@@ -31,6 +31,7 @@ runnerSource=runnerSource
  .replace(/^import \{fetchPolymarketMarkets\}.*\n/m,"")
  .replace(/^import \{fetchKalshiEvents\}.*\n/m,"")
  .replace(/^import \{fetchPolymarketEvents\}.*\n/m,"")
+ .replace(/^import \{fetchEventMarketsBatch\}.*\n/m,"")
  .replace(/^import \{buildEventCategoryIndex,applyEventCategoryJoin\}.*\n/m,"")
  .replace("from './strategies/crossVenueArbitrage.ts'","from '"+crossVenueUrl+"'")
  .replace("from './strategies/singleVenueOverround.ts'","from '"+overroundUrl+"'")

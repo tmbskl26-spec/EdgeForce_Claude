@@ -10,6 +10,7 @@ import {fetchKalshiMarkets} from './providers/kalshi.ts';
 import {fetchPolymarketMarkets} from './providers/polymarket.ts';
 import {fetchKalshiEvents} from './providers/kalshiEvents.ts';
 import {fetchPolymarketEvents} from './providers/polymarketEvents.ts';
+import {fetchEventMarketsBatch} from './providers/polymarketEventMarkets.ts';
 import {scanCrossVenueArbitrage} from './strategies/crossVenueArbitrage.ts';
 import {scanSingleVenueOverround} from './strategies/singleVenueOverround.ts';
 import {scanCalendarTermStructure} from './strategies/calendarTermStructure.ts';
@@ -37,6 +38,15 @@ export type ScanReport={
   * quotes it actually reclassified. If the events feeds fail, the scan
   * still runs on title-only classification rather than failing outright. */
  eventJoin:{feeds:FeedStatus[];reclassifiedCount:number};
+ /** Player-prop (and other per-game) markets live nested inside each
+  * Polymarket event, not in any flat list — confirmed live (2026-12-21,
+  * .github/workflows/polymarket-us-check.yml) for a real game, where
+  * /markets?slug=<game> returned nothing but /events?slug=<game> held
+  * dozens of real player-stat contracts in its own "markets" array. This
+  * reports how that per-event fetch went: how many SPORTS events were
+  * attempted, how many failed individually (tolerated, not fatal — see
+  * polymarketEventMarkets.ts), and how many extra quotes it added. */
+ polymarketEventMarkets:{attempted:number;failed:number;quotesAdded:number};
  opportunities:ScanOpportunities;
 };
 
@@ -61,19 +71,30 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
  // feed rate-limited (HTTP 429) specifically when both of Kalshi's feeds
  // were fetched at once. The two *venues* still run in parallel with each
  // other, since they're separate hosts with separate rate limits.
- const [[kalshi,kalshiEvents],[polymarket,polymarketEvents]]=await Promise.all([
+ const [[kalshi,kalshiEvents],[polymarket,polymarketEvents,eventMarkets]]=await Promise.all([
   (async():Promise<[Awaited<ReturnType<typeof fetchKalshiMarkets>>,Awaited<ReturnType<typeof fetchKalshiEvents>>]>=>{
    const kalshiResult=await fetchKalshiMarkets();
    const kalshiEventsResult=await fetchKalshiEvents();
    return [kalshiResult,kalshiEventsResult];
   })(),
-  (async():Promise<[Awaited<ReturnType<typeof fetchPolymarketMarkets>>,Awaited<ReturnType<typeof fetchPolymarketEvents>>]>=>{
+  (async():Promise<[Awaited<ReturnType<typeof fetchPolymarketMarkets>>,Awaited<ReturnType<typeof fetchPolymarketEvents>>,Awaited<ReturnType<typeof fetchEventMarketsBatch>>]>=>{
    const polymarketResult=await fetchPolymarketMarkets();
    const polymarketEventsResult=await fetchPolymarketEvents();
-   return [polymarketResult,polymarketEventsResult];
+   // Player-prop markets don't appear in the flat /markets feed at all —
+   // see polymarketEventMarkets.ts's header for the live evidence. Fetched
+   // only after both of this venue's other feeds are done (not
+   // concurrently with them), for the same single-host request-rate
+   // reason the rest of this function already follows.
+   const sportsEventIds=polymarketEventsResult.ok
+    ?polymarketEventsResult.events.filter(e=>e.venue==='Polymarket'&&e.category==='SPORTS').map(e=>e.eventId)
+    :[];
+   const eventMarketsResult=await fetchEventMarketsBatch(sportsEventIds);
+   return [polymarketResult,polymarketEventsResult,eventMarketsResult];
   })()
  ]);
- const rawQuotes=[...kalshi.quotes,...polymarket.quotes];
+ const existingIds=new Set([...kalshi.quotes,...polymarket.quotes].map(q=>q.id));
+ const newEventMarketQuotes=eventMarkets.quotes.filter(q=>!existingIds.has(q.id));
+ const rawQuotes=[...kalshi.quotes,...polymarket.quotes,...newEventMarketQuotes];
  const feeds:FeedStatus[]=[
   kalshi.ok
    ?{venue:'Kalshi',ok:true,count:kalshi.quotes.length}
@@ -100,6 +121,11 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
   feeds,
   categoryBreakdown:categoryBreakdownOf(quotes),
   eventJoin:{feeds:eventJoinFeeds,reclassifiedCount},
+  polymarketEventMarkets:{
+   attempted:eventMarkets.attempted,
+   failed:eventMarkets.failedEventIds.length,
+   quotesAdded:newEventMarketQuotes.length
+  },
   opportunities:scanAllStrategies(quotes,fees)
  };
 }

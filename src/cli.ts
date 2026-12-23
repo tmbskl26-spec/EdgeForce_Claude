@@ -41,6 +41,7 @@ async function main(){
  console.error(`\nFeeds: ${feedSummary}`);
  console.error(`Event feeds (for category join): ${eventJoinSummary}`);
  console.error(`Quotes reclassified from OTHER via event-category join: ${report.eventJoin.reclassifiedCount}`);
+ console.error(`Polymarket event-nested markets (player props etc.): attempted ${report.polymarketEventMarkets.attempted} events, ${report.polymarketEventMarkets.failed} failed, ${report.polymarketEventMarkets.quotesAdded} new quotes added`);
  console.error(`By category: ${categorySummary}`);
  console.error(`Opportunities found: ${total} — all status 'candidate', none independently verified or executable.`);
 }

@@ -1,0 +1,111 @@
+name: Check how to match live games to Kalshi/Polymarket markets
+
+# One-off diagnostic for the live-market-flow watch feature. Two things to
+# confirm for real before building the matcher (task tracked in this repo's
+# conversation, 2026-12-22):
+#
+#   1. Does this repo's existing flat Kalshi /markets fetch (already
+#      unfiltered, already pages through everything) actually pick up
+#      in-game player-prop markets like a "Robert Thomas 1+ assists" market?
+#      And what does that market's ticker/series_ticker look like, so a
+#      "today's live games" query can be built against the real naming
+#      scheme instead of a guess?
+#   2. Polymarket slugs for single games were confirmed to follow
+#      {sport}-{awayTeam}-{homeTeam}-{date} (nba-ind-lac-2026-12-20,
+#      nba-ind-lal-2026-12-21 both seen in real pasted pages). Given today's
+#      real NHL/NBA matchups from ESPN's scoreboard (verified reachable,
+#      see live-scores-check.yml), does guessing that same slug pattern for
+#      TODAY's actual games resolve via GET /events?slug=X the same way it
+#      did for the specific game checked before?
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Kalshi — search the live flat markets feed for an in-game NHL assists prop
+        run: |
+          echo "### Paging Kalshi /markets (status=open) looking for 'assist' in the title/subtitle"
+          cursor=""
+          found=0
+          for page in 1 2 3 4 5 6 7 8; do
+            url="https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=1000"
+            if [ -n "$cursor" ]; then url="$url&cursor=$cursor"; fi
+            curl -s "$url" -o page.json
+            hits=$(grep -Eio '"(ticker|title|subtitle|yes_sub_title|event_ticker|series_ticker)":"[^"]*(assist|rebound|point|goal)[^"]*"' page.json | sort -u)
+            if [ -n "$hits" ]; then
+              echo "--- page $page hits ---"
+              echo "$hits" | head -20
+              found=1
+            fi
+            cursor=$(grep -o '"cursor":"[^"]*"' page.json | head -1 | sed -E 's/"cursor":"([^"]*)"/\1/')
+            [ -z "$cursor" ] && break
+          done
+          echo "any hits found: $found"
+
+      - name: Kalshi — list series tickers that look NHL-game-related
+        run: |
+          echo "### GET /series?category=Sports (if supported) or a markets scan for KXNHLGAME-like tickers"
+          curl -s "https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=1000" -o k1.json
+          echo "--- distinct event_ticker prefixes containing NHL ---"
+          grep -Eo '"event_ticker":"KX[A-Z]*NHL[A-Z]*[^"]*"' k1.json | sed -E 's/-[0-9A-Z]+"$/"/' | sort -u | head -20
+          echo "--- distinct series_ticker values containing NHL ---"
+          grep -Eo '"series_ticker":"[^"]*NHL[^"]*"' k1.json | sort -u | head -20
+
+      - name: ESPN — get tonight's real NHL and NBA matchups
+        run: |
+          curl -s "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard" -o nhl.json
+          curl -s "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" -o nba.json
+          node -e '
+            const fs=require("fs");
+            for (const [league,file] of [["nhl","nhl.json"],["nba","nba.json"]]) {
+              const d=JSON.parse(fs.readFileSync(file,"utf8"));
+              const events=d.events||[];
+              console.log("=== "+league+": "+events.length+" events ===");
+              for (const e of events.slice(0,15)) {
+                const comp=(e.competitions||[])[0];
+                const competitors=comp?.competitors||[];
+                const away=competitors.find(c=>c.homeAway==="away");
+                const home=competitors.find(c=>c.homeAway==="home");
+                const state=comp?.status?.type?.state;
+                console.log(league, e.date, state, away?.team?.abbreviation, "@", home?.team?.abbreviation);
+              }
+            }
+          '
+
+      - name: Polymarket — try the guessed slug pattern for tonight's real games
+        run: |
+          curl -s "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard" -o nhl.json
+          curl -s "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" -o nba.json
+          node -e '
+            const fs=require("fs");
+            const slugs=[];
+            for (const [league,file] of [["nhl","nhl.json"],["nba","nba.json"]]) {
+              const d=JSON.parse(fs.readFileSync(file,"utf8"));
+              for (const e of (d.events||[])) {
+                const comp=(e.competitions||[])[0];
+                const competitors=comp?.competitors||[];
+                const away=competitors.find(c=>c.homeAway==="away");
+                const home=competitors.find(c=>c.homeAway==="home");
+                if(!away||!home) continue;
+                const date=new Date(e.date).toISOString().slice(0,10);
+                const awayAbbr=(away.team?.abbreviation||"").toLowerCase();
+                const homeAbbr=(home.team?.abbreviation||"").toLowerCase();
+                if(awayAbbr&&homeAbbr) slugs.push(league+"-"+awayAbbr+"-"+homeAbbr+"-"+date);
+              }
+            }
+            fs.writeFileSync("slugs.txt",slugs.join("\n"));
+            console.log("candidate slugs:\n"+slugs.join("\n"));
+          '
+          echo "--- trying each candidate slug against gamma-api /events?slug=X ---"
+          while read -r slug; do
+            [ -z "$slug" ] && continue
+            len=$(curl -s "https://gamma-api.polymarket.com/events?slug=$slug" | wc -c)
+            echo "$slug -> response bytes: $len"
+          done < slugs.txt

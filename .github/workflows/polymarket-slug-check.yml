@@ -1,0 +1,90 @@
+name: Fix Polymarket slug guessing for tonight's real games
+
+# Follow-up to live-game-match-check.yml: every guessed
+# {league}-{away}-{home}-{date} slug for tonight's real NHL/NBA games came
+# back empty. Two suspects, tested here against the real API:
+#   1. Date boundary: ESPN's event date is UTC: a 7pm ET game shows as
+#      "...T00:00Z" the NEXT calendar day in UTC. Polymarket likely slugs
+#      by the US game date instead, so this also tries date-1.
+#   2. Team abbreviation mismatches: ESPN uses NJ/LA/SJ/TB for New Jersey,
+#      LA Kings, San Jose, Tampa Bay; Polymarket may use fuller codes
+#      (njd/lak/sjs/tbl). This also tries a small alias table for the
+#      ambiguous ones.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Build candidate slugs (both dates x both abbreviation sets) and test each
+        run: |
+          curl -s "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard" -o nhl.json
+          curl -s "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" -o nba.json
+          node -e '
+            const fs=require("fs");
+            const alias={nj:"njd",la:"lak",sj:"sjs",tb:"tbl"};
+            const slugs=new Set();
+            for (const [league,file] of [["nhl","nhl.json"],["nba","nba.json"]]) {
+              const d=JSON.parse(fs.readFileSync(file,"utf8"));
+              for (const e of (d.events||[])) {
+                const comp=(e.competitions||[])[0];
+                const competitors=comp?.competitors||[];
+                const away=competitors.find(c=>c.homeAway==="away");
+                const home=competitors.find(c=>c.homeAway==="home");
+                if(!away||!home) continue;
+                const utcDate=new Date(e.date);
+                const utcDateStr=utcDate.toISOString().slice(0,10);
+                const minusOne=new Date(utcDate.getTime()-24*3600*1000).toISOString().slice(0,10);
+                const a=(away.team?.abbreviation||"").toLowerCase();
+                const h=(home.team?.abbreviation||"").toLowerCase();
+                const aAlt=alias[a]||a, hAlt=alias[h]||h;
+                for (const date of [utcDateStr,minusOne]) {
+                  for (const [aa,hh] of [[a,h],[aAlt,hAlt],[a,hAlt],[aAlt,h]]) {
+                    slugs.add(league+"-"+aa+"-"+hh+"-"+date);
+                  }
+                }
+              }
+            }
+            fs.writeFileSync("slugs.txt",[...slugs].join("\n"));
+            console.log("candidate slugs ("+slugs.size+"):\n"+[...slugs].join("\n"));
+          '
+          echo "--- testing each candidate ---"
+          while read -r slug; do
+            [ -z "$slug" ] && continue
+            body=$(curl -s "https://gamma-api.polymarket.com/events?slug=$slug")
+            len=${#body}
+            if [ "$len" -gt 3 ]; then
+              echo "HIT: $slug -> $len bytes"
+              echo "$body" | head -c 300
+              echo
+            fi
+          done < slugs.txt
+          echo "done"
+
+      - name: Pull real event ids straight from the polymarket.us sports listing pages (ground truth, not guessed)
+        run: |
+          for path in "nba" "nhl"; do
+            echo "### GET https://polymarket.us/sports/$path"
+            curl -s -L "https://polymarket.us/sports/$path" -o "listing-$path.html"
+            echo "bytes: $(wc -c < listing-$path.html)"
+            echo "--- any embedded __NEXT_DATA__ or similar state blob? ---"
+            grep -o '<script[^>]*id="__NEXT_DATA__"[^>]*>' "listing-$path.html" | head -3
+            echo "--- event-like hrefs referencing a specific game (league/team-team-date pattern) ---"
+            grep -Eo "/sports/[a-z]+/[a-z]+-[a-z0-9]+-[a-z0-9]+-[0-9-]+" "listing-$path.html" | sort -u | head -20
+          done
+
+      - name: Also try the gamma-api tag/search route as a fallback discovery method
+        run: |
+          echo "### GET /events?tag_slug=nhl&closed=false&limit=20"
+          curl -s "https://gamma-api.polymarket.com/events?tag_slug=nhl&closed=false&limit=20" -o tag.json
+          echo "bytes: $(wc -c < tag.json)"
+          head -c 1500 tag.json
+          echo
+          echo "### GET /events?series_slug=nhl (alternate guess)"
+          curl -s -w "\nstatus=%{http_code}\n" "https://gamma-api.polymarket.com/events?series_slug=nhl&limit=20" | head -c 1000

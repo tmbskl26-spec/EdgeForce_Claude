@@ -13,11 +13,25 @@ name: Scan public prediction-market feeds
 # findings. It never places an order and never writes any trading
 # credentials.
 #
-# This also commits the latest report to data/scan-report.json on main, so
-# the live dashboard (an HTML page with no server of its own) can fetch it
-# over plain HTTPS from raw.githubusercontent.com — GitHub Actions artifacts
-# require auth to download and can't be fetched client-side, but a committed
-# file in a public repo can.
+# This also publishes the latest report to a dedicated `data` branch (NOT
+# main), so the live dashboard (an HTML page with no server of its own) can
+# fetch it over plain HTTPS from raw.githubusercontent.com — GitHub Actions
+# artifacts require auth to download and can't be fetched client-side, but a
+# committed file in a public repo can.
+#
+# Why a separate branch, and why its history is discarded every run
+# (2026-12-24): this used to commit straight to main, once an hour, forever.
+# Each commit added a few MB of JSON as a new, permanent git blob, and every
+# one of those commits also triggered a full Netlify rebuild — which is what
+# burned through this team's free Netlify deploy-credit allowance and left
+# the live site stuck serving a stale snapshot (confirmed: Netlify's last 5
+# deploys all read "Skipped due to account credit usage exceeded"). The
+# `data` branch is a single, continuously-overwritten snapshot — every run
+# force-pushes ONE fresh commit, so there is nothing accumulating to recycle:
+# the old commit is simply gone, not kept and pruned later. netlify.toml's
+# `ignore` also means a push to `data` can't trigger a Netlify build even if
+# that ever changed, since Netlify only builds the branch configured for
+# production (main).
 
 on:
   schedule:
@@ -83,17 +97,25 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Publish latest report for the live dashboard
+      - name: Publish latest report to the data branch (history discarded every run)
         if: always()
         continue-on-error: true # best-effort: a failed publish shouldn't fail an otherwise-successful scan
         run: |
-          mkdir -p data
-          cp scan-report.json data/scan-report.json
-          if [ -n "$(git status --porcelain data/scan-report.json data/prop-price-history.json data/paper-trades.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/scan-report.json data/prop-price-history.json data/paper-trades.json
-            git commit -m "Update latest scan report, prop price history and paper-trading ledger"
-            git pull --rebase origin main
-            git push origin HEAD:main
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/data-branch && mkdir -p /tmp/data-branch
+          # Start from whatever's already on `data` (so discover.yml's
+          # events-report.json isn't lost), then overwrite only this
+          # workflow's own files.
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data
+            git archive FETCH_HEAD | tar -x -C /tmp/data-branch
           fi
+          cp scan-report.json /tmp/data-branch/scan-report.json
+          cp data/prop-price-history.json /tmp/data-branch/prop-price-history.json
+          cp data/paper-trades.json /tmp/data-branch/paper-trades.json
+          cd /tmp/data-branch
+          git init -q -b data
+          git add -A
+          git commit -q -m "Update scan report, prop price history and paper-trading ledger ($(date -u +%FT%TZ)) — history intentionally not kept, see scan.yml"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:data

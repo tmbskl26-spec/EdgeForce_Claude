@@ -176,11 +176,29 @@ assist awarded then overturned) that looks like a mispricing in hindsight?
   from the feed first.
 - `src/paperTradeCli.ts` (`npm run paper-trade`) runs this against a scan
   report already produced by `npm run scan` (no extra network requests),
-  updating `data/prop-price-history.json` and `data/paper-trades.json`,
-  committed the same way `data/scan-report.json` already is. The live
-  dashboard's "Paper trading" panel reads `data/paper-trades.json`
+  writing `data/prop-price-history.json` and `data/paper-trades.json`
+  locally, which the hourly workflow then publishes to the repo's `data`
+  branch (see below) alongside `scan-report.json`. The live dashboard's
+  "Paper trading" panel reads `paper-trades.json` from that branch
   directly — same reasoning as "Opportunities" below: display real
   committed results, never a second copy of the simulation logic.
+
+### Where the live data actually lives
+
+`scan-report.json`, `events-report.json`, `prop-price-history.json` and
+`paper-trades.json` are **not** committed to `main`. They're published to a
+dedicated `data` branch instead, and every hourly run force-pushes that
+branch as **one fresh commit** — no history accumulates. This replaced an
+earlier design (committing straight to `main` every hour) after it caused a
+real, live incident (2026-12-24): each hourly commit added a few MB of JSON
+as a permanent git blob, and — because this site is GitHub-linked on
+Netlify — every one of those commits also triggered a full Netlify rebuild,
+which burned through the team's free Netlify deploy-credit allowance and
+left the live dashboard stuck serving a multi-day-stale snapshot (Netlify's
+own deploy log read "Skipped due to account credit usage exceeded"). The
+fix is two-layered: `netlify.toml`'s `ignore` directive means a `data`-only
+change can never trigger a Netlify build even if it somehow reached `main`
+again, and publishing to its own orphan branch means it never does.
 
 **What this is not:** real execution. Going from this to placing actual
 orders on Kalshi or Polymarket is a separate, much bigger decision the

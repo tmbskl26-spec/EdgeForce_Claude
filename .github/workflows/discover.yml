@@ -12,11 +12,16 @@ name: Discover real event ids (sports, crypto, stocks)
 # Detect-and-alert only: reads public market data, places no orders, writes
 # no trading credentials.
 #
-# This also commits the latest report to data/events-report.json on main,
-# so the live dashboard (an HTML page with no server of its own) can fetch
-# it over plain HTTPS from raw.githubusercontent.com — GitHub Actions
-# artifacts require auth to download and can't be fetched client-side, but a
-# committed file in a public repo can.
+# This also publishes the latest report to a dedicated `data` branch (NOT
+# main — see scan.yml's header for why: committing these straight to main
+# every run grew the repo forever and triggered a Netlify rebuild each
+# time, which burned through this team's free Netlify deploy credits), so
+# the live dashboard (an HTML page with no server of its own) can fetch it
+# over plain HTTPS from raw.githubusercontent.com — GitHub Actions
+# artifacts require auth to download and can't be fetched client-side, but
+# a committed file in a public repo can. Every run force-pushes ONE fresh
+# commit to `data`, merged with whatever scan.yml last put there — no
+# history accumulates.
 
 on:
   workflow_dispatch: {}
@@ -66,17 +71,23 @@ jobs:
           path: events-report.json
           retention-days: 14
 
-      - name: Publish latest report for the live dashboard
+      - name: Publish latest report to the data branch (history discarded every run)
         if: always()
         continue-on-error: true # best-effort: a failed publish shouldn't fail an otherwise-successful run
         run: |
-          mkdir -p data
-          cp events-report.json data/events-report.json
-          if [ -n "$(git status --porcelain data/events-report.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/events-report.json
-            git commit -m "Update latest events report"
-            git pull --rebase origin main
-            git push origin HEAD:main
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/data-branch && mkdir -p /tmp/data-branch
+          # Start from whatever's already on `data` (so scan.yml's
+          # scan-report.json etc. aren't lost), then overwrite only this
+          # workflow's own file.
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data
+            git archive FETCH_HEAD | tar -x -C /tmp/data-branch
           fi
+          cp events-report.json /tmp/data-branch/events-report.json
+          cd /tmp/data-branch
+          git init -q -b data
+          git add -A
+          git commit -q -m "Update events report ($(date -u +%FT%TZ)) — history intentionally not kept, see discover.yml"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:data

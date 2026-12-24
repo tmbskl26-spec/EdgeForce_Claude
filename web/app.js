@@ -17,7 +17,8 @@
 // reimplement the repo's opportunity-detection strategies (cross-venue
 // arbitrage, single-venue overround, calendar-term structure) client-side
 // — that logic lives in src/lib/strategies/*.ts and runs on a schedule via
-// GitHub Actions, writing data/scan-report.json. Porting all of that to
+// GitHub Actions, publishing scan-report.json to the repo's `data` branch.
+// Porting all of that to
 // browser JS would mean keeping two independent copies of real detection
 // logic in sync by hand, with no way to verify from here that they'd ever
 // actually agree — the risk of silently drifting out of sync and showing
@@ -162,7 +163,12 @@
  // shows real committed results, it doesn't keep a second copy of the
  // simulation logic. ----
 
- var PAPER_TRADES_URL = "https://raw.githubusercontent.com/tmbskl26-spec/EdgeForce_Claude/main/data/paper-trades.json";
+ // Served from a dedicated `data` branch, not `main` — see scan.yml's
+ // header for why (committing this hourly straight to main grew the repo
+ // forever and burned through this team's free Netlify deploy credits by
+ // triggering a rebuild on every commit). `data` is force-pushed as one
+ // fresh commit every run; no history to go stale here.
+ var PAPER_TRADES_URL = "https://raw.githubusercontent.com/tmbskl26-spec/EdgeForce_Claude/data/paper-trades.json";
 
  function renderPaperTrading(ledger) {
   var stateEl = $("paperTradeState"), grid = $("paperTradeGrid"), list = $("paperTradeList");

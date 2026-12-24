@@ -65,8 +65,9 @@
         This page shows live feed health, category coverage, and discovered events only. Opportunity
         detection (cross-venue arbitrage, single-venue overround, calendar-term structure) runs on a
         schedule in <a href="https://github.com/tmbskl26-spec/EdgeForce_Claude" target="_blank" rel="noopener">the repo's GitHub Actions scanner</a>,
-        which writes <code class="mono">data/scan-report.json</code> — kept there on purpose rather than
-        duplicated here, so there's one source of truth for anything that claims to find an opportunity.
+        which publishes <code class="mono">scan-report.json</code> to the repo's <code class="mono">data</code> branch
+        (a single, continuously-overwritten snapshot, not duplicated here), so there's one source of
+        truth for anything that claims to find an opportunity.
         Every opportunity that scanner finds is <span class="mono">status: candidate</span>,
         detect-and-alert only — nothing in this project places an order.
       </p>

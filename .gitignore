@@ -3,3 +3,10 @@ node_modules/
 .env
 .env.local
 dist/
+
+# Published data snapshot now lives on the `data` branch (force-pushed as
+# one fresh commit every run, never on main) — see README's "Where the
+# live data actually lives". paperTradeCli.ts still writes here locally
+# as working files during a CI run, so this stays untracked rather than
+# removed entirely.
+data/

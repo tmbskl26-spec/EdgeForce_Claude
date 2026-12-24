@@ -25,6 +25,19 @@
 [build]
   publish = "web"
   functions = "netlify/functions"
+  # The hourly GitHub Actions scan bot commits data/scan-report.json,
+  # data/prop-price-history.json and data/paper-trades.json to main every
+  # hour (scan.yml) — none of which this site's build actually needs to
+  # rebuild for: web/app.js fetches them live from the browser/function at
+  # runtime, nothing here bakes them into the build. Without this, every
+  # one of those hourly commits still triggered a full Netlify deploy,
+  # which is what burned through this team's free deploy/build-minute
+  # allowance (confirmed 2026-12-24: the 5 most recent deploys all read
+  # "Skipped due to account credit usage exceeded," and the live site was
+  # stuck serving a Dec 22 snapshot as a result). This skips the build
+  # entirely when the only changes are under data/ — exit code 0 means
+  # "nothing changed that needs a build," 1 means "build it."
+  ignore = "git diff --quiet HEAD^ HEAD -- . ':!data'"
 
 [functions]
   node_bundler = "esbuild"

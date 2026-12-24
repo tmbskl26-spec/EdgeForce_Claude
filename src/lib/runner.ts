@@ -48,6 +48,11 @@ export type ScanReport={
   * polymarketEventMarkets.ts), and how many extra quotes it added. */
  polymarketEventMarkets:{attempted:number;failed:number;quotesAdded:number};
  opportunities:ScanOpportunities;
+ /** Every quote this run actually classified and scanned, after the
+  * event-category join. Exposed so a separate process (paperTradeCli.ts)
+  * can run on the same fetched data without a second round of network
+  * requests against either venue. */
+ quotes:ContractQuote[];
 };
 
 export function scanAllStrategies(quotes:ContractQuote[],fees:FeeModel=DEFAULT_FEES):ScanOpportunities{
@@ -126,6 +131,7 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
    failed:eventMarkets.failedEventIds.length,
    quotesAdded:newEventMarketQuotes.length
   },
-  opportunities:scanAllStrategies(quotes,fees)
+  opportunities:scanAllStrategies(quotes,fees),
+  quotes
  };
 }

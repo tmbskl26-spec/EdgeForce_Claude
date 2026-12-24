@@ -50,6 +50,22 @@ jobs:
           echo "---"
           cat scan-report.json
 
+      - name: Upload full report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scan-report
+          path: scan-report.json
+          retention-days: 14
+
+      - name: Paper trading (player props, simulated only — no real orders)
+        id: paper_trade
+        if: always() && steps.scan.outcome == 'success'
+        continue-on-error: true # best-effort: a failed update shouldn't fail an otherwise-successful scan
+        run: |
+          mkdir -p data
+          node --experimental-strip-types src/paperTradeCli.ts scan-report.json data/prop-price-history.json data/paper-trades.json 2>&1 | tee paper-trade-summary.txt
+
       - name: Write job summary
         if: always()
         run: |
@@ -59,15 +75,13 @@ jobs:
             echo '```'
             cat scan-summary.txt || true
             echo '```'
+            echo
+            echo "## Paper trading (simulated, player props only)"
+            echo
+            echo '```'
+            cat paper-trade-summary.txt || true
+            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload full report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: scan-report
-          path: scan-report.json
-          retention-days: 14
 
       - name: Publish latest report for the live dashboard
         if: always()
@@ -75,11 +89,11 @@ jobs:
         run: |
           mkdir -p data
           cp scan-report.json data/scan-report.json
-          if [ -n "$(git status --porcelain data/scan-report.json)" ]; then
+          if [ -n "$(git status --porcelain data/scan-report.json data/prop-price-history.json data/paper-trades.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/scan-report.json
-            git commit -m "Update latest scan report"
+            git add data/scan-report.json data/prop-price-history.json data/paper-trades.json
+            git commit -m "Update latest scan report, prop price history and paper-trading ledger"
             git pull --rebase origin main
             git push origin HEAD:main
           fi

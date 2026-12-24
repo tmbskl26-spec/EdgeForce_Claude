@@ -45,6 +45,20 @@
     </div>
 
     <div class="panel">
+      <h2>Paper trading <span class="tag" style="font-size:12px;">simulated only — no real money, no venue credentials</span></h2>
+      <p class="sub">
+        Flat-stake, player-props-only simulation: a paper bet opens whenever a tracked player-prop
+        contract's price swings hard (the pattern reported live on Kalshi, 2026-12-22) and is marked to
+        market every hour by <a href="https://github.com/tmbskl26-spec/EdgeForce_Claude" target="_blank" rel="noopener">the same GitHub Actions scanner</a>,
+        from <code class="mono">data/paper-trades.json</code>. Nothing here places a real order or reads
+        either venue's trading credentials.
+      </p>
+      <div id="paperTradeState" class="evt-empty">Loading…</div>
+      <div class="status-grid" id="paperTradeGrid" hidden></div>
+      <div class="evt-list" id="paperTradeList"></div>
+    </div>
+
+    <div class="panel">
       <h2>Opportunities</h2>
       <p class="sub">Not computed on this page — see why below.</p>
       <p class="evt-empty" style="padding:10px 0;text-align:left;">

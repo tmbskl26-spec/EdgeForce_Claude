@@ -73,12 +73,38 @@ different vote-certification timing). This is the highest-risk category —
 it shades into disputes about what "equivalent" even means — and will only
 be built with explicit, conservative guardrails once 1–4 are mature.
 
+## 8. Player-prop volatility paper trading — **BUILT (v1)**
+Directional, not structural-arb: a player-prop contract's price swinging
+hard during a live game (reported live by the user, 2026-12-22 — a Kalshi
+assist market bouncing 46%↔96% several times) is a different kind of edge
+than #1–#4, and needed its own live-game-to-market matching first
+(`src/lib/providers/liveGameMatcher.ts` — Kalshi needs no matching step,
+its own ticker already embeds date+teams; Polymarket needs the right
+US-Eastern date and four confirmed team-code aliases). `propVolatility.ts`
+tracks price history per prop contract and flags a >=20pt swing;
+`paperTrading.ts` opens a flat-stake ($100), fully simulated YES bet per
+flagged swing and marks it to market until it settles or vanishes from the
+feed. No real money, no venue credentials, nothing executable — see
+README's "Paper trading" section. v1 scope is deliberately narrow (flat
+stake, player props only); real execution is a separate, much bigger
+decision not yet made.
+`src/lib/providers/liveGameMatcher.ts`, `src/lib/propVolatility.ts`,
+`src/lib/paperTrading.ts`, `src/paperTradeCli.ts`.
+
 ---
 
-**Current status:** #1, #2, #3 and #4 built with tests (33 passing). That's
-every mechanical, caller-verifiable arbitrage/consistency strategy in the
-backlog. Remaining items (#5 latency edges, #6 maker rebates, #7 settlement
-divergence) are each a materially bigger lift — real-time data
-infrastructure, a different risk profile, or explicit dispute-handling
-guardrails — rather than a natural extension of what's built, so the next
-piece of work is scoping one of those properly, not a quick follow-on.
+**Current status:** #1, #2, #3 and #4 built with tests. #8 (player-prop
+volatility paper trading) built as v1 on top of them. That's every
+mechanical, caller-verifiable arbitrage/consistency strategy plus a first
+directional-edge simulation. Remaining items (#5 latency edges, #6 maker
+rebates, #7 settlement divergence) are each a materially bigger lift —
+real-time data infrastructure, a different risk profile, or explicit
+dispute-handling guardrails — rather than a natural extension of what's
+built, so the next piece of work there is scoping one of those properly,
+not a quick follow-on. For #8, the natural next steps are: wire
+`liveGameMatcher.ts`'s live-game list into the scan itself (currently only
+used by the paper-trading price-volatility detector, not yet used to
+restrict *which* contracts count as "currently in a live game" versus
+pre-game), and validate the remaining Polymarket slug edge cases
+(`cgy-dal`, `mtl-cbj`, `vgk-ana`, `nba-tor-was`) resolve once those games'
+Polymarket events actually exist.

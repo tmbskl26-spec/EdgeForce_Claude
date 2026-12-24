@@ -155,6 +155,75 @@
   return { quotes: joined, reclassifiedCount: reclassified };
  }
 
+ // ---- Paper trading ledger: fetched from the repo's own committed file,
+ // never computed here — it's just a display of numbers the GitHub Actions
+ // scanner already produced (src/lib/paperTrading.ts), same reasoning as
+ // why "Opportunities" below links out instead of recomputing: this page
+ // shows real committed results, it doesn't keep a second copy of the
+ // simulation logic. ----
+
+ var PAPER_TRADES_URL = "https://raw.githubusercontent.com/tmbskl26-spec/EdgeForce_Claude/main/data/paper-trades.json";
+
+ function renderPaperTrading(ledger) {
+  var stateEl = $("paperTradeState"), grid = $("paperTradeGrid"), list = $("paperTradeList");
+  var positions = (ledger && Array.isArray(ledger.positions)) ? ledger.positions : [];
+  if (!positions.length) {
+   stateEl.hidden = false; stateEl.textContent = "No paper bets yet — one opens the next time a tracked player-prop price swings hard.";
+   grid.hidden = true; list.innerHTML = "";
+   return;
+  }
+  stateEl.hidden = true; grid.hidden = false;
+
+  var open = 0, won = 0, lost = 0, unknown = 0, realized = 0, unrealized = 0, staked = 0;
+  positions.forEach(function (p) {
+   staked += p.stake || 0;
+   if (p.status === "open") { open++; unrealized += p.pnl || 0; }
+   else {
+    realized += p.pnl || 0;
+    if (p.status === "closed_won") won++;
+    else if (p.status === "closed_lost") lost++;
+    else unknown++;
+   }
+  });
+
+  function card(label, value, cls) {
+   return '<div class="status-card"><div class="venue">' + esc(label) + '</div>'
+    + '<div class="count mono' + (cls ? " " + cls : "") + '">' + value + '</div></div>';
+  }
+  grid.innerHTML = card("Open bets", open)
+   + card("Won", won) + card("Lost", lost) + card("Unresolved", unknown)
+   + card("Realized PnL", (realized >= 0 ? "+$" : "-$") + Math.abs(realized).toFixed(2), realized >= 0 ? "ok" : "bad")
+   + card("Unrealized PnL", (unrealized >= 0 ? "+$" : "-$") + Math.abs(unrealized).toFixed(2), unrealized >= 0 ? "ok" : "bad")
+   + card("Total staked", "$" + staked.toFixed(2));
+
+  var recent = positions.slice().sort(function (a, b) {
+   return new Date(b.closedAt || b.openedAt) - new Date(a.closedAt || a.openedAt);
+  }).slice(0, 25);
+  list.innerHTML = recent.map(function (p) {
+   var statusLabel = { open: "Open", closed_won: "Won", closed_lost: "Lost", closed_unknown: "Unresolved" }[p.status] || p.status;
+   var statusCls = p.status === "closed_won" ? "ok" : (p.status === "closed_lost" ? "bad" : "");
+   return '<div class="evt-row">'
+    + '<div class="id-line"><span class="venue-tag">' + esc(p.venue) + '</span>'
+    + '<span class="pill ' + statusCls + '">' + statusLabel + '</span>'
+    + '<span class="id">entry ' + (p.entryPrice * 100).toFixed(0) + '¢ → last ' + (p.lastPrice * 100).toFixed(0) + '¢'
+    + ' · PnL ' + (p.pnl >= 0 ? "+$" : "-$") + Math.abs(p.pnl).toFixed(2) + '</span></div>'
+    + '<div class="title">' + esc(p.title) + '</div>'
+    + '</div>';
+  }).join("");
+ }
+
+ async function loadPaperTrading() {
+  try {
+   var res = await fetch(PAPER_TRADES_URL, { cache: "no-store" });
+   if (!res.ok) throw new Error("HTTP " + res.status);
+   renderPaperTrading(await res.json());
+  } catch (e) {
+   var stateEl = $("paperTradeState");
+   stateEl.hidden = false; stateEl.textContent = "Could not load the paper-trading ledger yet (no bets have been recorded, or " + esc(e.message || String(e)) + ").";
+   $("paperTradeGrid").hidden = true;
+  }
+ }
+
  // ---- load ----
 
  async function loadAll() {
@@ -302,11 +371,11 @@
 
  function setAutoRefresh(on) {
   if (state.autoTimer) { clearInterval(state.autoTimer); state.autoTimer = null; }
-  if (on) state.autoTimer = setInterval(function () { loadAll().catch(function () {}); }, AUTO_REFRESH_MS);
+  if (on) state.autoTimer = setInterval(function () { loadAll().catch(function () {}); loadPaperTrading(); }, AUTO_REFRESH_MS);
  }
 
  $("evtSearch").addEventListener("input", function (e) { state.filter = e.target.value; renderEvents(); });
- $("refreshBtn").addEventListener("click", function () { loadAll().catch(function () {}); });
+ $("refreshBtn").addEventListener("click", function () { loadAll().catch(function () {}); loadPaperTrading(); });
  $("autoToggle").addEventListener("change", function (e) { setAutoRefresh(e.target.checked); });
 
  loadAll().catch(function (e) {
@@ -314,4 +383,5 @@
   loadState.hidden = false; loadState.className = "state error";
   loadState.innerHTML = "Could not load live data (" + esc(e.message || String(e)) + ").";
  });
+ loadPaperTrading();
 })();

@@ -58,6 +58,12 @@ profitable, automatable edge type, not just classic same-contract arbitrage.
   automatic strategy, prints the report as JSON.
 - `src/lib/strategies/` — one file per detection method (see `BACKLOG.md` for
   the full ranked list and status of each).
+- `src/lib/providers/liveGameMatcher.ts` — matches live games (ESPN's public
+  scoreboard) to each venue's own game identifiers (Kalshi ticker parsing;
+  Polymarket slug construction). See "Matching markets to live games" below.
+- `src/lib/propVolatility.ts`, `src/lib/paperTrading.ts`, `src/paperTradeCli.ts`
+  — player-prop-only, flat-stake, fully simulated paper trading. See
+  "Paper trading" below.
 - `tests/` — one test file per `src/lib` module.
 
 ## Running it
@@ -66,6 +72,8 @@ profitable, automatable edge type, not just classic same-contract arbitrage.
 npm install
 npm run scan            # fetch both feeds live and print opportunities
 npm run scan -- --fee=0.02   # override the flat taker-fee assumption
+npm run scan > scan-report.json 2> scan-summary.txt
+npm run paper-trade      # update the paper-trading ledger from that report (no network)
 npm run verify           # typecheck + full test suite, no network needed
 ```
 
@@ -106,6 +114,80 @@ Kalshi wasn't affected by this gap: its `/markets` feed is already
 paginated with no filter, so any Kalshi player-prop markets (if Kalshi
 lists any) were already included — the missing-props problem was
 Polymarket-specific.
+
+## Matching markets to live games (`liveGameMatcher.ts`)
+
+Confirmed live (2026-12-22/23, `.github/workflows/live-game-match-check.yml`
+and `polymarket-slug-check.yml`, never guessed):
+
+- **Kalshi needs no matching step at all.** Its event tickers already embed
+  the date and both teams directly (`KXNHLGOAL-26DEC22BOSNYI` = Dec 22,
+  BOS @ NYI), and its flat `/markets` feed already contains every open
+  market with no filtering gap. `parseKalshiTicker` extracts the embedded
+  date+teams; `kalshiTickerMatchesGame` checks that against ESPN's live
+  scoreboard.
+- **Polymarket's single-game slug** is `{league}-{awayAbbr}-{homeAbbr}-{date}`,
+  but two things are easy to get wrong and were only confirmed by testing
+  against the real `gamma-api.polymarket.com` and the real
+  `polymarket.us/sports/{league}` listing pages directly: the date is the
+  game's **US-Eastern** calendar date, not the naive UTC date of ESPN's
+  timestamp (an evening ET game is already the next day in UTC — this
+  alone made every first-pass guess fail); and four teams use a different
+  short code on Polymarket than ESPN's own abbreviation — `LA`→`lak` (LA
+  Kings), `MTL`→`mon` (Montreal), `VGK`→`veg` (Vegas), `WSH`→`was`
+  (Washington). `toPolymarketSlug` builds the slug with both fixes applied.
+- ESPN's public scoreboard (`site.api.espn.com/apis/site/v2/sports/...`) is
+  keyless, fast, and gives a clean live/pre/post `state` per game —
+  `fetchEspnScoreboard` reads it for nhl/nba/nfl.
+
+Not every correctly-built Polymarket slug is guaranteed to resolve the
+instant ESPN shows a game as live — the event object can simply not exist
+yet on Polymarket. Treat an empty response as "not available yet," not a
+permanent miss.
+
+## Paper trading (`paperTrading.ts`, `propVolatility.ts`)
+
+Scope, deliberately narrow (explicit user direction, 2026-12-23): **flat
+stake per bet, player props only, fully simulated — no real money, no
+venue API keys or credentials, nothing executable.** This exists to answer,
+from real accumulating data, a question the user raised after watching a
+real Kalshi player-prop market swing hard and repeatedly during a live
+game ("Robert Thomas 1+ Assists" bouncing 46%↔96% several times): is that
+pattern actually profitable to bet on, or just live-game uncertainty (an
+assist awarded then overturned) that looks like a mispricing in hindsight?
+
+- `propVolatility.ts` filters quotes down to player-prop titles
+  (`isPlayerPropTitle`: a stat keyword + a named player + a numeric
+  threshold — distinguishes "Aaron Nesmith Over 1.5 Rebounds?" from a
+  game-level "Total goals: Over 5.5?"), appends each scan's price to a
+  persisted, bounded history per contract (`updatePriceHistory`), and
+  flags a contract whose latest price differs from the most extreme price
+  earlier in its history by at least 20 points (`detectVolatilitySpikes`)
+  — the exact shape of swing that was reported live.
+- `paperTrading.ts` opens one flat-stake ($100 default) simulated YES
+  position per newly-detected swing, buying at the current ask (following
+  the direction the price already moved — the bet the user's own report
+  would have profited from, not fading it). Every later run marks every
+  open position to the current price; a position closes `closed_won` or
+  `closed_lost` only when its price converges to within 2 points of 1 or
+  0 (as close to "it actually resolved" as a public quote feed can say
+  without a real settlement API), and closes `closed_unknown` — honestly,
+  never guessed to a win or a loss — if the contract simply disappears
+  from the feed first.
+- `src/paperTradeCli.ts` (`npm run paper-trade`) runs this against a scan
+  report already produced by `npm run scan` (no extra network requests),
+  updating `data/prop-price-history.json` and `data/paper-trades.json`,
+  committed the same way `data/scan-report.json` already is. The live
+  dashboard's "Paper trading" panel reads `data/paper-trades.json`
+  directly — same reasoning as "Opportunities" below: display real
+  committed results, never a second copy of the simulation logic.
+
+**What this is not:** real execution. Going from this to placing actual
+orders on Kalshi or Polymarket is a separate, much bigger decision the
+user has not made — it needs real venue API keys/credentials, legal and
+compliance review per venue, real order-book depth, and a real settlement
+feed instead of inferring outcomes from price convergence. Nothing in this
+project reads or writes trading credentials for either venue.
 
 ## Live dashboard (`web/`, Netlify)
 

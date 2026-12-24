@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-20T01:24:42.930Z",
+  "generatedAt": "2026-12-24T02:07:21.778Z",
   "feeds": [
     {
       "venue": "Kalshi",
       "ok": true,
-      "count": 2600
+      "count": 1200
     },
     {
       "venue": "Polymarket",
@@ -634,20 +634,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "232598",
-        "title": "Pro Football: AFC East Champion",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "232603",
         "title": "Pro Football: AFC North Champion",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "232605",
-        "title": "Pro Football: AFC South Champion",
         "category": "SPORTS"
       },
       {
@@ -666,12 +654,6 @@
         "venue": "Polymarket",
         "eventId": "232622",
         "title": "Pro Football: NFC North Champion",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "232642",
-        "title": "Pro Football: NFC South Champion",
         "category": "SPORTS"
       },
       {
@@ -732,12 +714,6 @@
         "venue": "Polymarket",
         "eventId": "256578",
         "title": "T20 Series Afghanistan vs Sri Lanka: Afghanistan vs Sri Lanka - Team Top Batter",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "257425",
-        "title": "Counter-Strike: against All authority vs INFURITY Gaming (BO3) - United21 Group A",
         "category": "SPORTS"
       },
       {
@@ -838,12 +814,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "300691",
-        "title": "Counter-Strike: BOSS vs Foxtrot Esports (BO3) - PGL Astana: North American Open Qualifier #1 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "300692",
         "title": "Counter-Strike: Chicken Coop Esports vs SportsBetExpert (BO3) - PGL Astana: North American Open Qualifier #1 Playoffs",
         "category": "SPORTS"
@@ -906,12 +876,6 @@
         "venue": "Polymarket",
         "eventId": "357914",
         "title": "NCAA Football: 2027 National Champion",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "358108",
-        "title": "Counter-Strike: Young Ninjas vs Fire Flux Esports (BO3) - United21 Playoffs",
         "category": "SPORTS"
       },
       {
@@ -988,12 +952,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "375575",
-        "title": "Counter-Strike: Vasco Esports vs Crashers (BO3) - CCT South America Challengers #1 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "377265",
         "title": "Counter-Strike: VP.Future vs Eternal Fire Academy (BO3) - Exort Series Contenders Stage",
         "category": "SPORTS"
@@ -1030,18 +988,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "382399",
-        "title": "Pakistan Super League: Karachi Kings vs Hyderabad Kingsmen - Toss Match Double",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "382401",
-        "title": "Pakistan Super League: Karachi Kings vs Hyderabad Kingsmen - Team Top Batter",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "382484",
         "title": "Will LIV Golf announce shutdown in 2026? ",
         "category": "SPORTS"
@@ -1066,18 +1012,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "386059",
-        "title": "Counter-Strike: HAVENs vs Nebula In Chaox (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "387333",
-        "title": "Counter-Strike: aimclub vs Drama eSports (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "387334",
         "title": "Counter-Strike: Eternal Fire Academy vs CSGOPOSITIVE (BO3) - Exort Series Main Stage",
         "category": "SPORTS"
@@ -1090,12 +1024,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "387814",
-        "title": "Counter-Strike: AaB Esport vs BIG Academy (BO3) - European Pro League Regular Group A",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "390711",
         "title": "Counter-Strike: INFURITY Gaming vs Hermine Esports Club (BO3) - Exort Series Main Stage",
         "category": "SPORTS"
@@ -1104,36 +1032,6 @@
         "venue": "Polymarket",
         "eventId": "390715",
         "title": "Counter-Strike: Wingman vs Wave Esports (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "392606",
-        "title": "Pakistan Super League: Lahore Qalandars vs Hyderabad Kingsmen - Toss Match Double",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "392607",
-        "title": "Pakistan Super League: Lahore Qalandars vs Hyderabad Kingsmen - Most Sixes",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "392608",
-        "title": "Pakistan Super League: Lahore Qalandars vs Hyderabad Kingsmen - Team Top Batter",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "394726",
-        "title": "Counter-Strike: Passion Academy vs Sangal ALTERS (BO3) - United21 Group A",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "394727",
-        "title": "Counter-Strike: Imperial Academy vs INFURITY Gaming (BO3) - United21 Group B",
         "category": "SPORTS"
       },
       {
@@ -1156,18 +1054,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "396147",
-        "title": "Pakistan Super League: Rawalpindi Pindiz vs Peshawar Zalmi - Toss Match Double",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "397895",
-        "title": "Counter-Strike: BIG Academy vs AaB Esport (BO3) - United21 Group B",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "398403",
         "title": "Counter-Strike: Drama eSports vs Wingman (BO3) - Exort Series Main Stage",
         "category": "SPORTS"
@@ -1182,18 +1068,6 @@
         "venue": "Polymarket",
         "eventId": "398406",
         "title": "Counter-Strike: Nebula In Chaox vs LPH Gaming (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "398592",
-        "title": "Counter-Strike: Nerve of Cow vs Imperial Academy (BO1) - ESEA Advanced Europe Regular Season",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "399311",
-        "title": "Counter-Strike: Sashi Academy vs NAVI Junior (BO3) - United21 Group D",
         "category": "SPORTS"
       },
       {
@@ -1216,18 +1090,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "402875",
-        "title": "Counter-Strike: Passion Academy vs LPH Gaming (BO3) - United21 Group A",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "402877",
-        "title": "Counter-Strike: Imperial Academy vs BIG Academy (BO3) - United21 Group B",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "403358",
         "title": "Claudio Lotito sells Lazio in 2026?",
         "category": "SPORTS"
@@ -1246,20 +1108,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "405261",
-        "title": "Counter-Strike: LPH Gaming vs Ctrl Alt Defeat (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "405276",
         "title": "Counter-Strike: HAVENs vs eternal premium (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "405338",
-        "title": "Counter-Strike: Imperial Academy vs Sashi Academy (BO3) - European Pro League Regular Group C",
         "category": "SPORTS"
       },
       {
@@ -1288,18 +1138,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "410724",
-        "title": "Counter-Strike: Fire Flux Esports vs NAVI Junior (BO3) - United21 Group C",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "412229",
-        "title": "Counter-Strike: Spirit Academy vs eternal premium (BO3) - Exort Series Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "412230",
         "title": "Counter-Strike: CSGOPOSITIVE vs LPH Gaming (BO3) - Exort Series Playoffs",
         "category": "SPORTS"
@@ -1308,12 +1146,6 @@
         "venue": "Polymarket",
         "eventId": "412231",
         "title": "Counter-Strike: Partizan Esport vs  Phantom Academy (BO3) - Exort Series Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "413479",
-        "title": "Counter-Strike: LPH Gaming vs Sangal ALTERS (BO3) - United21 Group A",
         "category": "SPORTS"
       },
       {
@@ -1330,12 +1162,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "415618",
-        "title": "Counter-Strike: ARCRED vs LPH Gaming (BO3) - Exort Series Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "415620",
         "title": "Counter-Strike: BET-M 33 vs Partizan Esport (BO3) - Exort Series Playoffs",
         "category": "SPORTS"
@@ -1348,32 +1174,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "420709",
-        "title": "Counter-Strike: Spirit Academy vs BET-M 33 (BO3) - Exort Series Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "424020",
         "title": "Counter-Strike: ReThink vs XI Esport (BO3) - United21 Group D",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "426723",
-        "title": "Counter-Strike: Younglings vs gothboiclique (BO3) - Exort Series Contenders Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "426846",
-        "title": "Counter-Strike: Imperial Academy vs AaB Esport (BO3) - European Pro League Regular Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "428021",
-        "title": "Counter-Strike: Prestige vs BIG Academy (BO3) - European Pro League Regular Playoffs",
         "category": "SPORTS"
       },
       {
@@ -1396,36 +1198,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "431381",
-        "title": "Counter-Strike: Passion Academy vs INFURITY Gaming (BO3) - United21 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "435013",
-        "title": "Counter-Strike: BIG Academy vs KUUSAMO.gg (BO3) - United21 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "435016",
-        "title": "Counter-Strike: Fire Flux Esports vs LPH Gaming (BO3) - United21 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "435160",
-        "title": "Counter-Strike: Prestige vs ALGO Esports (BO3) - European Pro League Regular Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "435161",
-        "title": "Counter-Strike: Imperial Academy vs ReThink (BO3) - European Pro League Regular Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "435595",
         "title": "Pro Football: Will There Be a Supplemental Draft in 2026?",
         "category": "SPORTS"
@@ -1434,30 +1206,6 @@
         "venue": "Polymarket",
         "eventId": "436693",
         "title": "Counter-Strike: INFURITY Gaming vs MAJIX ESPORTS (BO3) - Exort Series Contenders Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "436694",
-        "title": "Counter-Strike: FORZE Reload vs Younglings (BO3) - Exort Series Contenders Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "442125",
-        "title": "Counter-Strike: INFURITY Gaming vs LPH Gaming (BO3) - United21 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "443590",
-        "title": "Counter-Strike: Oldboys vs NeverPlay (BO3) - Exort Series Contenders Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "445668",
-        "title": "Counter-Strike: Ctrl Alt Defeat vs P2N (BO3) - Exort Series Contenders Stage",
         "category": "SPORTS"
       },
       {
@@ -1480,56 +1228,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "450290",
-        "title": "Counter-Strike: BOJONG vs MANA eSports (BO3) - European Pro League Regular Group A",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "450292",
-        "title": "Counter-Strike: Sangal ALTERS vs AaB Esport (BO3) - European Pro League Regular Group B",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "450500",
-        "title": "Counter-Strike: NeverPlay vs Pitstop crew (BO3) - Exort Series Contenders Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "454089",
         "title": "Counter-Strike: Donstu Esports vs INFURITY Gaming (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "454585",
-        "title": "Counter-Strike: BOJONG vs NAVI Junior (BO3) - European Pro League Regular Group A",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "455269",
-        "title": "Counter-Strike: Sangal ALTERS vs STATE (BO3) - European Pro League Regular Group B",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "457365",
-        "title": "Counter-Strike: Imperial vs Alzon (BO3) - CCT South America Series #1 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "460972",
-        "title": "Counter-Strike: ENCE vs Prestige (BO3) - European Pro League Regular Group D",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "461066",
-        "title": "Counter-Strike: Infinite vs LPH Gaming (BO3) - Exort Series Main Stage",
         "category": "SPORTS"
       },
       {
@@ -1540,38 +1240,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "465644",
-        "title": "Counter-Strike: Favbet vs Oxuji Esports (BO3) - CCT Europe Series 1 Group Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "465646",
         "title": "Counter-Strike: CYBERSHOKE Prospects vs ENJOY (BO3) - CCT Europe Contenders #5 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "465648",
-        "title": "Counter-Strike: ALGO Esports vs BIG Academy (BO3) - European Pro League Regular Group C",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "465649",
-        "title": "Counter-Strike: XI Esport vs ENCE (BO3) - European Pro League Regular Group D",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "465650",
-        "title": "Counter-Strike: WRAITH PCIFIC vs Prestige (BO3) - European Pro League Regular Group D",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "465885",
-        "title": "Counter-Strike: Misa Esports vs Endless Journey (BO3) - CCT Europe Contenders #5 Playoffs",
         "category": "SPORTS"
       },
       {
@@ -1582,44 +1252,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "466547",
-        "title": "Counter-Strike: MANA eSports vs ReThink (BO3) - United21 Group D",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "469613",
-        "title": "Counter-Strike: Donstu Esports vs Clutchain (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "474510",
-        "title": "Counter-Strike: CYBERSHOKE Prospects vs Aurora Young Blood (BO3) - CCT Europe Contenders #5 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "475954",
-        "title": "Counter-Strike: ALGO Esports vs SINQU (BO3) - European Pro League Regular Group C",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "476549",
-        "title": "Counter-Strike: Clutchain vs LPH Gaming (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "476553",
         "title": "Counter-Strike: Oldboys vs VP.Future 2 (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "476568",
-        "title": "Counter-Strike: INFURITY Gaming vs NeverPlay (BO3) - Exort Series Main Stage",
         "category": "SPORTS"
       },
       {
@@ -1630,74 +1264,14 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "480802",
-        "title": "Counter-Strike: ENJOY vs Atreides (BO3) - CCT Europe Contenders #5 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "481077",
-        "title": "Counter-Strike: ALGO Esports vs Prestige (BO3) - United21 Group B",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "481079",
-        "title": "Counter-Strike: INFURITY Gaming vs Kinoa (BO3) - United21 Group C",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "483519",
-        "title": "Counter-Strike: Oldboys vs Passion Academy (BO3) - United21 Group A",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "483880",
-        "title": "Counter-Strike: Clutchain vs VP.Future 2 (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "486692",
-        "title": "Counter-Strike: Kinoa vs Prestige (BO3) - European Pro League Regular Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "486693",
         "title": "Counter-Strike: Donstu Esports vs FORZE Reload (BO3) - Exort Series Playoffs",
         "category": "SPORTS"
       },
       {
         "venue": "Polymarket",
-        "eventId": "486695",
-        "title": "Counter-Strike: Infinite vs Eternal Fire Academy (BO3) - Exort Series Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "486697",
-        "title": "Counter-Strike: BIG Academy vs Misa Esports (BO3) - European Pro League Regular Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "493507",
         "title": "Counter-Strike: Prestige vs ALGO Esports (BO3) - European Pro League Regular Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "493509",
-        "title": "Counter-Strike: Kinoa vs Esport Academy Copenhagen (BO3) - European Pro League Regular Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "493510",
-        "title": "Counter-Strike: BIG Academy vs WRAITH PCIFIC (BO3) - European Pro League Regular Playoffs",
         "category": "SPORTS"
       },
       {
@@ -1714,20 +1288,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "500048",
-        "title": "Counter-Strike: WRAITH PCIFIC vs ALGO Esports (BO3) - European Pro League Regular Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "502899",
         "title": "MLB The Show 27: Cover Athlete",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "502938",
-        "title": "Counter-Strike: ALGO Esports vs INFURITY Gaming (BO3) - United21 Playoffs",
         "category": "SPORTS"
       },
       {
@@ -1744,12 +1306,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "507105",
-        "title": "Counter-Strike: LPH Gaming vs INFURITY Gaming (BO3) - United21 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "508279",
         "title": "Counter-Strike: eSuba vs Oldboys (BO3) - Exort Series Contenders Stage",
         "category": "SPORTS"
@@ -1762,38 +1318,14 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "511906",
-        "title": "Counter-Strike: KUUSAMO.gg vs Diamant Esports (BO3) - Exort Series Contenders Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "515406",
         "title": "Counter-Strike: Melilla Titans vs INFURITY Gaming (BO3) - Exort Series Contenders Stage",
         "category": "SPORTS"
       },
       {
         "venue": "Polymarket",
-        "eventId": "515409",
-        "title": "Counter-Strike: Pitstop crew vs Vortex CGO (BO3) - Exort Series Contenders Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "518204",
-        "title": "Counter-Strike: MANA eSports vs Kinoa (BO3) - United21 Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "523390",
         "title": "Counter-Strike: eSuba vs Drama eSports (BO3) - Exort Series Contenders Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "525340",
-        "title": "Counter-Strike: Melilla Titans vs eSuba (BO3) - Exort Series Contenders Stage",
         "category": "SPORTS"
       },
       {
@@ -1810,12 +1342,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "532864",
-        "title": "Counter-Strike: X-CITY vs INFURITY Gaming (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "532865",
         "title": "Counter-Strike: CarritoSpain vs Diamant Esports (BO3) - Exort Series Main Stage",
         "category": "SPORTS"
@@ -1828,32 +1354,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "533281",
-        "title": "Counter-Strike: FUT Turkuaz vs LPH Gaming (BO3) - United21 Group B",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "533282",
-        "title": "Counter-Strike: UNiTY esports vs INFURITY Gaming (BO3) - United21 Group B",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "533285",
-        "title": "Counter-Strike: Clutchain vs NAVI Junior (BO3) - United21 Group C",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "533929",
         "title": "Counter-Strike: G2 Ares vs ENRAGE (BO3) - ESEA Advanced Europe Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "536583",
-        "title": "Counter-Strike: Diamant Esports vs Basement Bobs (BO3) - Exort Series Main Stage",
         "category": "SPORTS"
       },
       {
@@ -1870,26 +1372,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "536601",
-        "title": "Counter-Strike: Vortex CGO vs SHISHKA (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "539582",
         "title": "Counter-Strike: LPH Gaming vs CarritoSpain (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "539584",
-        "title": "Counter-Strike: eSuba vs The Last Resort (BO3) - Exort Series Main Stage",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "539586",
-        "title": "Counter-Strike: Subtop De France vs Arch (BO3) - Exort Series Main Stage",
         "category": "SPORTS"
       },
       {
@@ -1912,26 +1396,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "546646",
-        "title": "Counter-Strike: Prestige vs Clutchain (BO3) - United21 Group C",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "547299",
-        "title": "Counter-Strike: ReThink vs STEP (BO3) - United21 Group A",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "548795",
         "title": "Sports Prediction Markets taxed as gambling?",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "551199",
-        "title": "Counter-Strike: HyperSpirit vs Atreides (BO3) - CCT Europe Closed Qualifier: Series #4 Group B",
         "category": "SPORTS"
       },
       {
@@ -1992,12 +1458,6 @@
         "venue": "Polymarket",
         "eventId": "637889",
         "title": "Coppa il Mondo T10: Rising Star Verola vs Bassano Bresciano",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "637940",
-        "title": "ECS Bulgaria: BSCU Panthers vs MU Plovdiv - Team Top Batter",
         "category": "SPORTS"
       },
       {
@@ -2230,12 +1690,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "731798",
-        "title": "Pro Football: Lions vs. Vikings Season Series Winner",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "731799",
         "title": "Pro Football: Lions vs. Packers Season Series Winner",
         "category": "SPORTS"
@@ -2308,12 +1762,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "731816",
-        "title": "Pro Football: Broncos vs. Raiders Season Series Winner",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "731817",
         "title": "Pro Football: Broncos vs. Chargers Season Series Winner",
         "category": "SPORTS"
@@ -2322,18 +1770,6 @@
         "venue": "Polymarket",
         "eventId": "731819",
         "title": "Pro Football: Colts vs. Jaguars Season Series Winner",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "731820",
-        "title": "Pro Football: Colts vs. Titans Season Series Winner",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "731822",
-        "title": "Pro Football: Texans vs. Jaguars Season Series Winner",
         "category": "SPORTS"
       },
       {
@@ -2422,18 +1858,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "734443",
-        "title": "FC Midtjylland vs. AC Horsens - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734461",
-        "title": "AC Horsens vs. FC Nordsjælland - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "734483",
         "title": "Chengdu Rongcheng FC vs. Wuhan San Zhen FC - Total Corners",
         "category": "SPORTS"
@@ -2442,24 +1866,6 @@
         "venue": "Polymarket",
         "eventId": "734491",
         "title": "FK Dynamo Kyiv vs. FK Livyi Bereh - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734492",
-        "title": "FK Epitsentr Dunaivtsi vs. FK Obolon Kyiv - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734495",
-        "title": "FSK Bukovyna Chernivtsi vs. FK LNZ Cherkasy - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734499",
-        "title": "Zhejiang Zhiye FC vs. Dalian Yingbo FC - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -2482,24 +1888,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "734512",
-        "title": "FK Zorya Luhansk vs. FK Kolos Kovalivka - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734515",
-        "title": "Wuhan San Zhen FC vs. Chongqing Tonglianglong FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734517",
-        "title": "Shanghai Haigang FC vs. Shanghai Shenhua FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "734519",
         "title": "Pohang Steelers FC vs. Jeonbuk Hyundai Motors FC - Total Corners",
         "category": "SPORTS"
@@ -2508,12 +1896,6 @@
         "venue": "Polymarket",
         "eventId": "734520",
         "title": "CD Guastatoya vs. CD Malacateco - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734523",
-        "title": "CD Marquense vs. CSD Municipal - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -2542,38 +1924,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "734540",
-        "title": "CSD Municipal vs. CSD Mixco - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "734549",
         "title": "SC Sparkasse Imst vs. TSV Egger Glas Hartberg - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734552",
-        "title": "Sydney Olympic FC vs. Brisbane Roar FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734553",
-        "title": "Weston FC vs. Melbourne City FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734557",
-        "title": "MFK Dukla Banská Bystrica vs. ŠK Slovan Bratislava - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734558",
-        "title": "MŠK Žilina vs. FC Košice - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -2584,128 +1936,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "734564",
-        "title": "FK Železiarne Podbrezová vs. MFK Zemplín Michalovce - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734566",
-        "title": "Mirassol FC vs. Grêmio FBPA - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734568",
-        "title": "Associação Chapecoense de Futebol vs. Cruzeiro EC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734577",
-        "title": "FC Spartak Trnava vs. MFK Skalica - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "734584",
-        "title": "CA Mineiro vs. EC Juventude - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "734598",
         "title": "Vasteraas SK vs. Orgryte IS - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735154",
-        "title": "Pytsko Ivan vs. Hrybeniuk Volodymyr",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735186",
-        "title": "Hrekh Iurii vs. Regush Andrii",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735244",
-        "title": "Regush Andrii vs. Slozka Viktor",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735285",
-        "title": "Krokhmal Vitalii vs. Regush Andrii",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735324",
-        "title": "Hrekh Iurii vs. Krokhmal Vitalii",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735326",
-        "title": "Kobets Vitalii vs. Derevynskyi Dmytro",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735419",
-        "title": "Imparatel Alexandru vs. Barancean Sergiu",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735431",
-        "title": "Efros Iuri vs. Capbatut Petru",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735432",
-        "title": "Gribcov Dmitri vs. Capbatut Petru",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735449",
-        "title": "Efros Iuri vs. Gribcov Dmitri",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735632",
-        "title": "Buianov Eduard vs. Bulat Alexandru",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "735920",
-        "title": "Napirko Oleh vs. Haiseniuk Ruslan",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "736201",
-        "title": "Capbatut Petru vs. Gribcov Dmitri",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "736960",
-        "title": "Inter San Carlos vs. CS Herediano - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739291",
-        "title": "CA Atlanta vs. Club Almagro - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -2728,62 +1960,14 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "739325",
-        "title": "CA Racing de Cordoba vs. CA San Telmo - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739326",
-        "title": "Colon de Santa Fe vs. CA Chaco For Ever - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739327",
-        "title": "CA San Miguel vs. CA Acassuso - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739328",
-        "title": "Agropecuario Argentino vs. San Martin de San Juan - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "739329",
         "title": "CA All Boys vs. CA Defensores de Belgrano - Total Corners",
         "category": "SPORTS"
       },
       {
         "venue": "Polymarket",
-        "eventId": "739330",
-        "title": "Club Atletico Los Andes vs. Deportivo Madryn - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "739331",
         "title": "Deportivo Moron vs. Ferro Carril Oeste - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739332",
-        "title": "San Martin de Tucuman vs. CA Temperley - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739334",
-        "title": "CSD Tristan Suarez vs. Chacarita Juniors - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739335",
-        "title": "CA Estudiantes vs. Club Ciudad de Bolivar - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -2836,26 +2020,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "739368",
-        "title": "Saint Patrick´s Athletic FC vs. Dundalk FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "739369",
         "title": "FC Kairat Almaty vs. FC Ordabasy - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739372",
-        "title": "Tobol Kostanay vs. FK Atyrau - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739373",
-        "title": "FC Aktobe vs. FC Okzhetpes - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -2866,50 +2032,14 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "739375",
-        "title": "Zhetysu Taldykorgan vs. FC Kyzylzhar SK - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "739377",
         "title": "Aasane Fotball vs. Egersunds IK - Total Corners",
         "category": "SPORTS"
       },
       {
         "venue": "Polymarket",
-        "eventId": "739380",
-        "title": "Sandnes Ulf vs. Kongsvinger IL Toppfotball - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "739384",
         "title": "Helsingborgs IF vs. Nordic United FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739385",
-        "title": "Landskrona BoIS vs. IFK Norrkoping FK - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739386",
-        "title": "Osters IF vs. Varbergs BoIS - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739387",
-        "title": "Orebro SK vs. IK Oddevold - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739388",
-        "title": "Norrby IF vs. Ostersunds FK - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -2922,12 +2052,6 @@
         "venue": "Polymarket",
         "eventId": "739390",
         "title": "GIF Sundsvall vs. Falkenbergs FF - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739428",
-        "title": "PFC CSKA Sofia vs. Botev Plovdiv - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -2950,32 +2074,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "739435",
-        "title": "FC Koper vs. NK Radomlje - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "739444",
         "title": "Wisla Krakow vs. GKS Katowice - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739446",
-        "title": "RKS Rakow Czestochowa vs. Wisla Plock - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739447",
-        "title": "KKS Lech Poznan vs. KS Cracovia Krakow - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739448",
-        "title": "Gornik Zabrze vs. WKS Slask Wroclaw - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -2988,36 +2088,6 @@
         "venue": "Polymarket",
         "eventId": "739455",
         "title": "St. Johnstone FC vs. East Fife FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739465",
-        "title": "FK Macva Sabac vs. FK Partizan Belgrade - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739466",
-        "title": "FK Mladost Lucani vs. FK Novi Pazar - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739469",
-        "title": "FK Crvena Zvezda Belgrade vs. FK Vojvodina Novi Sad - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739476",
-        "title": "FK IMT Novi Beograd vs. FK Zemun - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "739477",
-        "title": "FK Radnicki Nis vs. FK Cukaricki Belgrade - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -3088,18 +2158,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "743918",
-        "title": "CA Cerro vs. Racing Club Montevideo - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743923",
-        "title": "Defensor Sporting vs. Liverpool Montevideo - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "743954",
         "title": "FC Kaspiy Aktau vs. FC Zhenis - Total Corners",
         "category": "SPORTS"
@@ -3108,30 +2166,6 @@
         "venue": "Polymarket",
         "eventId": "743958",
         "title": "Brusque FC SC vs. Ituano FC SP - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743974",
-        "title": "Yanbian Longding vs. Meizhou Hakka - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743975",
-        "title": "Shijiazhuang Gongfu FC vs. Nantong Zhiyun - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743976",
-        "title": "Foshan Nanshi FC vs. Wuxi Wugou - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743977",
-        "title": "Shaanxi Union FC vs. Shenzhen Juniors FC - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -3148,50 +2182,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "743980",
-        "title": "Orsomarso SC vs. Barranquilla FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743981",
-        "title": "Boyaca Patriotas vs. Internacional FC De Palmira - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "743982",
         "title": "Real Cartagena FC vs. CD Real Santander - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743983",
-        "title": "Bogota FC vs. Union Magdalena - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743985",
-        "title": "Union Espanola vs. Deportes Recoleta - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743987",
-        "title": "CSD Rangers vs. Deportes Copiapo - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743988",
-        "title": "Puerto Montt vs. CD Antofagasta - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "743994",
-        "title": "NK Maribor vs. NK Brinje Grosuplje - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -3256,30 +2248,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "746445",
-        "title": "Wycombe Wanderers FC vs. Stevenage FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "747121",
-        "title": "FK Shakhtar Donetsk vs. FK Kudrivka - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "748204",
-        "title": "Albion FC vs. Danubio FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "748239",
-        "title": "Floresta EC CE vs. Maringa FC PR - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "748937",
         "title": "Vitória SC vs. FC Arouca - Total Corners",
         "category": "SPORTS"
@@ -3288,12 +2256,6 @@
         "venue": "Polymarket",
         "eventId": "748960",
         "title": "Sagan Tosu vs. Ventforet Kōfu - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "748970",
-        "title": "Vanraure Hachinohe FC vs. Kataller Toyama - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -3394,74 +2356,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "752763",
-        "title": "CF Estrela da Amadora vs. Sporting CP - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "753202",
-        "title": "Dota 2: Stray Team vs Rostik Team (BO3) - BetBoom Streamers Battle Group A",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "753203",
-        "title": "Dota 2: VooDooSh Team vs Daxak Team (BO3) - BetBoom Streamers Battle Group B",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "753212",
-        "title": "Dota 2: YBN Team vs VooDooSh Team (BO3) - BetBoom Streamers Battle Group B",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "753215",
-        "title": "Dota 2: Stray Team vs Travoman Team (BO3) - BetBoom Streamers Battle Group A",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "753216",
-        "title": "Dota 2: avice Team vs Daxak Team (BO3) - BetBoom Streamers Battle Group B",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "753494",
-        "title": "Chongqing Tonglianglong FC vs. Shanghai Haigang FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "755175",
-        "title": "Lysyi Anatoliy vs. Khyzhnyak Volodymyr",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "755978",
-        "title": "CSD Municipal vs. CSD Cobán Imperial - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "756556",
         "title": "UFC: Who Will Magomed Ankalaev Fight Next?",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "757157",
-        "title": "Kolesnykov Valerii vs. Lipeiko Oleksandr",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "757160",
-        "title": "Lipeiko Oleksandr vs. Troian Andrii",
         "category": "SPORTS"
       },
       {
@@ -3586,38 +2482,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "760503",
-        "title": "Rangers FC vs. Hibernian FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "760507",
-        "title": "RNK Veres Rivne vs. FK Dynamo Kyiv - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "760508",
-        "title": "FK Epitsentr Dunaivtsi vs. FK Shakhtar Donetsk - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "760509",
-        "title": "FK Zorya Luhansk vs. FK Kryvbas Kryvyi Rih - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "761127",
         "title": "Carlisle United FC vs. Worthing FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "761128",
-        "title": "AFC Fylde vs. Wealdstone FC - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -3634,12 +2500,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "761132",
-        "title": "Harrogate Town AFC vs. Solihull Moors FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "761133",
         "title": "Hornchurch FC vs. Kidderminster Harriers FC - Total Corners",
         "category": "SPORTS"
@@ -3648,30 +2508,6 @@
         "venue": "Polymarket",
         "eventId": "761134",
         "title": "Eastleigh FC vs. Gateshead FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "761135",
-        "title": "Forest Green Rovers FC vs. FC Halifax Town - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "761136",
-        "title": "Hartlepool United FC vs. Barrow AFC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "761137",
-        "title": "Boston United FC vs. Aldershot Town FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "761150",
-        "title": "MFK Ružomberok vs. FK Železiarne Podbrezová - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -3718,18 +2554,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "762469",
-        "title": "Ferro Carril Oeste vs. CD Godoy Cruz - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762470",
-        "title": "CA Defensores de Belgrano vs. CA Estudiantes - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "762478",
         "title": "Defensor Sporting vs. CA Cerro - Total Corners",
         "category": "SPORTS"
@@ -3748,20 +2572,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "762481",
-        "title": "Racing Club Montevideo vs. CA Boston River - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "762482",
         "title": "Deportivo Maldonado vs. CA Juventud de Las Piedras - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762493",
-        "title": "Waterford FC vs. Shelbourne FC - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -3772,26 +2584,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "762497",
-        "title": "Raufoss IL vs. Stabaek IF - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "762498",
         "title": "Odds BK vs. Aasane Fotball - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762499",
-        "title": "Lyn 1896 FK vs. Sogndal Fotball - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762500",
-        "title": "Kongsvinger IL Toppfotball vs. Stroemmen IF - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -3802,38 +2596,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "762502",
-        "title": "Egersunds IK vs. Sandnes Ulf - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "762503",
         "title": "Bryne FK vs. Stroemsgodset IF - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762505",
-        "title": "IK Brage vs. Landskrona BoIS - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762506",
-        "title": "IFK Norrkoping FK vs. Helsingborgs IF - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762509",
-        "title": "Ostersunds FK vs. Osters IF - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762534",
-        "title": "Las Vegas Lights vs. Phoenix Rising FC - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -3844,86 +2608,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "762537",
-        "title": "New Mexico United vs. Colorado Springs Switchbacks FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762538",
-        "title": "Tampa Bay Rowdies vs. Louisville City FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762552",
-        "title": "PFC CSKA Sofia vs. FC Dunav Ruse - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762553",
-        "title": "PFC Ludogorets 1945 Razgrad vs. POFC Botev Vratsa - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762554",
-        "title": "Botev Plovdiv vs. PFC Cherno More Varna - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "762557",
         "title": "PFC Slavia Sofia vs. FC Lokomotiv 1929 Sofia - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762558",
-        "title": "NK Brinje Grosuplje vs. FC Koper - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762559",
-        "title": "Olimpija Ljubljana vs. Aluminij Kidricevo - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762560",
-        "title": "NK Radomlje vs. Bravo Ljubljana - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762561",
-        "title": "NK Celje vs. NK Maribor - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762562",
-        "title": "Nafta 1903 Lendava vs. Mura Murska Sobota - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762569",
-        "title": "KS Cracovia Krakow vs. Pogon Szczecin - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762572",
-        "title": "LKP Motor Lublin vs. Jagiellonia Bialystok - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "762573",
-        "title": "Wisla Plock vs. Widzew Lodz - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -3958,62 +2644,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "765684",
-        "title": "Will Alix Earle attend an F1 race in 2026?",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "768607",
-        "title": "CD Maipu vs. CA Atlanta - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "768616",
-        "title": "CA Penarol Montevideo vs. Cerro Largo FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "768623",
-        "title": "CS Emelec vs. SD Aucas - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "768624",
-        "title": "CD Universidad Catolica del Ecuador vs. CD Tecnico Universitario - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "768637",
-        "title": "Ranheim vs. FK Haugesund - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "768638",
-        "title": "Nordic United FC vs. Ljungskile SK - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "768639",
-        "title": "FC Nomme United vs. JK Narva Trans - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "768640",
         "title": "BFC Daugavpils vs. FS Jelgava - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "768644",
-        "title": "WKW ETO FC Gyor vs. Nyiregyhaza Spartacus FC - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -4102,66 +2734,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "773104",
-        "title": "CA Acassuso vs. Colon de Santa Fe - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "773108",
-        "title": "Ulytau FC vs. FC Astana - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "773110",
-        "title": "FK Atyrau vs. Zhetysu Taldykorgan - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "773112",
-        "title": "Paide Linnameeskond vs. FC Kuressaare - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "773113",
-        "title": "Nomme Kalju FC vs. Tartu JK Tammeka - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "773115",
-        "title": "Union Magdalena vs. Orsomarso SC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "773116",
-        "title": "CD Real Santander vs. Boyaca Patriotas - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "773128",
-        "title": "FK Vojvodina Novi Sad vs. FK Macva Sabac - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "773129",
-        "title": "FK Partizan Belgrade vs. FK IMT Novi Beograd - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "773130",
-        "title": "FK Zemun vs. FK Radnicki Nis - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "773136",
         "title": "FC Famalicao vs. Como 1907 - Total Corners",
         "category": "SPORTS"
@@ -4170,12 +2742,6 @@
         "venue": "Polymarket",
         "eventId": "774642",
         "title": "Kuravskyi Oleksandr vs. Boyko Vitalii",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "774985",
-        "title": "Dota 2: Travoman Team vs VooDooSh Team (BO3) - BetBoom Streamers Battle Playoffs",
         "category": "SPORTS"
       },
       {
@@ -4200,18 +2766,6 @@
         "venue": "Polymarket",
         "eventId": "775842",
         "title": "Portimonense SAD vs. Nottingham Forest - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "776383",
-        "title": "Bayer Leverkusen vs. Rot-Weiss Essen - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "776450",
-        "title": "Dota 2: NS Team vs Stray Team (BO3) - BetBoom Streamers Battle Playoffs",
         "category": "SPORTS"
       },
       {
@@ -4330,18 +2884,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "779741",
-        "title": "LoL: Caldya Esport vs Lausanne-Sport Esports (BO1) - Nexus League Regular Season",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "779743",
-        "title": "LoL: Lille Esport vs Galions Sharks (BO1) - Nexus League Regular Season",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "780217",
         "title": "Counter-Strike: SportsBetExpert vs Marsborne (BO3) - StarLadder StarSeries North American Qualifier Playoffs",
         "category": "SPORTS"
@@ -4350,12 +2892,6 @@
         "venue": "Polymarket",
         "eventId": "780596",
         "title": "AD San Carlos vs. CS Herediano - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "781319",
-        "title": "NK Rudeš vs. NK Osijek - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -4372,56 +2908,14 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "781998",
-        "title": "FC Ordabasy vs. Tobol Kostanay - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "782002",
-        "title": "PFK Mash AL Mubarek vs. PFC Sogdiana - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "782014",
         "title": "Tallinna FC Flora vs. Harju JK Laagri - Total Corners",
         "category": "SPORTS"
       },
       {
         "venue": "Polymarket",
-        "eventId": "782030",
-        "title": "Riga FC vs. FK Grobina - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "782036",
         "title": "FA Siauliai vs. FK Banga Gargzdai - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "782044",
-        "title": "FC Hegelmann Kaunas vs. FK Transinvest - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "782049",
-        "title": "Internacional FC De Palmira vs. Bogota FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "782050",
-        "title": "Barranquilla FC vs. Atletico FC Cali - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "782052",
-        "title": "Boca Juniors de Cali vs. Tigres FC - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -4438,12 +2932,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "782055",
-        "title": "Curico Unido vs. CD Cobreloa Calama - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "782056",
         "title": "CD Antofagasta vs. Union San Felipe - Total Corners",
         "category": "SPORTS"
@@ -4452,36 +2940,6 @@
         "venue": "Polymarket",
         "eventId": "782070",
         "title": "Sunderland AFC vs. Stade Rennais FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "782584",
-        "title": "Dota 2: avice Team vs NS Team (BO3) - BetBoom Streamers Battle Playoffs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "783472",
-        "title": "FC Imabari vs. RB Ōmiya Ardija - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "783473",
-        "title": "Vegalta Sendai vs. Ōita Trinita - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "783484",
-        "title": "Tochigi City FC vs. Vanraure Hachinohe FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "784768",
-        "title": "Bradford City AFC vs. Rochdale AFC - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -4498,56 +2956,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "785977",
-        "title": "Solihull Moors FC vs. Boston United FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "785981",
-        "title": "Worthing FC vs. Forest Green Rovers FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "785987",
-        "title": "Aldershot Town FC vs. Hartlepool United FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "785995",
         "title": "Wealdstone FC vs. Harrogate Town AFC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "786200",
-        "title": "Barrow AFC vs. Hornchurch FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "786204",
-        "title": "FC Halifax Town vs. Boreham Wood FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "786206",
-        "title": "Yeovil Town FC vs. Carlisle United FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "786210",
-        "title": "ŠK Slovan Bratislava vs. MFK Ružomberok - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "787407",
-        "title": "Kohut Bohdan vs. Zeniuk Andrii",
         "category": "SPORTS"
       },
       {
@@ -4570,44 +2980,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "787413",
-        "title": "Verbianyi Vasyl vs. Kohut Bohdan",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "787447",
         "title": "Molochko Anton vs. Hryban Vadym",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "787506",
-        "title": "Skhabitskiy Sergii vs. Novakov Daniil",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "787509",
-        "title": "Novakov Daniil vs. Melnykov Volodymyr",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "787528",
-        "title": "Molochko Anton vs. Zeniuk Andrii",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "787541",
-        "title": "Verbianyi Vasyl vs. Zeniuk Andrii",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "787545",
-        "title": "Molochko Anton vs. Danyliuk Nazar",
         "category": "SPORTS"
       },
       {
@@ -4632,18 +3006,6 @@
         "venue": "Polymarket",
         "eventId": "791667",
         "title": "New York Atlas vs. Philadelphia Waterdogs",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "792145",
-        "title": "Sport Lisboa e Benfica vs. Académico de Viseu FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "794379",
-        "title": "Watford FC vs. Crawley Town FC - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -4708,18 +3070,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "797700",
-        "title": "Yureneva Svitlana vs. Kurtenko Viktoriia",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "797704",
-        "title": "Kurtenko Viktoriia vs. Kurtenko Alina",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "797915",
         "title": "Al Faisaly Saudi Club vs. NEOM SC - Total Corners",
         "category": "SPORTS"
@@ -4762,26 +3112,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "801857",
-        "title": "Zhetysu Taldykorgan vs. FC Ordabasy - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "801858",
         "title": "Xorazm Fk Urganch vs. PFK Mash AL Mubarek - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "801868",
-        "title": "Pakhtakor vs. FK Buxoro - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "801879",
-        "title": "NCAA Football: CFB Playoffs team to make Quarters",
         "category": "SPORTS"
       },
       {
@@ -4824,24 +3156,6 @@
         "venue": "Polymarket",
         "eventId": "806861",
         "title": "FC Yelimai vs. FC Irtysh Pavlodar - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "806863",
-        "title": "FC Astana vs. FC Okzhetpes - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "806864",
-        "title": "FC Kaspiy Aktau vs. Ulytau FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "807096",
-        "title": "Volynets Oleh vs. Kotiash Andrii",
         "category": "SPORTS"
       },
       {
@@ -4930,12 +3244,6 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "811498",
-        "title": "WKS Slask Wroclaw vs. KS Cracovia Krakow - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "812599",
         "title": "Burucenco Vadim vs. Bodac Alexandr",
         "category": "SPORTS"
@@ -4948,20 +3256,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "812611",
-        "title": "Dungannon Swifts vs. Coleraine FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "812612",
         "title": "Carrick Rangers vs. Portadown FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "812613",
-        "title": "Linfield FC vs. Ballymena United - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -5020,98 +3316,14 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "817805",
-        "title": "Júbilo Iwata vs. Tokushima Vortis - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "819231",
-        "title": "Wrexham AFC vs. Watford FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "819788",
         "title": "CS Herediano vs. Sporting FC - Total Corners",
         "category": "SPORTS"
       },
       {
         "venue": "Polymarket",
-        "eventId": "820039",
-        "title": "Stevenage FC vs. Oxford United FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "820520",
         "title": "Antigua GFC vs. Comunicaciones FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "820696",
-        "title": "Kidderminster Harriers FC vs. Aldershot Town FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "820700",
-        "title": "Woking FC vs. AFC Fylde - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "821041",
-        "title": "Worthing FC vs. Wealdstone FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "821045",
-        "title": "Solihull Moors FC vs. Southend United FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "821047",
-        "title": "Eastleigh FC vs. Scunthorpe United FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "821048",
-        "title": "Sutton United FC vs. Hartlepool United FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "821051",
-        "title": "Forest Green Rovers FC vs. Boreham Wood FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "821052",
-        "title": "Boston United FC vs. Altrincham FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "821243",
-        "title": "Dundee North End FC vs. Wigtown & Bladnoch FC - Halftime Result",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "821244",
-        "title": "Dundee North End FC vs. Wigtown & Bladnoch FC - Second Half Result",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "821256",
-        "title": "Creetown FC vs. Stonehaven FC - Second Half Result",
         "category": "SPORTS"
       },
       {
@@ -5482,20 +3694,8 @@
       },
       {
         "venue": "Polymarket",
-        "eventId": "824392",
-        "title": "Liaoning Tieren FC vs. Henan FC - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
         "eventId": "825885",
         "title": "Degerfors IF vs. IFK Goteborg - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "826112",
-        "title": "St Andrews United FC vs. Hutchison Vale FC - More Markets",
         "category": "SPORTS"
       },
       {
@@ -5508,12 +3708,6 @@
         "venue": "Polymarket",
         "eventId": "827668",
         "title": "IFK Mariehamn vs. Seinajoen JK - Total Corners",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "827681",
-        "title": "KS Cracovia Krakow vs. RKS Rakow Czestochowa - Total Corners",
         "category": "SPORTS"
       },
       {
@@ -5544,12 +3738,6 @@
         "venue": "Polymarket",
         "eventId": "829711",
         "title": "Which club will Gilberto Mora play for next?",
-        "category": "SPORTS"
-      },
-      {
-        "venue": "Polymarket",
-        "eventId": "829714",
-        "title": "Next Regional Board Chair of Västernorrland?",
         "category": "SPORTS"
       },
       {
@@ -5616,6 +3804,1782 @@
         "venue": "Polymarket",
         "eventId": "829819",
         "title": "Pro Football: Jared Goff 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "829820",
+        "title": "Pro Football: Jaxson Dart 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "829829",
+        "title": "Pro Football: Jayden Daniels 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "829830",
+        "title": "Pro Football: Joe Burrow 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830305",
+        "title": "Pro Football: Travis Kelce 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830400",
+        "title": "Pro Football: Jaylen Waddle 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830418",
+        "title": "Pro Football: CeeDee Lamb 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830419",
+        "title": "Pro Football: Amon-Ra St. Brown 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830421",
+        "title": "Pro Football: Ladd McConkey 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830422",
+        "title": "Pro Football: Brian Thomas Jr. 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830424",
+        "title": "Pro Football: Courtland Sutton 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830425",
+        "title": "Pro Football: Emeka Egbuka 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830426",
+        "title": "Pro Football: Colston Loveland 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830427",
+        "title": "Pro Football: Romeo Doubs 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830428",
+        "title": "Pro Football: Dalton Kincaid 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830429",
+        "title": "Pro Football: George Pickens 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830430",
+        "title": "Pro Football: CeeDee Lamb 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830431",
+        "title": "Pro Football: Garrett Wilson 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830432",
+        "title": "Pro Football: Jerry Jeudy 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830433",
+        "title": "Pro Football: Michael Pittman Jr. 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830434",
+        "title": "Pro Football: Jaylen Waddle 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830435",
+        "title": "Pro Football: A.J. Brown 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830436",
+        "title": "Pro Football: Carnell Tate 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830437",
+        "title": "Pro Football: Amon-Ra St. Brown 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830438",
+        "title": "Pro Football: Jaxon Smith-Njigba 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830439",
+        "title": "Pro Football: Juwan Johnson 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830440",
+        "title": "Pro Football: Jayden Higgins 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830441",
+        "title": "Pro Football: Rashid Shaheed 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830442",
+        "title": "Pro Football: Jordan Addison 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830443",
+        "title": "Pro Football: Tre Tucker 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830444",
+        "title": "Pro Football: Calvin Ridley 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830445",
+        "title": "Pro Football: George Kittle 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830446",
+        "title": "Pro Football: A.J. Brown 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830447",
+        "title": "Pro Football: Kyle Pitts 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830448",
+        "title": "Pro Football: Tee Higgins 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830449",
+        "title": "Pro Football: Tyler Warren 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830450",
+        "title": "Pro Football: Marvin Harrison Jr. 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830451",
+        "title": "Pro Football: Nico Collins 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830452",
+        "title": "Pro Football: DK Metcalf 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830453",
+        "title": "Pro Football: Puka Nacua 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830454",
+        "title": "Pro Football: Jameson Williams 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830455",
+        "title": "Pro Football: Mark Andrews 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830456",
+        "title": "Pro Football: Romeo Doubs 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830457",
+        "title": "Pro Football: Michael Pittman Jr. 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830458",
+        "title": "Pro Football: Garrett Wilson 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830459",
+        "title": "Pro Football: Drake Maye 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830460",
+        "title": "Pro Football: Derrick Henry 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830461",
+        "title": "Pro Football: Christian McCaffrey 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830464",
+        "title": "Pro Football: Tony Pollard 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830469",
+        "title": "Pro Football: TreVeyon Henderson 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830480",
+        "title": "Pro Football: Kenneth Walker III 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830481",
+        "title": "Pro Football: James Cook 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830482",
+        "title": "Pro Football: Omarion Hampton 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830483",
+        "title": "Pro Football: Josh Allen 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830484",
+        "title": "Pro Football: Bijan Robinson 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830485",
+        "title": "Pro Football: Chase Brown 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830486",
+        "title": "Pro Football: Kyle Monangai 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830487",
+        "title": "Pro Football: Ashton Jeanty 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830488",
+        "title": "Pro Football: Jadarian Price 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830489",
+        "title": "Pro Football: Travis Etienne Jr. 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830490",
+        "title": "Pro Football: Jacory Croskey-Merritt 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830491",
+        "title": "Pro Football: Jonathan Taylor 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830492",
+        "title": "Pro Football: Rico Dowdle 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830493",
+        "title": "Pro Football: Chuba Hubbard 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830529",
+        "title": "Pro Football: Carnell Tate 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830530",
+        "title": "Pro Football: Ja'Marr Chase 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830531",
+        "title": "Pro Football: Bijan Robinson 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830532",
+        "title": "Pro Football: Justin Jefferson 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830533",
+        "title": "Pro Football: Drake London 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830534",
+        "title": "Pro Football: Christian McCaffrey 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830535",
+        "title": "Pro Football: Brock Bowers 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830536",
+        "title": "Pro Football: DeVonta Smith 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830537",
+        "title": "Pro Football: Chris Godwin 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830538",
+        "title": "Pro Football: Dallas Goedert 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830539",
+        "title": "Pro Football: Calvin Ridley 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830540",
+        "title": "Pro Football: Sam LaPorta 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830541",
+        "title": "Pro Football: Marvin Harrison Jr. 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830542",
+        "title": "Pro Football: Davante Adams 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830543",
+        "title": "Pro Football: Tee Higgins 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830544",
+        "title": "Pro Football: Jake Ferguson 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830545",
+        "title": "Pro Football: Tyler Warren 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830547",
+        "title": "Pro Football: DK Metcalf 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830548",
+        "title": "Pro Football: Zay Flowers 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830549",
+        "title": "Pro Football: Terry McLaurin 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830550",
+        "title": "Pro Football: Nico Collins 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830551",
+        "title": "Pro Football: Puka Nacua 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830552",
+        "title": "Pro Football: Trey McBride 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830553",
+        "title": "Pro Football: Mark Andrews 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830554",
+        "title": "Pro Football: Rome Odunze 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830555",
+        "title": "Pro Football: Jameson Williams 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830556",
+        "title": "Pro Football: Tetairoa McMillan 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830557",
+        "title": "Pro Football: Chris Olave 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830558",
+        "title": "Pro Football: Jahmyr Gibbs 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830559",
+        "title": "Pro Football: DJ Moore 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830560",
+        "title": "Pro Football: Mike Evans 2026-27 Regular Season Receiving Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830561",
+        "title": "Pro Football: KC Concepcion 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830562",
+        "title": "Pro Football: Travis Kelce 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830563",
+        "title": "Pro Football: Denzel Boston 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830564",
+        "title": "Pro Football: Omar Cooper Jr. 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830565",
+        "title": "Pro Football: Makai Lemon 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830566",
+        "title": "Pro Football: Christian McCaffrey 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830567",
+        "title": "Pro Football: Bijan Robinson 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830568",
+        "title": "Pro Football: Ja'Marr Chase 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830569",
+        "title": "Pro Football: Drake London 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830570",
+        "title": "Pro Football: Justin Jefferson 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830571",
+        "title": "Pro Football: Brock Bowers 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830572",
+        "title": "Pro Football: Parker Washington 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830573",
+        "title": "Pro Football: Matthew Golden 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830574",
+        "title": "Pro Football: Jalen Coker 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830575",
+        "title": "Pro Football: Wan'Dale Robinson 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830576",
+        "title": "Pro Football: Xavier Worthy 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830577",
+        "title": "Pro Football: Michael Wilson 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830578",
+        "title": "Pro Football: DeVonta Smith 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830579",
+        "title": "Pro Football: Josh Downs 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830580",
+        "title": "Pro Football: Ricky Pearsall 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830581",
+        "title": "Pro Football: Chris Godwin 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830582",
+        "title": "Pro Football: Jayden Reed 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830583",
+        "title": "Pro Football: Quentin Johnston 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830584",
+        "title": "Pro Football: Brian Thomas Jr. 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830585",
+        "title": "Pro Football: Dallas Goedert 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830586",
+        "title": "Pro Football: Jakobi Meyers 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830587",
+        "title": "Pro Football: Harold Fannin Jr. 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830588",
+        "title": "Pro Football: Tucker Kraft 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830590",
+        "title": "Pro Football: Sam LaPorta 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830591",
+        "title": "Pro Football: Kyle Pitts 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830592",
+        "title": "Pro Football: Emeka Egbuka 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830593",
+        "title": "Pro Football: Davante Adams 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830594",
+        "title": "Pro Football: Jake Ferguson 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830595",
+        "title": "Pro Football: Colston Loveland 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830596",
+        "title": "Pro Football: Christian Watson 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830597",
+        "title": "Pro Football: Ladd McConkey 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830598",
+        "title": "Pro Football: Dalton Kincaid 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830599",
+        "title": "Pro Football: Zay Flowers 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830600",
+        "title": "Pro Football: Terry McLaurin 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830601",
+        "title": "Pro Football: George Pickens 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830602",
+        "title": "Pro Football: Trey McBride 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830603",
+        "title": "Pro Football: Courtland Sutton 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830604",
+        "title": "Pro Football: Rome Odunze 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830605",
+        "title": "Pro Football: Khalil Shakir 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830606",
+        "title": "Pro Football: Luther Burden III 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830607",
+        "title": "Pro Football: Tetairoa McMillan 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830608",
+        "title": "Pro Football: Jahmyr Gibbs 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830609",
+        "title": "Pro Football: Chris Olave 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830610",
+        "title": "Pro Football: DJ Moore 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830611",
+        "title": "Pro Football: Mike Evans 2026-27 Regular Season Receiving Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830612",
+        "title": "Pro Football: Jeremiyah Love 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830613",
+        "title": "Pro Football: Jalen Hurts 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830614",
+        "title": "Pro Football: Bijan Robinson 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830615",
+        "title": "Pro Football: Saquon Barkley 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830616",
+        "title": "Pro Football: Josh Allen 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830617",
+        "title": "Pro Football: Lamar Jackson 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830618",
+        "title": "Pro Football: Jonathan Taylor 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830619",
+        "title": "Pro Football: Ashton Jeanty 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830620",
+        "title": "Pro Football: Cameron Skattebo 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830621",
+        "title": "Pro Football: De'Von Achane 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830622",
+        "title": "Pro Football: Rhamondre Stevenson 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830623",
+        "title": "Pro Football: Jaxson Dart 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830625",
+        "title": "Pro Football: Breece Hall 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830626",
+        "title": "Pro Football: Kyren Williams 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830627",
+        "title": "Pro Football: Javonte Williams 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830629",
+        "title": "Pro Football: David Montgomery 2026-27 Regular Season Rushing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830630",
+        "title": "Pro Football: Jeremiyah Love 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830631",
+        "title": "Pro Football: Christian McCaffrey 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830632",
+        "title": "Pro Football: Jalen Hurts 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830633",
+        "title": "Pro Football: Derrick Henry 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830634",
+        "title": "Pro Football: Saquon Barkley 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830635",
+        "title": "Pro Football: Drake Maye 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830636",
+        "title": "Pro Football: Lamar Jackson 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830637",
+        "title": "Pro Football: Jayden Daniels 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830638",
+        "title": "Pro Football: James Cook 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830639",
+        "title": "Pro Football: J.K. Dobbins 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830640",
+        "title": "Pro Football: Cameron Skattebo 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830641",
+        "title": "Pro Football: TreVeyon Henderson 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830642",
+        "title": "Pro Football: Jaylen Warren 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830643",
+        "title": "Pro Football: De'Von Achane 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830644",
+        "title": "Pro Football: Quinshon Judkins 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830645",
+        "title": "Pro Football: Rhamondre Stevenson 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830646",
+        "title": "Pro Football: Jordan Mason 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830647",
+        "title": "Pro Football: Aaron Jones 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830648",
+        "title": "Pro Football: Blake Corum 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830649",
+        "title": "Pro Football: Tony Pollard 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830650",
+        "title": "Pro Football: Bhayshul Tuten 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830651",
+        "title": "Pro Football: Jaxson Dart 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830652",
+        "title": "Pro Football: Chase Brown 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830653",
+        "title": "Pro Football: D'Andre Swift 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830654",
+        "title": "Pro Football: Breece Hall 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830655",
+        "title": "Pro Football: Kyren Williams 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830656",
+        "title": "Pro Football: Omarion Hampton 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830657",
+        "title": "Pro Football: Javonte Williams 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830658",
+        "title": "Pro Football: Kenneth Walker III 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830659",
+        "title": "Pro Football: Jahmyr Gibbs 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830660",
+        "title": "Pro Football: David Montgomery 2026-27 Regular Season Rushing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830661",
+        "title": "Pro Football: Fernando Mendoza 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830662",
+        "title": "Pro Football: Jalen Hurts 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830663",
+        "title": "Pro Football: Jordan Love 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830664",
+        "title": "Pro Football: Justin Herbert 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830665",
+        "title": "Pro Football: Josh Allen 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830666",
+        "title": "Pro Football: Drake Maye 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830667",
+        "title": "Pro Football: Caleb Williams 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830668",
+        "title": "Pro Football: Lamar Jackson 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830669",
+        "title": "Pro Football: Joe Burrow 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830670",
+        "title": "Pro Football: Bo Nix 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830671",
+        "title": "Pro Football: Jayden Daniels 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830672",
+        "title": "Pro Football: Dak Prescott 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830673",
+        "title": "Pro Football: Aaron Rodgers 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830674",
+        "title": "Pro Football: Jaxson Dart 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830675",
+        "title": "Pro Football: Malik Willis 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830677",
+        "title": "Pro Football: Cameron Ward 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830678",
+        "title": "Pro Football: Sam Darnold 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830679",
+        "title": "Pro Football: Brock Purdy 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830680",
+        "title": "Pro Football: Tyler Shough 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830681",
+        "title": "Pro Football: Baker Mayfield 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830682",
+        "title": "Pro Football: Jared Goff 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830683",
+        "title": "Pro Football: Trevor Lawrence 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830684",
+        "title": "Pro Football: Matthew Stafford 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830685",
+        "title": "Pro Football: C.J. Stroud 2026-27 Regular Season Passing Touchdowns",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830686",
+        "title": "Pro Football: Tyler Shough 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830687",
+        "title": "Pro Football: Trevor Lawrence 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830688",
+        "title": "Pro Football: Sam Darnold 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830694",
+        "title": "Pro Football: Malik Willis 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830695",
+        "title": "Pro Football: Matthew Stafford 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830696",
+        "title": "Pro Football: Lamar Jackson 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830699",
+        "title": "Pro Football: Justin Herbert 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830700",
+        "title": "Pro Football: Jordan Love 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830702",
+        "title": "Pro Football: Josh Allen 2026-27 Regular Season Passing Yards",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830703",
+        "title": "Pro Football: 2026-27 Highest-Rated Defense",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "830704",
+        "title": "Pro Football: 2026-27 Highest-Rated Offense",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "832076",
+        "title": "Portadown FC vs. Dungannon Swifts - Total Corners",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "832079",
+        "title": "Coleraine FC vs. Larne FC - Total Corners",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "833287",
+        "title": "APO Ellás Sýrou vs. GS Markó - Total Corners",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "833982",
+        "title": "JCL T10: Rising Stars CC vs Tokyo Falcons CC",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "835268",
+        "title": "UFC: Who Will Conor McGregor Fight Next?",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836129",
+        "title": "Süper Lig: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836131",
+        "title": "Chance Liga (Czechia): 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836132",
+        "title": "Japan J. League: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836133",
+        "title": "J2 League: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836134",
+        "title": "A League Soccer: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836135",
+        "title": "Denmark Superliga: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836136",
+        "title": "Eredivisie: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836137",
+        "title": "Saudi Professional League: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836138",
+        "title": "Morocco Botola Pro: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836139",
+        "title": "Egypt Premier League: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836140",
+        "title": "Romania SuperLiga: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836141",
+        "title": "Scottish Premiership: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836142",
+        "title": "Swiss Super League: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836143",
+        "title": "Austrian Bundesliga: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836152",
+        "title": "Ukrainian Premier League: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836153",
+        "title": "Serbian SuperLiga: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836154",
+        "title": "NB I (Hungary): 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836156",
+        "title": "Croatian HNL: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836157",
+        "title": "Slovenian PrvaLiga: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836158",
+        "title": "Slovak Niké Liga: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836228",
+        "title": "Liga FPD (Costa Rica): 2026 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836229",
+        "title": "Liga Nacional (Guatemala): 2026 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836230",
+        "title": "South Africa Premiership: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836232",
+        "title": "efbet Liga (Bulgaria): 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836242",
+        "title": "2. Bundesliga: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "836243",
+        "title": "Ligue 2: 2026-27 Winner",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "838729",
+        "title": "JCL T10: Kawasaki Knight Riders CC vs Tokyo Dragons CC",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "838733",
+        "title": "JCL T10: Sano Bulls CC vs Kawasaki Knight Riders CC",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "838737",
+        "title": "JCL T10: Tokyo Dragons CC vs Sano Bulls CC",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839197",
+        "title": "Dundee United vs. Celtic Glasgow - Total Corners",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839370",
+        "title": "Süper Lig: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839373",
+        "title": "Chance Liga (Czechia): 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839374",
+        "title": "Japan J. League: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839375",
+        "title": "J2 League: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839385",
+        "title": "A League Soccer: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839386",
+        "title": "Denmark Superliga: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839388",
+        "title": "Eredivisie: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839389",
+        "title": "Saudi Professional League: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839391",
+        "title": "Primeira Liga: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839393",
+        "title": "Morocco Botola Pro: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839395",
+        "title": "Egypt Premier League: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839396",
+        "title": "Romania SuperLiga: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839398",
+        "title": "Premier League: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839399",
+        "title": "LaLiga: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839400",
+        "title": "Bundesliga: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839401",
+        "title": "Ligue 1: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839408",
+        "title": "Serie A: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839419",
+        "title": "Scottish Premiership: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839420",
+        "title": "Swiss Super League: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839421",
+        "title": "Austrian Bundesliga: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839422",
+        "title": "Ukrainian Premier League: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839423",
+        "title": "Serbian SuperLiga: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839424",
+        "title": "NB I (Hungary): 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839426",
+        "title": "Croatian HNL: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839427",
+        "title": "Slovenian PrvaLiga: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839428",
+        "title": "Slovak Niké Liga: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839448",
+        "title": "Liga FPD (Costa Rica): 2026 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839450",
+        "title": "South Africa Premiership: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839452",
+        "title": "efbet Liga (Bulgaria): 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839454",
+        "title": "2. Bundesliga: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839455",
+        "title": "Ligue 2: 2026-27 Runner-Up",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "839917",
+        "title": "Raynes Park Vale FC vs. Holmesdale FC - Total Corners",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "840618",
+        "title": "Will Lionel Messi announce his retirement in 2026?",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "843971",
+        "title": "Logan Paul and Tom Brady sanctioned fight announced in 2026?",
+        "category": "SPORTS"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "843990",
+        "title": "Does Logan hold any WWE championship belt at any point in 2026?",
         "category": "SPORTS"
       }
     ],
@@ -7559,21 +7523,33 @@
         "eventId": "802884",
         "title": "Will StripChain launch a token by ___?",
         "category": "CRYPTO"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "844712",
+        "title": "Will Miracle launch a token by ___?",
+        "category": "CRYPTO"
+      },
+      {
+        "venue": "Polymarket",
+        "eventId": "844766",
+        "title": "Will T-REX launch a token by ___?",
+        "category": "CRYPTO"
       }
     ]
   },
   "categoryCounts": {
     "SCIENCE": 17,
-    "GEOPOLITICS": 187,
-    "POLITICS": 2734,
-    "OTHER": 139,
+    "GEOPOLITICS": 188,
+    "POLITICS": 1336,
+    "OTHER": 140,
     "TECH": 183,
-    "SPORTS": 934,
+    "SPORTS": 928,
     "LEGAL": 10,
     "FINANCE": 63,
-    "ENTERTAINMENT": 43,
+    "ENTERTAINMENT": 44,
     "ECONOMICS": 119,
-    "CRYPTO": 260,
-    "WEATHER": 11
+    "CRYPTO": 262,
+    "WEATHER": 10
   }
 }

@@ -1,0 +1,47 @@
+name: Deploy dashboard to Azure Static Web Apps
+
+# Backup hosting for the live dashboard (web/, plus the Kalshi proxy under
+# api/), added 2026-12-24 after Netlify's free team deploy credits ran out
+# and stalled the live Netlify site (its deploy log read "Skipped due to
+# account credit usage exceeded" on every recent deploy). This deploys the
+# exact same web/ directory Netlify serves — web/app.js tries Netlify's
+# function path first and falls back to this one, so one set of static
+# files works unmodified on either host.
+#
+# Deliberately NOT using Azure's own "Source: GitHub" auto-integration
+# (which would generate and own its own workflow file) — this workflow is
+# hand-written and reviewed like everything else in this project, and the
+# deployment token it needs (AZURE_STATIC_WEB_APPS_API_TOKEN) was created
+# once, manually, in the Azure Portal (the one step that needed the
+# account's own MFA login) and stored as a GitHub secret — this workflow
+# never needs an Azure login of its own.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'api/**'
+      - '.github/workflows/azure-deploy.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Azure Static Web Apps
+        id: deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: 'web'
+          api_location: 'api'
+          output_location: ''

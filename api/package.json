@@ -1,0 +1,13 @@
+{
+  "name": "edgeforce-scanner-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Azure Functions API for the edgeforce-scanner Static Web App — Kalshi proxy only (Polymarket is fetched directly from the browser; see web/app.js's header comment for why).",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.5.0"
+  }
+}

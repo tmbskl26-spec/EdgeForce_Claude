@@ -124,13 +124,34 @@
   return rows;
  }
 
- // ---- Kalshi: via this site's own Netlify Function ----
+ // ---- Kalshi: via this site's own serverless function ----
+ //
+ // The same web/ directory is deployed unmodified to two hosts (Netlify
+ // and, as of 2026-12-24, Azure Static Web Apps as a backup after
+ // Netlify's free deploy credits ran out) — each host serves its own
+ // version of the Kalshi proxy function at a different path
+ // (/.netlify/functions/kalshi vs. /api/kalshi), so this tries one and
+ // falls back to the other rather than hardcoding a single host.
+
+ var KALSHI_PATHS = ["/.netlify/functions/kalshi", "/api/kalshi"];
+ var kalshiPathIndex = 0; // sticky once one path is confirmed working, to avoid a doubled request every call
 
  async function fetchKalshi(resource) {
-  var res = await fetch("/.netlify/functions/kalshi?resource=" + resource, { cache: "no-store" });
-  var body = await res.json();
-  if (!res.ok || !body.ok) throw new Error(body.error || ("HTTP " + res.status));
-  return body;
+  var tried = [];
+  for (var i = 0; i < KALSHI_PATHS.length; i++) {
+   var path = KALSHI_PATHS[(kalshiPathIndex + i) % KALSHI_PATHS.length];
+   try {
+    var res = await fetch(path + "?resource=" + resource, { cache: "no-store" });
+    if (res.status === 404) { tried.push(path + ": HTTP 404"); continue; }
+    var body = await res.json();
+    if (!res.ok || !body.ok) throw new Error(body.error || ("HTTP " + res.status));
+    kalshiPathIndex = (kalshiPathIndex + i) % KALSHI_PATHS.length;
+    return body;
+   } catch (e) {
+    tried.push(path + ": " + (e.message || String(e)));
+   }
+  }
+  throw new Error("Kalshi function unreachable on any known path (" + tried.join("; ") + ")");
  }
 
  // ---- event-category join (mirrors src/lib/eventCategoryJoin.ts) ----

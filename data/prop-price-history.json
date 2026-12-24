@@ -23,6 +23,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.002,
         "yesBid": 0.001
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
       }
     ]
   },
@@ -48,6 +53,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.015,
+        "yesBid": 0.012
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.015,
         "yesBid": 0.012
       }
@@ -77,6 +87,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.003,
         "yesBid": 0.001
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.001
       }
     ]
   },
@@ -102,6 +117,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.004,
+        "yesBid": 0.002
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.004,
         "yesBid": 0.002
       }
@@ -131,6 +151,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.074,
         "yesBid": 0.064
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.074,
+        "yesBid": 0.064
       }
     ]
   },
@@ -156,6 +181,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.001
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.003,
         "yesBid": 0.001
       }
@@ -185,6 +215,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.003,
         "yesBid": 0.002
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.002
       }
     ]
   },
@@ -210,6 +245,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.006,
+        "yesBid": 0.003
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.006,
         "yesBid": 0.003
       }
@@ -239,6 +279,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.37,
         "yesBid": 0.363
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.376,
+        "yesBid": 0.359
       }
     ]
   },
@@ -264,6 +309,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.016,
+        "yesBid": 0.014
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.016,
         "yesBid": 0.014
       }
@@ -293,6 +343,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.003,
         "yesBid": 0.001
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.001
       }
     ]
   },
@@ -318,6 +373,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.019,
+        "yesBid": 0.006
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.019,
         "yesBid": 0.006
       }
@@ -347,6 +407,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.004,
         "yesBid": 0.002
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.004,
+        "yesBid": 0.002
       }
     ]
   },
@@ -372,6 +437,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.035,
+        "yesBid": 0.011
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.035,
         "yesBid": 0.011
       }
@@ -401,6 +471,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.008,
         "yesBid": 0.003
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.008,
+        "yesBid": 0.003
       }
     ]
   },
@@ -426,6 +501,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.002
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.003,
         "yesBid": 0.002
       }
@@ -455,6 +535,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.004,
         "yesBid": 0.001
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.004,
+        "yesBid": 0.001
       }
     ]
   },
@@ -480,6 +565,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.013,
+        "yesBid": 0.011
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.013,
         "yesBid": 0.011
       }
@@ -509,6 +599,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.016,
         "yesBid": 0.012
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.016,
+        "yesBid": 0.012
       }
     ]
   },
@@ -534,6 +629,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.029,
+        "yesBid": 0.015
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.029,
         "yesBid": 0.015
       }
@@ -563,6 +663,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.002,
         "yesBid": 0.001
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
       }
     ]
   },
@@ -588,6 +693,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.002,
         "yesBid": 0.001
       }
@@ -617,6 +727,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.006,
         "yesBid": 0.002
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.006,
+        "yesBid": 0.002
       }
     ]
   },
@@ -642,6 +757,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.51,
+        "yesBid": 0.5
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.51,
         "yesBid": 0.5
       }
@@ -671,6 +791,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.003,
         "yesBid": 0.002
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.002
       }
     ]
   },
@@ -696,6 +821,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.034,
+        "yesBid": 0.016
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.034,
         "yesBid": 0.016
       }
@@ -725,6 +855,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.068,
         "yesBid": 0.007
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.068,
+        "yesBid": 0.007
       }
     ]
   },
@@ -747,6 +882,10 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.001
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.001
       }
     ]
@@ -773,6 +912,11 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.006,
+        "yesBid": 0.002
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.006,
         "yesBid": 0.002
       }
@@ -802,6 +946,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.003,
         "yesBid": 0.002
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.002
       }
     ]
   },
@@ -829,6 +978,11 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.003,
         "yesBid": 0.002
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.002
       }
     ]
   },
@@ -851,6 +1005,10 @@
       },
       {
         "observedAt": "2026-12-24T03:11:28.907Z",
+        "yesAsk": 0.002
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
         "yesAsk": 0.002
       }
     ]
@@ -879,6 +1037,35 @@
         "observedAt": "2026-12-24T03:11:28.907Z",
         "yesAsk": 0.002,
         "yesBid": 0.001
+      },
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ]
+  },
+  {
+    "id": "polymarket:2299996",
+    "venue": "Polymarket",
+    "title": "Will OpenAI's valuation hit (LOW) $500B by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.002
+      }
+    ]
+  },
+  {
+    "id": "polymarket:7403818",
+    "venue": "Polymarket",
+    "title": "Another NVIDIA board member announced resignation or removal by December 31, 2027?",
+    "observations": [
+      {
+        "observedAt": "2026-12-24T04:15:38.758Z",
+        "yesAsk": 0.48,
+        "yesBid": 0.46
       }
     ]
   }

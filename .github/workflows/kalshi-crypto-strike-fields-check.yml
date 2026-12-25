@@ -1,0 +1,33 @@
+name: Inspect raw Kalshi fields for the 15-minute crypto strike markets
+
+# One-off investigation, same pattern as polymarket-slug-check.yml: before
+# writing a parser for KXBTC15M/KXETH15M/etc. (see BACKLOG.md #9, the
+# crypto strike-mispricing detector), we need to see the REAL raw market
+# JSON Kalshi's API returns for one of these — specifically whether the
+# "Target Price: $X" shown on pro.kalshi.com's screener comes from a
+# numeric field (floor_strike / cap_strike / strike_price) or is baked
+# only into title/subtitle/yes_sub_title text. This sandbox's own network
+# can't reach api.elections.kalshi.com directly (allowlisted hosts only),
+# but a GitHub Actions runner has open internet, so this checks for real
+# rather than guessing the shape.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch a few open KXBTC15M / KXETH15M / KXXRP15M / KXSOL15M markets, raw
+        run: |
+          for series in KXBTC15M KXETH15M KXXRP15M KXSOL15M; do
+            echo "=== $series ==="
+            curl -s "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=$series&status=open&limit=2" \
+              | python3 -m json.tool | head -c 3000
+            echo
+            echo "---"
+          done

@@ -92,3 +92,32 @@ test('detectVolatilitySpikes picks the larger of an up-swing vs a down-swing aga
  assert.equal(signals[0].direction,'down');
  assert.ok(Math.abs(signals[0].swing-0.45)<1e-9);
 });
+
+test('updatePriceHistory tracks eventId from quote.eventId, keeping the latest one seen',()=>{
+ let history=[];
+ history=updatePriceHistory(history,[{
+  id:'x',venue:'Kalshi',category:'SPORTS',title:'Robert Thomas 1+ Assists',
+  yesAsk:0.5,eventId:'KXNHLAST-26DEC22BOSNYI',analyticsOnly:true,executionEnabled:false
+ }],'2026-12-22T00:00:00Z');
+ assert.equal(history[0].eventId,'KXNHLAST-26DEC22BOSNYI');
+});
+
+test('detectVolatilitySpikes with a liveGameFilter skips entries the filter rejects',()=>{
+ const history=[
+  {id:'live',venue:'Kalshi',title:'live game prop',
+   observations:[{observedAt:'t1',yesAsk:0.46},{observedAt:'t2',yesAsk:0.96}]},
+  {id:'not-live',venue:'Kalshi',title:'pre-game prop',
+   observations:[{observedAt:'t1',yesAsk:0.46},{observedAt:'t2',yesAsk:0.96}]}
+ ];
+ const signals=detectVolatilitySpikes(history,0.20,entry=>entry.id==='live');
+ assert.equal(signals.length,1);
+ assert.equal(signals[0].id,'live');
+});
+
+test('detectVolatilitySpikes with no liveGameFilter behaves exactly as before (no restriction)',()=>{
+ const history=[{
+  id:'a',venue:'Kalshi',title:'x',
+  observations:[{observedAt:'t1',yesAsk:0.46},{observedAt:'t2',yesAsk:0.96}]
+ }];
+ assert.equal(detectVolatilitySpikes(history).length,1);
+});

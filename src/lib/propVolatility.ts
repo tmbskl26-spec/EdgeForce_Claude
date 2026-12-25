@@ -43,6 +43,14 @@ export type PriceHistoryEntry={
  id:string;
  venue:string;
  title:string;
+ /** The venue's event-level identifier (quote.eventId), when the feed
+  * exposed one — for Kalshi this is the event_ticker, which embeds the
+  * game's date and teams and is what lets liveGameMatcher.ts tell whether
+  * this contract's game is live right now (see detectVolatilitySpikes'
+  * `liveGameFilter` parameter). Tracked here (not just read off the latest
+  * quote) so it survives being persisted to data/prop-price-history.json
+  * between runs. */
+ eventId?:string;
  observations:PriceObservation[];
 };
 
@@ -63,6 +71,7 @@ export function updatePriceHistory(
   if(quote.yesAsk===undefined&&quote.yesBid===undefined)continue;
   const entry=byId.get(quote.id)??{id:quote.id,venue:quote.venue,title:quote.title,observations:[]};
   entry.title=quote.title; // keep the latest title text (a prop's wording can be re-fetched verbatim)
+  if(quote.eventId)entry.eventId=quote.eventId;
   entry.observations=[...entry.observations,{observedAt,yesAsk:quote.yesAsk,yesBid:quote.yesBid}]
    .slice(-MAX_OBSERVATIONS_PER_ENTRY);
   byId.set(quote.id,entry);
@@ -97,10 +106,29 @@ export type VolatilitySignal={
  * `minSwing` (default 0.20, i.e. 20 points) — exactly the kind of move the
  * user reported watching repeatedly on a live Kalshi assist market. Needs
  * at least 2 observations; the first time a contract is ever seen, there
- * is nothing to compare against yet. */
-export function detectVolatilitySpikes(history:PriceHistoryEntry[],minSwing=0.20):VolatilitySignal[]{
+ * is nothing to compare against yet.
+ *
+ * `liveGameFilter`, when given, is called once per entry and the entry is
+ * skipped (no signal, however big the swing) when it returns `false`. This
+ * exists to tell apart the pattern this was actually built for — a price
+ * swinging hard *during* a live game, which is what makes it interesting —
+ * from an ordinary pre-game line move (a lineup announcement, injury news),
+ * which is a different, far more mundane phenomenon that would otherwise
+ * open the same kind of paper bet. Left optional (default: no restriction)
+ * so a caller that can't yet confidently classify a given entry — see
+ * paperTradeCli.ts's filter, which only restricts Kalshi entries whose
+ * event_ticker parses, and leaves everything else (Polymarket, ESPN
+ * unreachable, an unparseable ticker) running exactly as before — doesn't
+ * have to risk silently dropping a real signal rather than wrongly keeping
+ * a mundane one. */
+export function detectVolatilitySpikes(
+ history:PriceHistoryEntry[],
+ minSwing=0.20,
+ liveGameFilter?:(entry:PriceHistoryEntry)=>boolean
+):VolatilitySignal[]{
  const signals:VolatilitySignal[]=[];
  for(const entry of history){
+  if(liveGameFilter&&!liveGameFilter(entry))continue;
   const withPrices=entry.observations.filter(o=>o.yesAsk!==undefined);
   if(withPrices.length<2)continue;
   const latest=withPrices[withPrices.length-1];

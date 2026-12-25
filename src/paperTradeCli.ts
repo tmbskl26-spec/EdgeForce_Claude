@@ -24,6 +24,26 @@ import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs';
 import type {ContractQuote} from './lib/types';
 import {updatePriceHistory,detectVolatilitySpikes,type PriceHistoryEntry} from './lib/propVolatility.ts';
 import {openPositionsFromSignals,markToMarket,summarizeLedger,DEFAULT_STAKE,type PaperLedger} from './lib/paperTrading.ts';
+import {fetchEspnScoreboard,buildKalshiLiveGameFilter,type EspnGame} from './lib/providers/liveGameMatcher.ts';
+
+// Which leagues to check ESPN's scoreboard for before detecting swings —
+// the same three liveGameMatcher.ts already supports. A league whose
+// scoreboard fetch fails is just missing from `liveGames` below (not
+// fatal); only if every one of them fails do we skip the live-game
+// restriction entirely, rather than risk treating an ESPN outage as "no
+// games are live" and silently suppressing every Kalshi signal this run.
+const ESPN_LEAGUES=['nhl','nba','nfl'] as const;
+
+async function fetchLiveGames():Promise<{games:EspnGame[];failedLeagues:string[]}>{
+ const results=await Promise.all(ESPN_LEAGUES.map(league=>fetchEspnScoreboard(league)));
+ const games:EspnGame[]=[];
+ const failedLeagues:string[]=[];
+ results.forEach((result,i)=>{
+  if(result.ok)games.push(...result.games.filter(g=>g.state==='in'));
+  else failedLeagues.push(ESPN_LEAGUES[i] as string);
+ });
+ return {games,failedLeagues};
+}
 
 function readJson<T>(path:string,fallback:T):T{
  if(!existsSync(path))return fallback;
@@ -55,7 +75,17 @@ async function main(){
 
  const history=readJson<PriceHistoryEntry[]>(historyPath,[]);
  const updatedHistory=updatePriceHistory(history,quotes,now);
- const signals=detectVolatilitySpikes(updatedHistory);
+
+ // ESPN is a separate host from Kalshi/Polymarket, so fetching it here
+ // doesn't add to either venue's request rate. See liveGameMatcher.ts's
+ // header for why this only restricts Kalshi entries (Polymarket's
+ // player-prop eventId isn't reliably matchable to a slug yet).
+ const {games:liveGames,failedLeagues}=await fetchLiveGames();
+ const allEspnFetchesFailed=failedLeagues.length===ESPN_LEAGUES.length;
+ const liveGameFilter=allEspnFetchesFailed?undefined:buildKalshiLiveGameFilter(liveGames);
+ const signals=detectVolatilitySpikes(updatedHistory,0.20,liveGameFilter);
+ const unrestrictedSignalCount=liveGameFilter?detectVolatilitySpikes(updatedHistory).length:signals.length;
+ const suppressedAsNotLive=unrestrictedSignalCount-signals.length;
 
  const ledger=readJson<PaperLedger>(ledgerPath,{positions:[]});
  const quotesById=new Map(quotes.map(q=>[q.id,q]));
@@ -70,6 +100,11 @@ async function main(){
  const summary=summarizeLedger(finalLedger);
  console.error(`\nPaper trading (player props, flat $${stake} stake, simulated only — no real orders):`);
  console.error(`Tracked player-prop contracts: ${updatedHistory.length}`);
+ console.error(allEspnFetchesFailed
+  ?`Live-game check: ESPN scoreboard unreachable for every league (${failedLeagues.join(', ')}) — running unrestricted this run, same as before this existed.`
+  :`Live-game check: ${liveGames.length} game(s) live right now`
+   +(failedLeagues.length?` (${failedLeagues.join(', ')} scoreboard unreachable, not restricted)`:'')
+   +(suppressedAsNotLive?`; suppressed ${suppressedAsNotLive} Kalshi swing(s) whose game isn't live right now (pre/post-game move, not this pattern)`:'.'));
  console.error(`Volatility swings detected this run: ${signals.length}${newPositions.length?` (${newPositions.length} new paper bets opened)`:''}`);
  console.error(`Ledger: ${summary.open} open, ${summary.closedWon} won, ${summary.closedLost} lost, ${summary.closedUnknown} unknown-close `
   +`— realized PnL $${summary.realizedPnl.toFixed(2)}, unrealized PnL $${summary.unrealizedPnl.toFixed(2)} on $${summary.totalStaked.toFixed(2)} total staked.`);

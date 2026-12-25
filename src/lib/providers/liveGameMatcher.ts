@@ -252,3 +252,62 @@ export type PolymarketSlugLookup={
 export function buildPolymarketSlugLookups(games:EspnGame[]):PolymarketSlugLookup[]{
  return games.map(game=>({game,slug:toPolymarketSlug(game)}));
 }
+
+// --- Restricting prop-volatility detection to live games ----------------
+//
+// propVolatility.ts's detectVolatilitySpikes() takes an optional
+// `liveGameFilter(entry) => boolean`. This builds that filter from a set of
+// currently-live ESPN games, for Kalshi entries only: an entry's
+// `eventId` (Kalshi's event_ticker — see propVolatility.ts's
+// PriceHistoryEntry) is exactly the string parseKalshiTicker already
+// parses, so this is a direct reuse of the matching logic above, not new
+// matching logic.
+//
+// Deliberately Kalshi-only for now. Polymarket player-prop quotes fetched
+// via the general /markets or /events feed carry a numeric or
+// slug-shaped `eventId` depending on which code path produced them (see
+// polymarket.ts's and polymarketEventMarkets.ts's header comments) — there
+// is no single reliable way yet to turn that back into the
+// `{league}-{awayAbbr}-{homeAbbr}-{date}` slug this module builds, so
+// restricting Polymarket entries the same way would risk silently
+// dropping a real signal rather than keeping a mundane one. That's a
+// separate, scoped gap (see BACKLOG.md item #8's "next steps"), not an
+// oversight here.
+type HasEventInfo={venue:string;eventId?:string};
+
+/** True only when `entry` is a Kalshi entry whose event_ticker parses and
+ * matches one of `liveGames` by date+teams. Any other case — a
+ * non-Kalshi venue, a missing or unparseable eventId, or a parseable
+ * ticker that matches no live game — returns `false`, meaning "not
+ * confirmed live right now", which is the correct answer for a Kalshi
+ * entry whose game hasn't started or has already ended, but is also what
+ * this function returns for "can't tell" cases. Callers that want to keep
+ * running unrestricted on "can't tell" (propVolatility.ts's filter is
+ * meant to suppress only entries it's confident are pre/post-game, not
+ * ones it simply can't classify) should check venue/eventId themselves
+ * before calling this — see `buildKalshiLiveGameFilter` below, which does
+ * exactly that. */
+export function kalshiEntryIsLiveNow(entry:HasEventInfo,liveGames:EspnGame[]):boolean{
+ if(entry.venue!=='Kalshi'||!entry.eventId)return false;
+ const parsed=parseKalshiTicker(entry.eventId);
+ if(!parsed)return false;
+ return liveGames.some(game=>kalshiTickerMatchesGame(parsed,game));
+}
+
+/** Builds a `liveGameFilter` for propVolatility.ts's detectVolatilitySpikes:
+ * suppresses a Kalshi entry whose event_ticker parses but names a game
+ * that isn't live right now (per `liveGames`, which the caller should have
+ * already filtered down to `state==='in'`), while passing through
+ * everything this can't confidently classify — a non-Kalshi entry, or a
+ * Kalshi entry whose eventId is missing or doesn't match the known ticker
+ * shape — unrestricted, exactly as detectVolatilitySpikes behaved before
+ * this existed. */
+export function buildKalshiLiveGameFilter(liveGames:EspnGame[]):(entry:HasEventInfo)=>boolean{
+ return entry=>{
+  if(entry.venue!=='Kalshi')return true;
+  if(!entry.eventId)return true;
+  const parsed=parseKalshiTicker(entry.eventId);
+  if(!parsed)return true;
+  return liveGames.some(game=>kalshiTickerMatchesGame(parsed,game));
+ };
+}

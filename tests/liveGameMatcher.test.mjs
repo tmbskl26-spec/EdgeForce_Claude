@@ -15,7 +15,9 @@ const {
  kalshiTickerMatchesGame,
  usEasternDate,
  toPolymarketSlug,
- buildPolymarketSlugLookups
+ buildPolymarketSlugLookups,
+ kalshiEntryIsLiveNow,
+ buildKalshiLiveGameFilter
 }=await import(toDataUrl(transpile(source)));
 
 // --- ESPN scoreboard normalization ---------------------------------------
@@ -136,4 +138,47 @@ test('buildPolymarketSlugLookups pairs each game with its built slug',()=>{
  assert.equal(lookups[0].slug,'nhl-bos-nyi-2026-12-22');
  assert.equal(lookups[1].slug,'nba-tor-was-2026-12-22');
  assert.equal(lookups[0].game,games[0]);
+});
+
+test('kalshiEntryIsLiveNow is true only for a Kalshi entry whose ticker matches a live game',()=>{
+ const liveGame={league:'nhl',awayAbbr:'BOS',homeAbbr:'NYI',state:'in',startTimeUtc:'2026-12-23T00:00Z'};
+ assert.equal(
+  kalshiEntryIsLiveNow({venue:'Kalshi',eventId:'KXNHLAST-26DEC22BOSNYI'},[liveGame]),
+  true
+ );
+ // same ticker, but the game ESPN has right now isn't live (e.g. already final)
+ assert.equal(
+  kalshiEntryIsLiveNow({venue:'Kalshi',eventId:'KXNHLAST-26DEC22BOSNYI'},[]),
+  false
+ );
+ // a different game is live, this ticker's game isn't among them
+ assert.equal(
+  kalshiEntryIsLiveNow({venue:'Kalshi',eventId:'KXNHLAST-26DEC22TORDET'},[liveGame]),
+  false
+ );
+ // not Kalshi at all
+ assert.equal(
+  kalshiEntryIsLiveNow({venue:'Polymarket',eventId:'KXNHLAST-26DEC22BOSNYI'},[liveGame]),
+  false
+ );
+ // no eventId
+ assert.equal(kalshiEntryIsLiveNow({venue:'Kalshi'},[liveGame]),false);
+ // eventId doesn't parse as a known ticker shape
+ assert.equal(kalshiEntryIsLiveNow({venue:'Kalshi',eventId:'KXNFLCAREERPASSYDS-PMAHOMES'},[liveGame]),false);
+});
+
+test('buildKalshiLiveGameFilter suppresses only a Kalshi entry confidently known to be pre/post-game',()=>{
+ const liveGame={league:'nhl',awayAbbr:'BOS',homeAbbr:'NYI',state:'in',startTimeUtc:'2026-12-23T00:00Z'};
+ const filter=buildKalshiLiveGameFilter([liveGame]);
+
+ // Kalshi, game is live right now -> kept
+ assert.equal(filter({venue:'Kalshi',eventId:'KXNHLAST-26DEC22BOSNYI'}),true);
+ // Kalshi, ticker parses but names a game not in the live list -> suppressed
+ assert.equal(filter({venue:'Kalshi',eventId:'KXNHLAST-26DEC22TORDET'}),false);
+ // Kalshi, but no eventId at all -> can't classify, passed through unrestricted
+ assert.equal(filter({venue:'Kalshi'}),true);
+ // Kalshi, eventId doesn't match the known ticker shape -> can't classify, passed through
+ assert.equal(filter({venue:'Kalshi',eventId:'KXNFLCAREERPASSYDS-PMAHOMES'}),true);
+ // Polymarket entirely unrestricted (known, documented gap)
+ assert.equal(filter({venue:'Polymarket',eventId:'232603'}),true);
 });

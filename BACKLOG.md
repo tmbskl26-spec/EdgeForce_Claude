@@ -101,10 +101,29 @@ rebates, #7 settlement divergence) are each a materially bigger lift —
 real-time data infrastructure, a different risk profile, or explicit
 dispute-handling guardrails — rather than a natural extension of what's
 built, so the next piece of work there is scoping one of those properly,
-not a quick follow-on. For #8, the natural next steps are: wire
-`liveGameMatcher.ts`'s live-game list into the scan itself (currently only
-used by the paper-trading price-volatility detector, not yet used to
-restrict *which* contracts count as "currently in a live game" versus
-pre-game), and validate the remaining Polymarket slug edge cases
+not a quick follow-on.
+
+For #8, one of the two previously-named next steps is now done: ESPN's live
+scoreboard is wired into `paperTradeCli.ts` (`fetchLiveGames` +
+`buildKalshiLiveGameFilter`, from `liveGameMatcher.ts`), so a Kalshi
+player-prop swing only opens a paper bet when its event_ticker's game is
+confirmed live (ESPN `state==='in'`) right now — an ordinary pre-game line
+move (lineup news, injury report) on the same contract no longer opens one.
+Deliberately Kalshi-only: Polymarket's player-prop `eventId` (numeric id or
+a query-derived value, depending on which feed produced it — see
+`polymarket.ts`'s and `polymarketEventMarkets.ts`'s header comments) isn't
+reliably convertible back to the `{league}-{away}-{home}-{date}` slug this
+needs, so Polymarket entries are deliberately left unrestricted rather than
+risk silently dropping a real signal; wiring that up properly means first
+getting a Polymarket event's *slug* (not just its numeric id) stamped onto
+its nested markets' quotes, which is its own separate, scoped piece of
+work, not a given here. Anything this can't confidently classify (missing
+eventId, unparseable ticker, ESPN unreachable for every league that run) is
+passed through unrestricted — the same as before this existed — rather than
+guessed.
+
+The other next step — validating the remaining Polymarket slug edge cases
 (`cgy-dal`, `mtl-cbj`, `vgk-ana`, `nba-tor-was`) resolve once those games'
-Polymarket events actually exist.
+Polymarket events actually exist — was checked directly against the real
+gamma-api via `.github/workflows/polymarket-edge-slug-check.yml` (dispatched
+for real, not guessed); see that run's log for the actual hit/miss per slug.

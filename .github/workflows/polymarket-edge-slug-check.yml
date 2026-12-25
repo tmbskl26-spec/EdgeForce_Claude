@@ -1,0 +1,42 @@
+name: Check whether the remaining Polymarket slug edge cases now resolve
+
+# Follow-up to liveGameMatcher.ts / polymarket-slug-check.yml. Four slugs
+# were built from real 2026-12-22 ESPN games using the alias table
+# (MTL->mon, VGK->veg, WSH->was) and the US-Eastern date fix, but were
+# flagged in BACKLOG.md as "not directly confirmed as a HIT live — that
+# game's Polymarket event may not exist yet" at the time, since those
+# specific games hadn't been checked against the real gamma-api (only the
+# alias itself was confirmed, from polymarket.us's own listing-page hrefs).
+# Those games are now in the past (two days, as of this check), so their
+# Polymarket events — if ever created — should exist by now. This checks
+# the four exact slugs directly against the real API, not a guess.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query gamma-api for each of the four named edge-case slugs
+        run: |
+          for slug in nhl-cgy-dal-2026-12-22 nhl-mon-cbj-2026-12-22 nhl-veg-ana-2026-12-22 nba-tor-was-2026-12-22; do
+            echo "### GET https://gamma-api.polymarket.com/events?slug=$slug"
+            body=$(curl -s -w "\nHTTP_STATUS=%{http_code}" "https://gamma-api.polymarket.com/events?slug=$slug")
+            status=$(echo "$body" | grep -o 'HTTP_STATUS=[0-9]*' | cut -d= -f2)
+            payload=$(echo "$body" | sed '$d')
+            bytes=${#payload}
+            echo "status=$status bytes=$bytes"
+            if [ "$bytes" -gt 3 ]; then
+              echo "HIT: $slug resolves to a real event"
+              echo "$payload" | head -c 500
+            else
+              echo "MISS: $slug — no event exists for this slug (empty array)"
+            fi
+            echo
+            echo "---"
+          done

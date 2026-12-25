@@ -126,4 +126,22 @@ The other next step — validating the remaining Polymarket slug edge cases
 (`cgy-dal`, `mtl-cbj`, `vgk-ana`, `nba-tor-was`) resolve once those games'
 Polymarket events actually exist — was checked directly against the real
 gamma-api via `.github/workflows/polymarket-edge-slug-check.yml` (dispatched
-for real, not guessed); see that run's log for the actual hit/miss per slug.
+for real, 2026-12-24, run 51704261652, not guessed). Results, two days after
+those games were played:
+- `nhl-mon-cbj-2026-12-22` — **HIT** (61KB real event payload). Confirms the
+  `MTL -> mon` alias is correct, not just "looks right from the listing
+  page" as BACKLOG previously had it.
+- `nba-tor-was-2026-12-22` — **HIT** (2.1MB real event payload). Confirms
+  the `WSH -> was` alias is correct the same way.
+- `nhl-cgy-dal-2026-12-22` — **MISS** (empty `[]`, no alias involved at
+  all — plain team codes). Does not mean the matcher is wrong: Polymarket
+  simply may never have created a single-game event for this matchup, which
+  `toPolymarketSlug`'s own callers are already told to expect (see
+  `buildPolymarketSlugLookups`'s header: "not every correctly-built slug is
+  guaranteed to resolve... treat an empty response as not available yet").
+- `nhl-veg-ana-2026-12-22` — **MISS**. Same caveat as above applies, so this
+  does *not* confirm the `VGK -> veg` alias is wrong — it's genuinely
+  unverified either way until a VGK/ANA game is checked while its event is
+  more likely to exist (e.g. same-day, not two days after). Worth
+  re-running this same check next time Vegas or Anaheim play, rather than
+  treating this MISS as a defect.

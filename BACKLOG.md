@@ -91,12 +91,44 @@ decision not yet made.
 `src/lib/providers/liveGameMatcher.ts`, `src/lib/propVolatility.ts`,
 `src/lib/paperTrading.ts`, `src/paperTradeCli.ts`.
 
+## 9. Crypto strike-mispricing (Kalshi's 15-minute markets) — **BUILT (v1)**
+A different category entirely from 1–8: Kalshi's `KXBTC15M`/`KXETH15M`/
+`KXXRP15M`/`KXSOL15M` markets (user pointed these out from `pro.kalshi.com`'s
+own screener, 2026-12-25, showing real volume — $482M/24h on BTC alone) each
+open with a reference price (`floor_strike`/`cap_strike`) and resolve Yes if
+the price 15 minutes later is at least that reference. Confirmed live via
+raw Kalshi API fields
+(`.github/workflows/kalshi-crypto-strike-fields-check.yml`) that settlement
+is CF Benchmarks' BRTI (a 60-second trailing average before close), **not**
+a plain exchange spot price — so `cryptoSpot.ts`'s CoinGecko feed is
+necessarily a proxy, not the real settlement source, and every signal is
+explicitly flagged as lower-confidence for exactly that reason (see
+`cryptoStrikeMispricing.ts`'s header and README's "Crypto strike-mispricing"
+section). Scope is deliberately BTC/ETH/XRP/SOL only — the four assets the
+user explicitly named — not the DOGE/ZEC/HYPE/BNB/NEAR/WTI series Kalshi
+also lists, and not the `KXMVECROSSCATEGORY` multi-leg combo markets also
+visible on that same screener (messier, lower priority, not attempted).
+Runs as an ordinary strategy via `scanAllStrategies` (not through paper
+trading, which stays scoped to player props).
+
+The user's same answer also asked for "all major sports" and "main stocks
+for perps": sports is not new work — it's what strategies #1–#4 and #8
+already cover across both venues' real feeds (player props, live games,
+cross-venue arb). Stock "perps" were not attempted: nothing in the
+screener the user shared showed one, and this repo's practice is to verify
+a real ticker/field shape before writing a parser (exactly what
+`kalshi-crypto-strike-fields-check.yml` did for the crypto markets) rather
+than build against a guessed shape — if Kalshi has stock-linked perpetual
+markets, the next step is the same real-data-first check, not a guess.
+`src/lib/providers/cryptoSpot.ts`, `src/lib/strategies/cryptoStrikeMispricing.ts`.
+
 ---
 
 **Current status:** #1, #2, #3 and #4 built with tests. #8 (player-prop
-volatility paper trading) built as v1 on top of them. That's every
-mechanical, caller-verifiable arbitrage/consistency strategy plus a first
-directional-edge simulation. Remaining items (#5 latency edges, #6 maker
+volatility paper trading) and #9 (crypto strike-mispricing) built as v1 on
+top of them. That's every mechanical, caller-verifiable arbitrage/
+consistency strategy plus two directional-edge detectors. Remaining items
+(#5 latency edges, #6 maker
 rebates, #7 settlement divergence) are each a materially bigger lift —
 real-time data infrastructure, a different risk profile, or explicit
 dispute-handling guardrails — rather than a natural extension of what's

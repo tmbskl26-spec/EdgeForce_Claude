@@ -64,6 +64,9 @@ profitable, automatable edge type, not just classic same-contract arbitrage.
 - `src/lib/propVolatility.ts`, `src/lib/paperTrading.ts`, `src/paperTradeCli.ts`
   — player-prop-only, flat-stake, fully simulated paper trading. See
   "Paper trading" below.
+- `src/lib/providers/cryptoSpot.ts`, `src/lib/strategies/cryptoStrikeMispricing.ts`
+  — Kalshi's 15-minute crypto strike markets (`KXBTC15M` etc.) compared
+  against a live spot-price proxy. See "Crypto strike-mispricing" below.
 - `tests/` — one test file per `src/lib` module.
 
 ## Running it
@@ -206,6 +209,33 @@ user has not made — it needs real venue API keys/credentials, legal and
 compliance review per venue, real order-book depth, and a real settlement
 feed instead of inferring outcomes from price convergence. Nothing in this
 project reads or writes trading credentials for either venue.
+
+## Crypto strike-mispricing (`cryptoSpot.ts`, `cryptoStrikeMispricing.ts`)
+
+Added 2026-12-25, after the user pointed to real volume behind Kalshi's
+15-minute crypto strike markets on `pro.kalshi.com`'s own screener
+(`KXBTC15M` alone showed $482M/24h). Each of these opens with a reference
+price (`floor_strike`/`cap_strike`) and resolves Yes if the price 15
+minutes later is at least that reference — confirmed live via Kalshi's raw
+market fields (`.github/workflows/kalshi-crypto-strike-fields-check.yml`).
+
+**The one thing to understand before trusting a signal here:** these
+markets settle against CF Benchmarks' BRTI (a 60-second trailing average
+right before close), not a plain exchange spot price — Kalshi's own market
+rules say so explicitly. `cryptoSpot.ts` fetches a free spot-price proxy
+(CoinGecko) instead, because there's no free public feed for BRTI itself,
+so a flagged "mispricing" is always relative to that proxy, not to the
+real settlement source. The strategy only fires on a deviation big enough
+to likely survive that gap (0.3% default buffer) and only inside the last
+90 seconds before close, when BRTI's own trailing average is mostly
+already "baked in." Scope is BTC/ETH/XRP/SOL only, the four the user named
+— Kalshi also lists similar markets for DOGE/ZEC/HYPE/BNB/NEAR/WTI oil,
+not yet wired up.
+
+This runs as an ordinary strategy in `scanAllStrategies` (feeding
+`scan-report.json`'s `opportunities.cryptoStrikeMispricing`), not through
+the paper-trading pipeline — paper trading stays scoped to player props,
+per the user's own earlier choice.
 
 ## Live dashboard (`web/`, Netlify)
 

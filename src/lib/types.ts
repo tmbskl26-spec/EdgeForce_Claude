@@ -31,6 +31,17 @@ export type ContractQuote={
  volume?:number;
  liquidity?:number;
  expiresAt?:string;
+ /** Kalshi's floor_strike/cap_strike for a strike-type market (confirmed
+  * live, 2026-12-25, kalshi-crypto-strike-fields-check.yml, for the
+  * 15-minute crypto markets — KXBTC15M etc. — though the field isn't
+  * specific to crypto) — the reference price settlement is compared
+  * against. Only set for markets that actually have one. */
+ strikePrice?:number;
+ /** Which side Yes resolves on, for a strike-type market: settlement
+  * ends up >= strikePrice ('greater_or_equal') or <= strikePrice
+  * ('less_or_equal'). Paired with strikePrice; see
+  * strategies/cryptoStrikeMispricing.ts for the one place this is used. */
+ strikeType?:'greater_or_equal'|'less_or_equal';
  analyticsOnly:true;
  executionEnabled:false;
 };

@@ -27,7 +27,8 @@ async function main(){
 
  const total=report.opportunities.crossVenueArbitrage.length
   +report.opportunities.singleVenueOverround.length
-  +report.opportunities.calendarTermStructure.length;
+  +report.opportunities.calendarTermStructure.length
+  +report.opportunities.cryptoStrikeMispricing.length;
  const feedSummary=report.feeds
   .map(f=>f.ok?`${f.venue}=${f.count} quotes`:`${f.venue}=FAILED (${f.error})`)
   .join(', ');
@@ -42,6 +43,9 @@ async function main(){
  console.error(`Event feeds (for category join): ${eventJoinSummary}`);
  console.error(`Quotes reclassified from OTHER via event-category join: ${report.eventJoin.reclassifiedCount}`);
  console.error(`Polymarket event-nested markets (player props etc.): attempted ${report.polymarketEventMarkets.attempted} events, ${report.polymarketEventMarkets.failed} failed, ${report.polymarketEventMarkets.quotesAdded} new quotes added`);
+ console.error(report.cryptoSpotFeed.ok
+  ?`Crypto spot feed (${report.cryptoSpotFeed.venue}): ${report.cryptoSpotFeed.count} price(s)`
+  :`Crypto spot feed (${report.cryptoSpotFeed.venue}): FAILED (${report.cryptoSpotFeed.error}) — crypto strike-mispricing strategy found nothing this run`);
  console.error(`By category: ${categorySummary}`);
  console.error(`Opportunities found: ${total} — all status 'candidate', none independently verified or executable.`);
 }

@@ -11,9 +11,11 @@ import {fetchPolymarketMarkets} from './providers/polymarket.ts';
 import {fetchKalshiEvents} from './providers/kalshiEvents.ts';
 import {fetchPolymarketEvents} from './providers/polymarketEvents.ts';
 import {fetchEventMarketsBatch} from './providers/polymarketEventMarkets.ts';
+import {fetchCryptoSpotPrices} from './providers/cryptoSpot.ts';
 import {scanCrossVenueArbitrage} from './strategies/crossVenueArbitrage.ts';
 import {scanSingleVenueOverround} from './strategies/singleVenueOverround.ts';
 import {scanCalendarTermStructure} from './strategies/calendarTermStructure.ts';
+import {scanCryptoStrikeMispricing} from './strategies/cryptoStrikeMispricing.ts';
 import {buildEventCategoryIndex,applyEventCategoryJoin} from './eventCategoryJoin.ts';
 
 export const DEFAULT_FEES:FeeModel={takerFeeRate:.01};
@@ -24,6 +26,7 @@ export type ScanOpportunities={
  crossVenueArbitrage:Opportunity[];
  singleVenueOverround:Opportunity[];
  calendarTermStructure:Opportunity[];
+ cryptoStrikeMispricing:Opportunity[];
 };
 
 export type ScanReport={
@@ -47,6 +50,11 @@ export type ScanReport={
   * attempted, how many failed individually (tolerated, not fatal — see
   * polymarketEventMarkets.ts), and how many extra quotes it added. */
  polymarketEventMarkets:{attempted:number;failed:number;quotesAdded:number};
+ /** Live spot-price feed for cryptoStrikeMispricing.ts (see its header for
+  * why this is a proxy, not Kalshi's actual settlement source). A failure
+  * here just means that strategy finds nothing this run — it never fails
+  * the scan. */
+ cryptoSpotFeed:FeedStatus;
  opportunities:ScanOpportunities;
  /** Every quote this run actually classified and scanned, after the
   * event-category join. Exposed so a separate process (paperTradeCli.ts)
@@ -55,11 +63,17 @@ export type ScanReport={
  quotes:ContractQuote[];
 };
 
-export function scanAllStrategies(quotes:ContractQuote[],fees:FeeModel=DEFAULT_FEES):ScanOpportunities{
+export function scanAllStrategies(
+ quotes:ContractQuote[],
+ fees:FeeModel=DEFAULT_FEES,
+ cryptoSpotPrices:Partial<Record<string,number>>={},
+ now:string=new Date().toISOString()
+):ScanOpportunities{
  return {
   crossVenueArbitrage:scanCrossVenueArbitrage(quotes,fees),
   singleVenueOverround:scanSingleVenueOverround(quotes,fees),
-  calendarTermStructure:scanCalendarTermStructure(quotes)
+  calendarTermStructure:scanCalendarTermStructure(quotes),
+  cryptoStrikeMispricing:scanCryptoStrikeMispricing(quotes,cryptoSpotPrices,now)
  };
 }
 
@@ -76,7 +90,9 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
  // feed rate-limited (HTTP 429) specifically when both of Kalshi's feeds
  // were fetched at once. The two *venues* still run in parallel with each
  // other, since they're separate hosts with separate rate limits.
- const [[kalshi,kalshiEvents],[polymarket,polymarketEvents,eventMarkets]]=await Promise.all([
+ // CoinGecko (cryptoSpotPrices) is a third, unrelated host, so it runs
+ // alongside the other two venues rather than after either of them.
+ const [[kalshi,kalshiEvents],[polymarket,polymarketEvents,eventMarkets],cryptoSpot]=await Promise.all([
   (async():Promise<[Awaited<ReturnType<typeof fetchKalshiMarkets>>,Awaited<ReturnType<typeof fetchKalshiEvents>>]>=>{
    const kalshiResult=await fetchKalshiMarkets();
    const kalshiEventsResult=await fetchKalshiEvents();
@@ -95,7 +111,8 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
     :[];
    const eventMarketsResult=await fetchEventMarketsBatch(sportsEventIds);
    return [polymarketResult,polymarketEventsResult,eventMarketsResult];
-  })()
+  })(),
+  fetchCryptoSpotPrices()
  ]);
  const existingIds=new Set([...kalshi.quotes,...polymarket.quotes].map(q=>q.id));
  const newEventMarketQuotes=eventMarkets.quotes.filter(q=>!existingIds.has(q.id));
@@ -121,8 +138,12 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
   ...(polymarketEvents.ok?polymarketEvents.events:[])
  ];
  const {quotes,reclassifiedCount}=applyEventCategoryJoin(rawQuotes,buildEventCategoryIndex(events));
+ const generatedAt=new Date().toISOString();
+ const cryptoSpotFeed:FeedStatus=cryptoSpot.ok
+  ?{venue:'CoinGecko (crypto spot)',ok:true,count:Object.keys(cryptoSpot.prices).length}
+  :{venue:'CoinGecko (crypto spot)',ok:false,count:0,error:cryptoSpot.error};
  return {
-  generatedAt:new Date().toISOString(),
+  generatedAt,
   feeds,
   categoryBreakdown:categoryBreakdownOf(quotes),
   eventJoin:{feeds:eventJoinFeeds,reclassifiedCount},
@@ -131,7 +152,8 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
    failed:eventMarkets.failedEventIds.length,
    quotesAdded:newEventMarketQuotes.length
   },
-  opportunities:scanAllStrategies(quotes,fees),
+  cryptoSpotFeed,
+  opportunities:scanAllStrategies(quotes,fees,cryptoSpot.prices,generatedAt),
   quotes
  };
 }

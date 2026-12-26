@@ -52,6 +52,22 @@ test('normalizeKalshiMarkets passes through event_ticker (falling back to series
  assert.equal(quotes[2].eventId,undefined);
 });
 
+test('normalizeKalshiMarkets reads floor_strike/cap_strike and strike_type for a strike-type market',()=>{
+ const quotes=normalizeKalshiMarkets({markets:[
+  {ticker:'KXBTC15M-26DEC251530-30',title:'BTC price up in next 15 mins?',
+   yes_bid_dollars:'0.33',yes_ask_dollars:'0.34',floor_strike:49327.9,strike_type:'greater_or_equal'},
+  {ticker:'KXSOMETHING-1',title:'A cap-strike market',
+   yes_bid_dollars:'0.5',cap_strike:100,strike_type:'less_or_equal'},
+  {ticker:'KXNOSTRIKE-1',title:'No strike fields at all',yes_bid_dollars:'0.5'}
+ ]});
+ assert.equal(quotes[0].strikePrice,49327.9);
+ assert.equal(quotes[0].strikeType,'greater_or_equal');
+ assert.equal(quotes[1].strikePrice,100);
+ assert.equal(quotes[1].strikeType,'less_or_equal');
+ assert.equal(quotes[2].strikePrice,undefined);
+ assert.equal(quotes[2].strikeType,undefined);
+});
+
 test('normalizeKalshiMarkets drops non-positive or non-numeric prices',()=>{
  const quotes=normalizeKalshiMarkets({markets:[
   {ticker:'A',title:'Zero-priced market',yes_bid_dollars:'0',yes_ask_dollars:'0'},
@@ -155,4 +171,20 @@ test('paginatePolymarketMarkets stops at maxPages even if every page is full',as
  },5,4);
  assert.equal(calls,4);
  assert.equal(rows.length,20);
+});
+
+const {normalizeCryptoSpotPrices}=await loadProvider('../src/lib/providers/cryptoSpot.ts');
+
+test('normalizeCryptoSpotPrices maps CoinGecko ids back to asset symbols, dropping missing/invalid ones',()=>{
+ const prices=normalizeCryptoSpotPrices(['BTC','ETH','XRP','SOL'],{
+  bitcoin:{usd:67234.12},
+  ethereum:{usd:0}, // zero is not a valid price
+  // ripple missing entirely
+  solana:{usd:150.5}
+ });
+ assert.deepEqual(prices,{BTC:67234.12,SOL:150.5});
+});
+
+test('normalizeCryptoSpotPrices returns an empty object for an empty payload',()=>{
+ assert.deepEqual(normalizeCryptoSpotPrices(['BTC'],{}),{});
 });

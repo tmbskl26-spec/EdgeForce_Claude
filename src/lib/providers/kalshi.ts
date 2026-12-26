@@ -27,6 +27,13 @@ export type KalshiMarket={
  close_time?:string;
  expected_expiration_time?:string;
  category?:string;
+ /** Present on a strike-type market (confirmed live, 2026-12-25, for the
+  * 15-minute crypto markets — see kalshi-crypto-strike-fields-check.yml —
+  * though it isn't specific to crypto). Exactly one of these two is
+  * usually set, matching strike_type. */
+ floor_strike?:number;
+ cap_strike?:number;
+ strike_type?:string;
 };
 
 export type KalshiMarketsResponse={
@@ -68,6 +75,9 @@ export function normalizeKalshiMarkets(payload:KalshiMarketsResponse):ContractQu
   if(liquidity!==undefined&&liquidity>0)quote.liquidity=liquidity;
   if(expiresAt)quote.expiresAt=expiresAt;
   if(row.event_ticker||row.series_ticker)quote.eventId=row.event_ticker||row.series_ticker;
+  const strikePrice=numberValue(row.floor_strike??row.cap_strike);
+  if(strikePrice!==undefined)quote.strikePrice=strikePrice;
+  if(row.strike_type==='greater_or_equal'||row.strike_type==='less_or_equal')quote.strikeType=row.strike_type;
   return quote;
  }).filter(q=>q.title&&(q.yesBid!==undefined||q.yesAsk!==undefined));
 }

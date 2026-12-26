@@ -1,0 +1,405 @@
+[
+  {
+    "id": "polymarket:573656",
+    "venue": "Polymarket",
+    "title": "Will Bitcoin hit $150k by December 31, 2026?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "36173"
+  },
+  {
+    "id": "polymarket:2299952",
+    "venue": "Polymarket",
+    "title": "Will Anthropic's valuation hit (HIGH) $3.0T by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.007,
+        "yesBid": 0.003
+      }
+    ],
+    "eventId": "500753"
+  },
+  {
+    "id": "polymarket:1294368",
+    "venue": "Polymarket",
+    "title": "Will Gold (GC) hit (HIGH) $6,000 by end of December?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "192787"
+  },
+  {
+    "id": "polymarket:2307824",
+    "venue": "Polymarket",
+    "title": "Will Anthropic's valuation hit (HIGH) $4.0T by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.002
+      }
+    ],
+    "eventId": "500753"
+  },
+  {
+    "id": "polymarket:2299953",
+    "venue": "Polymarket",
+    "title": "Will Anthropic's valuation hit (HIGH) $2.5T by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.069,
+        "yesBid": 0.066
+      }
+    ],
+    "eventId": "500753"
+  },
+  {
+    "id": "polymarket:3224927",
+    "venue": "Polymarket",
+    "title": "Will Gold (GC) hit (HIGH) $5,000 by end of December?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "192787"
+  },
+  {
+    "id": "polymarket:2307825",
+    "venue": "Polymarket",
+    "title": "Will Anthropic's valuation hit (HIGH) $5.0T by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "500753"
+  },
+  {
+    "id": "polymarket:2299960",
+    "venue": "Polymarket",
+    "title": "Will Anthropic's valuation hit (LOW) $800B by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.006,
+        "yesBid": 0.003
+      }
+    ],
+    "eventId": "500753"
+  },
+  {
+    "id": "polymarket:6072056",
+    "venue": "Polymarket",
+    "title": "Will Anthropic's valuation hit (HIGH) $2.25T by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.385,
+        "yesBid": 0.361
+      }
+    ],
+    "eventId": "500753"
+  },
+  {
+    "id": "polymarket:6993355",
+    "venue": "Polymarket",
+    "title": "Another NVIDIA board member announced resignation or removal by December 31, 2026?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.019,
+        "yesBid": 0.013
+      }
+    ],
+    "eventId": "1373408"
+  },
+  {
+    "id": "polymarket:1294367",
+    "venue": "Polymarket",
+    "title": "Will Gold (GC) hit (HIGH) $7,000 by end of December?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "192787"
+  },
+  {
+    "id": "polymarket:1115677",
+    "venue": "Polymarket",
+    "title": "Jerome Powell out from Fed Board by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.016,
+        "yesBid": 0.005
+      }
+    ],
+    "eventId": "145648"
+  },
+  {
+    "id": "polymarket:2299961",
+    "venue": "Polymarket",
+    "title": "Will Anthropic's valuation hit (LOW) $700B by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.004,
+        "yesBid": 0.002
+      }
+    ],
+    "eventId": "500753"
+  },
+  {
+    "id": "polymarket:665369",
+    "venue": "Polymarket",
+    "title": "Will Trump's approval rating hit 35% in 2026?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.035,
+        "yesBid": 0.013
+      }
+    ],
+    "eventId": "73128"
+  },
+  {
+    "id": "polymarket:2299986",
+    "venue": "Polymarket",
+    "title": "Will OpenAI's valuation hit (HIGH) $2.0T by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "500775"
+  },
+  {
+    "id": "polymarket:2299962",
+    "venue": "Polymarket",
+    "title": "Will Anthropic's valuation hit (LOW) $600B by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "500753"
+  },
+  {
+    "id": "polymarket:3145010",
+    "venue": "Polymarket",
+    "title": "Will Dune: Part Three win Best Picture at the 99th Academy Awards?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.013,
+        "yesBid": 0.011
+      }
+    ],
+    "eventId": "759150"
+  },
+  {
+    "id": "polymarket:1186445",
+    "venue": "Polymarket",
+    "title": "Will Monero hit $1000 in 2026?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.004,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "164735"
+  },
+  {
+    "id": "polymarket:1068728",
+    "venue": "Polymarket",
+    "title": "Will USDT market cap hit $200B before 2027?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.006,
+        "yesBid": 0.002
+      }
+    ],
+    "eventId": "34863"
+  },
+  {
+    "id": "polymarket:2299993",
+    "venue": "Polymarket",
+    "title": "Will OpenAI's valuation hit (LOW) $750B by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.02,
+        "yesBid": 0.003
+      }
+    ],
+    "eventId": "500775"
+  },
+  {
+    "id": "polymarket:1294363",
+    "venue": "Polymarket",
+    "title": "Will Gold (GC) hit (HIGH) $15,000 by end of December?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.002
+      }
+    ],
+    "eventId": "192787"
+  },
+  {
+    "id": "polymarket:2299988",
+    "venue": "Polymarket",
+    "title": "Will OpenAI's valuation hit (HIGH) $1.5T by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.006,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "500775"
+  },
+  {
+    "id": "polymarket:1560230",
+    "venue": "Polymarket",
+    "title": "Will Ethereum hit $1,000 or $3,000 first?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.51,
+        "yesBid": 0.5
+      }
+    ],
+    "eventId": "261473"
+  },
+  {
+    "id": "polymarket:1294365",
+    "venue": "Polymarket",
+    "title": "Will Gold (GC) hit (HIGH) $10,000 by end of December?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "192787"
+  },
+  {
+    "id": "polymarket:2299992",
+    "venue": "Polymarket",
+    "title": "Will OpenAI's valuation hit (LOW) $800B by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.027,
+        "yesBid": 0.01
+      }
+    ],
+    "eventId": "500775"
+  },
+  {
+    "id": "polymarket:1068762",
+    "venue": "Polymarket",
+    "title": "Will USDC hit 50% of USDT market cap by December 31, 2026?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.168,
+        "yesBid": 0.006
+      }
+    ],
+    "eventId": "34768"
+  },
+  {
+    "id": "polymarket:2299987",
+    "venue": "Polymarket",
+    "title": "Will OpenAI's valuation hit (HIGH) $1.75T by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.005,
+        "yesBid": 0.002
+      }
+    ],
+    "eventId": "500775"
+  },
+  {
+    "id": "polymarket:1294366",
+    "venue": "Polymarket",
+    "title": "Will Gold (GC) hit (HIGH) $8,000 by end of December?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "192787"
+  },
+  {
+    "id": "polymarket:3748314",
+    "venue": "Polymarket",
+    "title": "Will Bitcoin hit $100k by December 31, 2026?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.003,
+        "yesBid": 0.002
+      }
+    ],
+    "eventId": "881583"
+  },
+  {
+    "id": "polymarket:1294364",
+    "venue": "Polymarket",
+    "title": "Will Gold (GC) hit (HIGH) $12,000 by end of December?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "192787"
+  },
+  {
+    "id": "polymarket:2299996",
+    "venue": "Polymarket",
+    "title": "Will OpenAI's valuation hit (LOW) $500B by December 31?",
+    "observations": [
+      {
+        "observedAt": "2026-12-26T21:55:08.659Z",
+        "yesAsk": 0.002,
+        "yesBid": 0.001
+      }
+    ],
+    "eventId": "500775"
+  }
+]

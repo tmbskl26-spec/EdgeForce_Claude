@@ -36,14 +36,14 @@ jobs:
           echo "=== With NO status filter at all ==="
           curl -s "https://api.elections.kalshi.com/trade-api/v2/markets?limit=1000" \
             | python3 -c "
-import json,sys
-d=json.load(sys.stdin)
-markets=d.get('markets',[])
-print('count:', len(markets), 'cursor:', bool(d.get('cursor')))
-from collections import Counter
-print('status breakdown:', Counter(m.get('status') for m in markets))
-crypto15m=[m for m in markets if m.get('ticker','').endswith('15M') or '15M-' in m.get('ticker','')]
-print('15M-series markets found:', len(crypto15m))
-for m in crypto15m[:3]:
-    print(' ', m.get('ticker'), m.get('status'), m.get('floor_strike'))
-"
+          import json,sys
+          d=json.load(sys.stdin)
+          markets=d.get('markets',[])
+          print('count:', len(markets), 'cursor:', bool(d.get('cursor')))
+          from collections import Counter
+          print('status breakdown:', Counter(m.get('status') for m in markets))
+          crypto15m=[m for m in markets if m.get('ticker','').endswith('15M') or '15M-' in m.get('ticker','')]
+          print('15M-series markets found:', len(crypto15m))
+          for m in crypto15m[:3]:
+              print(' ', m.get('ticker'), m.get('status'), m.get('floor_strike'))
+          "

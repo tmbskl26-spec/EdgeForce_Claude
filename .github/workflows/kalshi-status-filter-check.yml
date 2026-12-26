@@ -1,0 +1,49 @@
+name: Check whether Kalshi's status=open filter excludes real open markets
+
+# Investigation: the first real crypto-strike-mispricing scan (run
+# 51891751063, 2026-12-26) fetched 3267 Kalshi quotes but found ZERO
+# KXBTC15M/KXETH15M/etc. markets and zero quotes with a strikePrice at
+# all, even though pro.kalshi.com's own screener showed these as LIVE with
+# real volume at the same time, and kalshi-crypto-strike-fields-check.yml
+# (2026-12-25) fetched a real KXBTC15M market directly and saw
+# "status": "active", not "open". kalshi.ts's fetchKalshiMarkets() queries
+# `?status=open`, which would silently exclude anything Kalshi reports as
+# "active" instead. This checks for real, across the whole markets feed,
+# how many markets are open vs active vs anything else, before deciding
+# how to fix the filter.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Count markets by status with vs without the status= filter
+        run: |
+          echo "=== With status=open (what fetchKalshiMarkets currently sends) ==="
+          curl -s "https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=1000" \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); print('count:', len(d.get('markets',[])), 'cursor:', bool(d.get('cursor')))"
+          echo
+          echo "=== With status=active ==="
+          curl -s "https://api.elections.kalshi.com/trade-api/v2/markets?status=active&limit=1000" \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); print('count:', len(d.get('markets',[])), 'cursor:', bool(d.get('cursor')))"
+          echo
+          echo "=== With NO status filter at all ==="
+          curl -s "https://api.elections.kalshi.com/trade-api/v2/markets?limit=1000" \
+            | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+markets=d.get('markets',[])
+print('count:', len(markets), 'cursor:', bool(d.get('cursor')))
+from collections import Counter
+print('status breakdown:', Counter(m.get('status') for m in markets))
+crypto15m=[m for m in markets if m.get('ticker','').endswith('15M') or '15M-' in m.get('ticker','')]
+print('15M-series markets found:', len(crypto15m))
+for m in crypto15m[:3]:
+    print(' ', m.get('ticker'), m.get('status'), m.get('floor_strike'))
+"

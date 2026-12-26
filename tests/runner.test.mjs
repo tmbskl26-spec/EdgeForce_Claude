@@ -32,6 +32,7 @@ let runnerSource=read('../src/lib/runner.ts');
 runnerSource=runnerSource
  .replace("import type {ContractQuote,DiscoveredEvent,FeeModel,Opportunity} from './types';\n","")
  .replace(/^import \{fetchKalshiMarkets\}.*\n/m,"")
+ .replace(/^import \{fetchKalshiMarketsBySeries\}.*\n/m,"")
  .replace(/^import \{fetchPolymarketMarkets\}.*\n/m,"")
  .replace(/^import \{fetchKalshiEvents\}.*\n/m,"")
  .replace(/^import \{fetchPolymarketEvents\}.*\n/m,"")

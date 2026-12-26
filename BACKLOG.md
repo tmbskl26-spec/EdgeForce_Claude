@@ -111,6 +111,35 @@ visible on that same screener (messier, lower priority, not attempted).
 Runs as an ordinary strategy via `scanAllStrategies` (not through paper
 trading, which stays scoped to player props).
 
+**Real bug found and fixed (2026-12-26):** the first live dispatched scan
+after this shipped (`scan.yml` run `51891751063`) came back clean (131/131
+tests, CoinGecko feed ok) but its actual published `scan-report.json` had
+**zero** quotes with any `strikePrice` set and zero tickers containing
+`15M`, out of 3267 Kalshi quotes that run — despite `pro.kalshi.com`
+showing these markets live with real volume at essentially that same
+moment, and despite `kalshi-crypto-strike-fields-check.yml` having already
+confirmed they're real and fetchable. Investigated live (user approved:
+"Yes, push and investigate") via a new diagnostic workflow,
+`kalshi-status-filter-check.yml`: confirmed `status=open` as a query
+param correctly matches Kalshi's real `status:"active"` markets (not a
+parameter-semantics bug), but a single 1000-row page of them,
+default-ordered and unpaginated further, contained **zero** 15M-series
+tickers — i.e. the existing `fetchKalshiMarkets()`'s broad feed
+(`maxPages=10`, ~10,000 rows) wasn't reliably reaching them, a pagination-
+depth/ordering gap. **Fix:** added `fetchKalshiMarketsBySeries()` to
+`kalshi.ts`, querying the 4 crypto series directly via `series_ticker=`
+(sequential, same single-host rate-limit caution as the rest of the
+Kalshi fetches), wired into `runner.ts`'s `runLiveScan` as a third
+sequential Kalshi fetch, deduped against existing quotes, reported as its
+own `feeds[]` entry ("Kalshi crypto-strike series"). Deliberately scoped
+to just these 4 series rather than raising the generic feed's page cap
+project-wide — that's a bigger, separate question with its own
+rate-limit/scan-time tradeoffs, flagged here for later: **other market
+types could plausibly have the same pagination-depth gap and be silently
+missing from scans today, undetected, because nothing else depends on a
+specific field (like `strikePrice`) the way this strategy does to make
+the gap visible.** Worth a dedicated look at some point.
+
 The user's same answer also asked for "all major sports" and "main stocks
 for perps": sports is not new work — it's what strategies #1–#4 and #8
 already cover across both venues' real feeds (player props, live games,

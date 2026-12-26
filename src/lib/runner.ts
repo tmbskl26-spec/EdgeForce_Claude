@@ -7,6 +7,7 @@
 
 import type {ContractQuote,DiscoveredEvent,FeeModel,Opportunity} from './types';
 import {fetchKalshiMarkets} from './providers/kalshi.ts';
+import {fetchKalshiMarketsBySeries} from './providers/kalshi.ts';
 import {fetchPolymarketMarkets} from './providers/polymarket.ts';
 import {fetchKalshiEvents} from './providers/kalshiEvents.ts';
 import {fetchPolymarketEvents} from './providers/polymarketEvents.ts';
@@ -15,7 +16,7 @@ import {fetchCryptoSpotPrices} from './providers/cryptoSpot.ts';
 import {scanCrossVenueArbitrage} from './strategies/crossVenueArbitrage.ts';
 import {scanSingleVenueOverround} from './strategies/singleVenueOverround.ts';
 import {scanCalendarTermStructure} from './strategies/calendarTermStructure.ts';
-import {scanCryptoStrikeMispricing} from './strategies/cryptoStrikeMispricing.ts';
+import {scanCryptoStrikeMispricing,CRYPTO_STRIKE_SERIES_TICKERS} from './strategies/cryptoStrikeMispricing.ts';
 import {buildEventCategoryIndex,applyEventCategoryJoin} from './eventCategoryJoin.ts';
 
 export const DEFAULT_FEES:FeeModel={takerFeeRate:.01};
@@ -92,11 +93,16 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
  // other, since they're separate hosts with separate rate limits.
  // CoinGecko (cryptoSpotPrices) is a third, unrelated host, so it runs
  // alongside the other two venues rather than after either of them.
- const [[kalshi,kalshiEvents],[polymarket,polymarketEvents,eventMarkets],cryptoSpot]=await Promise.all([
-  (async():Promise<[Awaited<ReturnType<typeof fetchKalshiMarkets>>,Awaited<ReturnType<typeof fetchKalshiEvents>>]>=>{
+ const [[kalshi,kalshiEvents,kalshiCryptoStrike],[polymarket,polymarketEvents,eventMarkets],cryptoSpot]=await Promise.all([
+  (async():Promise<[Awaited<ReturnType<typeof fetchKalshiMarkets>>,Awaited<ReturnType<typeof fetchKalshiEvents>>,Awaited<ReturnType<typeof fetchKalshiMarketsBySeries>>]>=>{
    const kalshiResult=await fetchKalshiMarkets();
    const kalshiEventsResult=await fetchKalshiEvents();
-   return [kalshiResult,kalshiEventsResult];
+   // Fetched directly by series_ticker, not relied on to be included in
+   // kalshiResult's broad paginated feed — see fetchKalshiMarketsBySeries's
+   // header for the real, live-confirmed reason. Same single-host
+   // sequencing as the other two Kalshi fetches above.
+   const kalshiCryptoStrikeResult=await fetchKalshiMarketsBySeries(CRYPTO_STRIKE_SERIES_TICKERS);
+   return [kalshiResult,kalshiEventsResult,kalshiCryptoStrikeResult];
   })(),
   (async():Promise<[Awaited<ReturnType<typeof fetchPolymarketMarkets>>,Awaited<ReturnType<typeof fetchPolymarketEvents>>,Awaited<ReturnType<typeof fetchEventMarketsBatch>>]>=>{
    const polymarketResult=await fetchPolymarketMarkets();
@@ -116,14 +122,19 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
  ]);
  const existingIds=new Set([...kalshi.quotes,...polymarket.quotes].map(q=>q.id));
  const newEventMarketQuotes=eventMarkets.quotes.filter(q=>!existingIds.has(q.id));
- const rawQuotes=[...kalshi.quotes,...polymarket.quotes,...newEventMarketQuotes];
+ const newKalshiCryptoStrikeQuotes=kalshiCryptoStrike.quotes.filter(q=>!existingIds.has(q.id));
+ const rawQuotes=[...kalshi.quotes,...polymarket.quotes,...newEventMarketQuotes,...newKalshiCryptoStrikeQuotes];
  const feeds:FeedStatus[]=[
   kalshi.ok
    ?{venue:'Kalshi',ok:true,count:kalshi.quotes.length}
    :{venue:'Kalshi',ok:false,count:0,error:kalshi.error},
   polymarket.ok
    ?{venue:'Polymarket',ok:true,count:polymarket.quotes.length}
-   :{venue:'Polymarket',ok:false,count:0,error:polymarket.error}
+   :{venue:'Polymarket',ok:false,count:0,error:polymarket.error},
+  kalshiCryptoStrike.ok
+   ?{venue:'Kalshi crypto-strike series',ok:true,count:newKalshiCryptoStrikeQuotes.length}
+   :{venue:'Kalshi crypto-strike series',ok:false,count:newKalshiCryptoStrikeQuotes.length,
+     error:`failed series: ${kalshiCryptoStrike.failedSeries.join(', ')}`}
  ];
  const eventJoinFeeds:FeedStatus[]=[
   kalshiEvents.ok

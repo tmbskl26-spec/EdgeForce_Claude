@@ -31,9 +31,17 @@
 
 import type {ContractQuote,Opportunity} from '../types';
 
-const ASSET_SERIES:Record<string,string>={
+// Also the list runner.ts fetches directly via kalshi.ts's
+// fetchKalshiMarketsBySeries — see that function's header for why: the
+// generic paginated /markets feed doesn't reliably reach these (confirmed
+// live, 2026-12-26, kalshi-status-filter-check.yml — a 1000-row page of
+// Kalshi's "active" markets, un-paginated further, contained zero 15M-
+// series tickers, so these need fetching by series_ticker directly rather
+// than hoping the broad feed's pagination happens to include them).
+export const ASSET_SERIES:Record<string,string>={
  KXBTC15M:'BTC',KXETH15M:'ETH',KXXRP15M:'XRP',KXSOL15M:'SOL'
 };
+export const CRYPTO_STRIKE_SERIES_TICKERS=Object.keys(ASSET_SERIES);
 
 export type CryptoStrikeOptions={
  /** Minimum spot-vs-strike relative deviation (e.g. 0.003 = 0.3%) before a

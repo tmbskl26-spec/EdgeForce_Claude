@@ -131,3 +131,71 @@ export async function fetchKalshiMarkets(baseUrl=process.env.KALSHI_API_BASE_URL
   return {ok:false,quotes:[],error:error instanceof Error?error.message:'Kalshi request failed'};
  }
 }
+
+export type KalshiSeriesFetchResult={
+ /** True only if every requested series fetched without error — a
+  * partial failure (one bad series) still returns whatever the others
+  * gave, same tolerance policy as polymarketEventMarkets.ts's batch
+  * fetch, so a single series stumbling doesn't lose everything else. */
+ ok:boolean;
+ quotes:ContractQuote[];
+ failedSeries:string[];
+};
+
+/** Fetches open markets for specific series tickers directly (`?series_
+ * ticker=X`), rather than relying on fetchKalshiMarkets()'s broad
+ * paginated /markets feed to happen to include them.
+ *
+ * Why this exists, with real evidence: the crypto strike-mispricing
+ * strategy's first live run (2026-12-26) found zero KXBTC15M/KXETH15M/
+ * etc. quotes among 3267 fetched Kalshi quotes, despite pro.kalshi.com's
+ * own screener showing them live with real volume at that same moment. A
+ * follow-up check (kalshi-status-filter-check.yml) confirmed why: Kalshi
+ * reports ALL open markets with the raw field `status: "active"` (not
+ * "open" — "open" is just the query parameter's name, not a literal
+ * status value), and a single un-paginated 1000-row page of them,
+ * default-ordered, contained zero 15M-series tickers at all — meaning
+ * they exist somewhere past the point fetchKalshiMarkets()'s pagination
+ * (maxPages=10, i.e. up to 10,000 rows) reaches, or at least weren't
+ * reliably within it. Since this strategy only needs four specific
+ * series, querying them directly sidesteps that entirely, rather than
+ * raising the generic fetch's page cap (a bigger, separate question —
+ * see BACKLOG.md's note on this — that risks a much longer scan and
+ * possible rate-limiting across every other strategy, for a problem this
+ * narrower fetch doesn't have). Each series only ever has a couple of
+ * open markets at a time (they roll every 15 minutes), so 3 pages is an
+ * ample safety margin, not a real expectation of needing that many. */
+export async function fetchKalshiMarketsBySeries(
+ seriesTickers:string[],
+ baseUrl=process.env.KALSHI_API_BASE_URL||'https://api.elections.kalshi.com/trade-api/v2'
+):Promise<KalshiSeriesFetchResult>{
+ const quotes:ContractQuote[]=[];
+ const failedSeries:string[]=[];
+ // Sequential, not concurrent — same single-host rate-limit caution as
+ // runner.ts's header comment (a live run got Kalshi's events feed
+ // HTTP 429'd from concurrent requests against this same host before).
+ for(const series of seriesTickers){
+  try{
+   const rows=await paginateKalshiMarkets(async cursor=>{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),8000);
+    try{
+     const url=new URL(baseUrl.replace(/\/$/,'')+'/markets');
+     url.searchParams.set('status','open');
+     url.searchParams.set('series_ticker',series);
+     url.searchParams.set('limit','200');
+     if(cursor)url.searchParams.set('cursor',cursor);
+     const res=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
+     if(!res.ok)throw new Error(`HTTP ${res.status}`);
+     return await res.json() as KalshiMarketsResponse;
+    }finally{
+     clearTimeout(timer);
+    }
+   },3);
+   quotes.push(...normalizeKalshiMarkets({markets:rows}));
+  }catch{
+   failedSeries.push(series);
+  }
+ }
+ return {ok:failedSeries.length===0,quotes,failedSeries};
+}

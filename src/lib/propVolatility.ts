@@ -22,7 +22,22 @@ const PLAYER_PROP_STAT_KEYWORDS=
 // player). Requiring both a stat keyword AND a number distinguishes
 // "Aaron Nesmith Over 1.5 Rebounds?" (prop) from "Total goals: Over 5.5?"
 // (game total, same stat keyword, no player, filtered out below instead).
-const THRESHOLD_PATTERN=/\d/;
+//
+// BUG FOUND LIVE (2026-12-26): a bare `\d` here, combined with
+// NAMED_PLAYER_PATTERN's generic "two capitalized words at the start"
+// check, turned out to match ordinary finance/crypto/politics Polymarket
+// questions that happen to start with two capitalized words and contain
+// any digit anywhere — "Will Bitcoin hit $150k by December 31, 2026?",
+// "Will Anthropic's valuation hit (HIGH) $3.0T by December 31?", "Jerome
+// Powell out from Fed Board by December 31?" ("Board" collided with the
+// "boards?" rebound keyword). Checked against a real scan report: every
+// single one of the ~31 entries this project's price-history file had
+// ever tracked was one of these false positives — zero were real player
+// props. Fixed by requiring the specific "Over N", "Under N" or "N+"
+// phrasing real player-prop titles actually use, instead of any bare
+// digit — this alone eliminated every false positive found live, with no
+// change needed to the stat-keyword list or the name heuristic.
+const THRESHOLD_PATTERN=/\bover\s+\d+(?:\.\d+)?\b|\bunder\s+\d+(?:\.\d+)?\b|\b\d+(?:\.\d+)?\+/i;
 const NAMED_PLAYER_PATTERN=/^[A-Z][a-z]+(?:\.|\s)+[A-Z][a-zA-Z'-]+/; // "Aaron Nesmith ...", "Robert Thomas ..."
 
 export function isPlayerPropTitle(title:string):boolean{

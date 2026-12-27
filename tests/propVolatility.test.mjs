@@ -26,6 +26,23 @@ test('isPlayerPropTitle rejects game-level markets that share a stat keyword but
  assert.ok(!isPlayerPropTitle('Bruins vs. Islanders: Puck line')); // no digit threshold
 });
 
+// Real bug found live (2026-12-26): a plain scan report showed these exact
+// titles — all real Polymarket questions, none of them player props — had
+// been passing isPlayerPropTitle and polluting the entire price-history
+// file (31 tracked entries, 0 of them a real player prop). A bare digit
+// anywhere, plus the generic "two capitalized words" name heuristic, was
+// enough to match them; "hit"/"hits?" and "board"/"boards?" collided with
+// ordinary English words in these titles.
+test('isPlayerPropTitle rejects the real false positives found live in prop-price-history.json',()=>{
+ assert.ok(!isPlayerPropTitle('Will Bitcoin hit $150k by December 31, 2026?'));
+ assert.ok(!isPlayerPropTitle("Will Anthropic's valuation hit (HIGH) $3.0T by December 31?"));
+ assert.ok(!isPlayerPropTitle('Will Gold (GC) hit (HIGH) $6,000 by end of December?'));
+ assert.ok(!isPlayerPropTitle('Jerome Powell out from Fed Board by December 31?')); // "Board" collided with "boards?"
+ assert.ok(!isPlayerPropTitle("Will Dune: Part Three win Best Picture at the 99th Academy Awards?")); // "Three" collided with "threes?"
+ assert.ok(!isPlayerPropTitle('Will USDC hit 50% of USDT market cap by December 31, 2026?'));
+ assert.ok(!isPlayerPropTitle('Another NVIDIA board member announced resignation or removal by December 31, 2026?'));
+});
+
 test('filterPlayerPropQuotes keeps only prop-shaped titles',()=>{
  const quotes=[
   {id:'a',venue:'Kalshi',category:'SPORTS',title:'Aaron Nesmith Over 1.5 Rebounds?',analyticsOnly:true,executionEnabled:false},

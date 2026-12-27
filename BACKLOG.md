@@ -91,6 +91,36 @@ decision not yet made.
 `src/lib/providers/liveGameMatcher.ts`, `src/lib/propVolatility.ts`,
 `src/lib/paperTrading.ts`, `src/paperTradeCli.ts`.
 
+**Real bug found and fixed (2026-12-26): this feature had never actually
+tracked a real player prop.** User reported seeing an empty "Paper trading"
+panel on the dashboard. Investigated live against a real scan report:
+`data/prop-price-history.json` had 31 tracked entries — every single one a
+misclassified Polymarket finance/crypto/politics question, zero real
+player props. `isPlayerPropTitle`'s threshold check (`THRESHOLD_PATTERN =
+/\d/`, any bare digit) combined with its generic "two capitalized words at
+the start" name heuristic was matching ordinary questions like "Will
+Bitcoin hit $150k by December 31, 2026?" and "Jerome Powell out from Fed
+Board by December 31?" ("hit"/"hits?" and "Board"/"boards?" collided with
+the stat-keyword list). **Fix:** tightened the threshold check to the
+specific "Over N", "Under N" or "N+" phrasing real player-prop titles
+actually use (`propVolatility.ts`) — confirmed against the real scan data
+that this alone eliminates every false positive found, with no change
+needed to the stat-keyword list or name heuristic.
+
+**Separately, and not yet fixed:** even with the classifier correct,
+Kalshi's live feed right now has **zero standalone single-leg player-prop
+quotes at all** — every player-stat market currently live is bundled
+inside `KXMVECROSSCATEGORY` combo/parlay markets (confirmed against a real
+scan: 0 non-combo Kalshi quotes match any stat keyword). Those combo
+markets were already deliberately deferred as "messier, lower priority,
+not attempted" (see #9's note on `KXMVECROSSCATEGORY`). So until either
+Kalshi lists standalone single-leg props again, or this project parses
+individual legs out of the combo markets, this feature will correctly show
+"no player props" rather than garbage — a real improvement over silently
+tracking wrong data, but still not yet actually finding the live
+assist-market-style swings it was built for. Parsing combo-market legs is
+the natural next step if this feature's output still matters to the user.
+
 ## 9. Crypto strike-mispricing (Kalshi's 15-minute markets) — **BUILT (v1)**
 A different category entirely from 1–8: Kalshi's `KXBTC15M`/`KXETH15M`/
 `KXXRP15M`/`KXSOL15M` markets (user pointed these out from `pro.kalshi.com`'s

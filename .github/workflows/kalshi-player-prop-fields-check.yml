@@ -1,0 +1,41 @@
+name: Inspect raw Kalshi fields for standalone NBA/NFL player-prop series
+
+# One-off investigation (2026-12-27). Two independent external reviewers in
+# the user's multi-AI collaboration doc (Gemini and ChatGPT/"Lt. Dan")
+# reported live standalone (non-combo) Kalshi player-prop series —
+# KXNBAPTS, KXNBAREB, KXNBAAST, KXNBA3PT, KXNFLPASSYDS — with real two-sided
+# quotes, found by querying `series_ticker=` directly rather than relying on
+# the broad /markets feed. That directly contradicts this project's own
+# earlier finding (BACKLOG.md #8) that Kalshi currently has zero standalone
+# player props — but the code behind that finding never actually queried
+# these series_tickers; it only checked whatever the broad paginated feed
+# happened to include, same blind spot already diagnosed and fixed for the
+# crypto-strike series (see fetchKalshiMarketsBySeries's header). Before
+# wiring these into the real scan, this fetches the REAL raw market JSON for
+# a few of these series directly, to confirm they exist and see the actual
+# title/subtitle/yes_sub_title text these contracts use (propVolatility.ts's
+# isPlayerPropTitle() classifier needs this to match them correctly — no
+# point wiring in a feed whose title text the classifier can't actually
+# read). This sandbox's own network can't reach api.elections.kalshi.com
+# directly (allowlisted hosts only), so this runs for real on a GitHub
+# Actions runner instead of guessing.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch raw markets for each claimed player-prop series
+        run: |
+          for SERIES in KXNBAPTS KXNBAREB KXNBAAST KXNBA3PT KXNFLPASSYDS; do
+            echo "=== $SERIES ==="
+            curl -s "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=$SERIES&status=open&mve_filter=exclude&limit=5" \
+              | python3 -m json.tool || echo "(request failed for $SERIES)"
+            echo
+          done

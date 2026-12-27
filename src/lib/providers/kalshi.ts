@@ -193,8 +193,13 @@ export async function fetchKalshiMarketsBySeries(
     }
    },3);
    quotes.push(...normalizeKalshiMarkets({markets:rows}));
-  }catch{
-   failedSeries.push(series);
+  }catch(error){
+   // Keeping the real reason inline (not just the bare series name) --
+   // this is the only place that reason is ever surfaced (the player-prop
+   // series all failed together on a real run, 2026-12-27, and the prior
+   // bare-name-only list gave no way to tell a real HTTP error from
+   // self-inflicted rate-limiting without re-running and guessing).
+   failedSeries.push(`${series}: ${error instanceof Error?error.message:'unknown error'}`);
   }
  }
  return {ok:failedSeries.length===0,quotes,failedSeries};

@@ -111,7 +111,14 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
    // crypto-strike call's 200/3 default): these series have hundreds of
    // open contracts, not "a couple", and the default's extra pagination
    // requests got every one of these 5 series HTTP 429'd on first wiring
-   // — see fetchKalshiMarketsBySeries's header for the live evidence.
+   // — see fetchKalshiMarketsBySeries's header for the live evidence. A
+   // short pause here too (not just between series within one call,
+   // which fetchKalshiMarketsBySeries already does) — a real run right
+   // after that per-series gap was added still got 4 of 5 series 429'd,
+   // immediately after this same crypto-strike call with no gap at this
+   // exact boundary, which is the one place that per-series gap doesn't
+   // reach.
+   await new Promise(resolve=>setTimeout(resolve,300));
    const kalshiPlayerPropsResult=await fetchKalshiMarketsBySeries(
     PLAYER_PROP_SERIES_TICKERS,undefined,1000,1
    );

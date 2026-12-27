@@ -191,7 +191,22 @@ export async function fetchKalshiMarketsBySeries(
  // Sequential, not concurrent — same single-host rate-limit caution as
  // runner.ts's header comment (a live run got Kalshi's events feed
  // HTTP 429'd from concurrent requests against this same host before).
+ //
+ // Cutting the per-series request count to one page each (pageLimit=1000)
+ // reduced but did not eliminate the player-prop 429s: a real run right
+ // after that fix (2026-12-27) still got 4 of 5 series 429'd, only one
+ // request apart from the (succeeding) crypto-strike series before it in
+ // the same call. That points at a burst/per-second limit, not just a
+ // total-request-count one — nine single-page requests fired back-to-back
+ // with no gap between them can still trip it even though the total count
+ // dropped a lot. A small fixed gap between series (not before the first
+ // one, so this costs nothing when there's only one series) spreads the
+ // same requests over real wall-clock time instead of firing them as fast
+ // as each promise resolves.
+ let isFirstSeries=true;
  for(const series of seriesTickers){
+  if(!isFirstSeries)await new Promise(resolve=>setTimeout(resolve,300));
+  isFirstSeries=false;
   try{
    const rows=await paginateKalshiMarkets(async cursor=>{
     const controller=new AbortController();

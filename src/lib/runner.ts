@@ -107,8 +107,14 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
    // PLAYER_PROP_SERIES_TICKERS header for why this exists (same
    // fetch-depth blind spot as the crypto-strike series above, confirmed
    // live 2026-12-27). Sequential for the same single-host rate-limit
-   // reason as the rest of this block.
-   const kalshiPlayerPropsResult=await fetchKalshiMarketsBySeries(PLAYER_PROP_SERIES_TICKERS);
+   // reason as the rest of this block. pageLimit=1000/maxPages=1 (not the
+   // crypto-strike call's 200/3 default): these series have hundreds of
+   // open contracts, not "a couple", and the default's extra pagination
+   // requests got every one of these 5 series HTTP 429'd on first wiring
+   // — see fetchKalshiMarketsBySeries's header for the live evidence.
+   const kalshiPlayerPropsResult=await fetchKalshiMarketsBySeries(
+    PLAYER_PROP_SERIES_TICKERS,undefined,1000,1
+   );
    return [kalshiResult,kalshiEventsResult,kalshiCryptoStrikeResult,kalshiPlayerPropsResult];
   })(),
   (async():Promise<[Awaited<ReturnType<typeof fetchPolymarketMarkets>>,Awaited<ReturnType<typeof fetchPolymarketEvents>>,Awaited<ReturnType<typeof fetchEventMarketsBatch>>]>=>{

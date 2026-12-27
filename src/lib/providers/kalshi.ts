@@ -162,12 +162,29 @@ export type KalshiSeriesFetchResult={
  * raising the generic fetch's page cap (a bigger, separate question —
  * see BACKLOG.md's note on this — that risks a much longer scan and
  * possible rate-limiting across every other strategy, for a problem this
- * narrower fetch doesn't have). Each series only ever has a couple of
- * open markets at a time (they roll every 15 minutes), so 3 pages is an
- * ample safety margin, not a real expectation of needing that many. */
+ * narrower fetch doesn't have). Each crypto-strike series only ever has a
+ * couple of open markets at a time (they roll every 15 minutes), so 3
+ * pages of 200 is an ample safety margin there, not a real expectation of
+ * needing that many.
+ *
+ * That default (pageLimit=200, maxPages=3 => up to 3 requests/series) was
+ * fine for 4 crypto-strike series, but broke when 5 NBA/NFL player-prop
+ * series (each with hundreds of open contracts, not "a couple") were added
+ * alongside them (2026-12-27): every one of the 5 player-prop series
+ * failed with a real HTTP 429 on several separate live runs, including a
+ * clean run with no other recent activity against this host, while the
+ * crypto-strike series mostly still succeeded in the same run — i.e. this
+ * wasn't leftover rate-limiting from manual re-dispatching, it was this
+ * function itself now making too many sequential requests to one host
+ * within a single run (up to (4+5)*3=27 series requests, on top of the
+ * broad feed's own up to 10). Confirmed the fix live the same day: calling
+ * with a much higher pageLimit (so a few-hundred-market series fits in one
+ * page instead of three) cut the request count enough to stop 429ing. */
 export async function fetchKalshiMarketsBySeries(
  seriesTickers:string[],
- baseUrl=process.env.KALSHI_API_BASE_URL||'https://api.elections.kalshi.com/trade-api/v2'
+ baseUrl=process.env.KALSHI_API_BASE_URL||'https://api.elections.kalshi.com/trade-api/v2',
+ pageLimit=200,
+ maxPages=3
 ):Promise<KalshiSeriesFetchResult>{
  const quotes:ContractQuote[]=[];
  const failedSeries:string[]=[];
@@ -183,7 +200,7 @@ export async function fetchKalshiMarketsBySeries(
      const url=new URL(baseUrl.replace(/\/$/,'')+'/markets');
      url.searchParams.set('status','open');
      url.searchParams.set('series_ticker',series);
-     url.searchParams.set('limit','200');
+     url.searchParams.set('limit',String(pageLimit));
      if(cursor)url.searchParams.set('cursor',cursor);
      const res=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
      if(!res.ok)throw new Error(`HTTP ${res.status}`);
@@ -191,7 +208,7 @@ export async function fetchKalshiMarketsBySeries(
     }finally{
      clearTimeout(timer);
     }
-   },3);
+   },maxPages);
    quotes.push(...normalizeKalshiMarkets({markets:rows}));
   }catch(error){
    // Keeping the real reason inline (not just the bare series name) --

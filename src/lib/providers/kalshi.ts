@@ -47,8 +47,18 @@ function numberValue(value:unknown):number|undefined{
 }
 
 function contractTitle(row:KalshiMarket,index:number):string{
- const parts=[row.title,row.subtitle,row.yes_sub_title].map(x=>String(x??'').trim()).filter(Boolean);
- return [...new Set(parts)].join(' — ')||`Kalshi ${index+1}`;
+ const raw=[row.title,row.subtitle,row.yes_sub_title].map(x=>String(x??'').trim()).filter(Boolean);
+ const parts=[...new Set(raw)];
+ // Kalshi's yes_sub_title is often a shorter prefix of title/subtitle for
+ // the same market -- confirmed live (2026-12-27), once the player-prop
+ // series were actually being fetched: title "Ayo Dosunmu: 30+ points",
+ // yes_sub_title "Ayo Dosunmu: 30+" — different strings, so the plain
+ // dedup above didn't catch it, and every one of these titles came out
+ // doubled ("Ayo Dosunmu: 30+ points — Ayo Dosunmu: 30+"). Drop any part
+ // that is a strict prefix of another kept part, keeping the longer, more
+ // descriptive one instead of joining both.
+ const kept=parts.filter((part,i)=>!parts.some((other,j)=>i!==j&&other.length>part.length&&other.startsWith(part)));
+ return kept.join(' — ')||`Kalshi ${index+1}`;
 }
 
 export function normalizeKalshiMarkets(payload:KalshiMarketsResponse):ContractQuote[]{

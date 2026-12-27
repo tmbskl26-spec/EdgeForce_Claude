@@ -30,6 +30,19 @@
 // give it away.
 import type {MarketCategory} from './types';
 
+// Standalone Kalshi player-prop markets (confirmed live, 2026-12-27, once
+// the broad-feed fetch-depth gap for these was fixed — see
+// propVolatility.ts's PLAYER_PROP_SERIES_TICKERS) are titled e.g. "Ayo
+// Dosunmu: 30+ points" or "<Player>: N+ passing yards" — no league/team
+// keyword at all, and "points"/"yards" are each too generic to add as
+// bare keywords here (would misfile "Dow gains 200 points" or "$50 in
+// gift-card points" as SPORTS). Scoped to the exact "N+ <stat>"
+// phrasing these real titles use (the same threshold shape
+// propVolatility.ts's THRESHOLD_PATTERN already requires) rather than
+// the bare word, so it only fires on an actual player-prop-shaped title.
+const PLAYER_PROP_SPORTS_PATTERN=
+ /\b\d+(?:\.\d+)?\+\s*(?:points?|(?:passing|rushing|receiving)\s+yards?|touchdowns?|receptions?|strikeouts?|saves?|goals?)\b/i;
+
 const TITLE_RULES:Array<[MarketCategory,RegExp]>=[
  ['SPORTS',/\b(nfl|nba|wnba|mlb|nhl|ncaa|football|basketball|baseball|hockey|soccer|tennis|ufc|mma|golf|world cup|super bowl|championship|playoffs?|formula 1|f1|cricket|rugby|rebounds?|boards?|assists?|steals?|blocks?|three[- ]?pointers?|double-double|triple-double)\b/i],
  ['POLITICS',/\b(election|president|senate|house|congress|governor|democrat|republican|primary|nominee|vote|ballot|poll|midterm|cabinet)\b/i],
@@ -60,6 +73,7 @@ const VENUE_LABEL_RULES:Array<[MarketCategory,RegExp]>=[
 ];
 
 export function classifyMarketCategory(title:string,venueCategory?:string):MarketCategory{
+ if(PLAYER_PROP_SPORTS_PATTERN.test(title))return 'SPORTS';
  for(const [category,pattern] of TITLE_RULES)if(pattern.test(title))return category;
  const label=(venueCategory??'').trim();
  if(label)for(const [category,pattern] of VENUE_LABEL_RULES)if(pattern.test(label))return category;

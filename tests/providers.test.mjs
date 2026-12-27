@@ -76,6 +76,19 @@ test('normalizeKalshiMarkets drops non-positive or non-numeric prices',()=>{
  assert.equal(quotes.length,0);
 });
 
+// Real bug found live (2026-12-27), once Kalshi's standalone player-prop
+// series were actually being fetched: every one of these titles came out
+// doubled -- "Ayo Dosunmu: 30+ points — Ayo Dosunmu: 30+" -- because
+// yes_sub_title ("Ayo Dosunmu: 30+") is a shorter prefix of title ("Ayo
+// Dosunmu: 30+ points"), not an exact duplicate, so the old exact-match
+// dedup didn't catch it.
+test('normalizeKalshiMarkets drops a part that is a strict prefix of another kept part instead of joining both (live player-prop title shape, 2026-12-27)',()=>{
+ const quotes=normalizeKalshiMarkets({markets:[
+  {ticker:'A',title:'Ayo Dosunmu: 30+ points',yes_sub_title:'Ayo Dosunmu: 30+',yes_bid_dollars:'0.06',yes_ask_dollars:'0.09'}
+ ]});
+ assert.equal(quotes[0].title,'Ayo Dosunmu: 30+ points');
+});
+
 test('normalizePolymarketMarkets reads bestBid/bestAsk, classifies category, and filters unquoted rows',()=>{
  const quotes=normalizePolymarketMarkets([
   {id:'1',question:'Will Bitcoin be above $100,000?',category:'Crypto',bestBid:'0.40',bestAsk:'0.44',

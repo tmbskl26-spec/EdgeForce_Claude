@@ -131,9 +131,28 @@ title format (`"<Player Name>: N+ <stat>"`) already passes
 `isPlayerPropTitle()` unchanged — no classifier change was needed, only
 fetching these series at all. `KXMVECROSSCATEGORY` combo markets remain
 separately out of scope (and out of bounds per the user's own standing
-non-negotiable: no parlays/SGPs/combos). Still needs live confirmation
-via a real dispatched scan that these quotes now flow all the way through
-to `prop-price-history.json`.
+non-negotiable: no parlays/SGPs/combos).
+
+**Confirmed live end-to-end (2026-12-27) after two follow-up fixes:**
+the first live run after wiring these in got every one of the 5 series
+HTTP 429'd (see `fetchKalshiMarketsBySeries`'s header in `kalshi.ts` for
+the full story — it took two separate fixes, cutting the per-series
+request count and then spacing requests out in time, to actually stop
+it), then a clean run returned real quotes: feed `"Kalshi player-prop
+series"` ok, 2,147 quotes. Along the way also found and fixed two
+smaller real bugs these live quotes exposed that hadn't shown up before:
+(1) `categoryClassifier.ts` filed every one of these under `OTHER`, not
+`SPORTS` — "points"/"yards" alone are too generic to add as bare
+category keywords (would misfile "Dow gains 200 points"), so this is
+scoped to the exact "N+ `<stat>`" phrasing real titles use; (2)
+`contractTitle()` in `kalshi.ts` was joining `title` and `yes_sub_title`
+into a doubled string ("Ayo Dosunmu: 30+ points — Ayo Dosunmu: 30+")
+since `yes_sub_title` is a shorter prefix of `title`, not an exact
+duplicate — now drops a part that's a strict prefix of another kept
+part. Not yet separately confirmed that these new quotes are actually
+accumulating correctly in `prop-price-history.json` across runs (should
+happen automatically via the existing `paperTradeCli.ts` pipeline, but
+hasn't been explicitly checked run-over-run).
 
 ## 9. Crypto strike-mispricing (Kalshi's 15-minute markets) — **BUILT (v1)**
 A different category entirely from 1–8: Kalshi's `KXBTC15M`/`KXETH15M`/

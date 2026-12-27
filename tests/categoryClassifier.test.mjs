@@ -40,3 +40,17 @@ test('does not let a bare venue-label word in the TITLE collide with an unrelate
 test('title keywords win over a conflicting or absent venue label',()=>{
  assert.equal(classifyMarketCategory('Will Bitcoin be above $100,000?','Sports'),'CRYPTO');
 });
+
+// Real bug found live (2026-12-27), once the player-prop fetch-depth gap
+// itself was fixed: standalone Kalshi player-prop titles like these have
+// no league/team keyword at all and fell to OTHER (confirmed against a
+// real scan: "Will Riley: 20+ points", "Tre Johnson: 20+ points", etc.).
+// "points" alone is too generic to add as a bare keyword (would misfile
+// "Dow gains 200 points"), so this is scoped to the exact "N+ <stat>"
+// phrasing real player-prop titles use.
+test('classifies a standalone player-prop title with no league/team keyword as SPORTS (live-run gap, 2026-12-27)',()=>{
+ assert.equal(classifyMarketCategory('Ayo Dosunmu: 30+ points'),'SPORTS');
+ assert.equal(classifyMarketCategory('Will Riley: 20+ points — Will Riley: 20+'),'SPORTS');
+ assert.equal(classifyMarketCategory('Spencer Rattler: 200+ passing yards'),'SPORTS');
+ assert.equal(classifyMarketCategory('Dow gains 200 points today?'),'FINANCE'); // bare "points", no threshold shape — must not steal this from FINANCE's own "dow" keyword
+});

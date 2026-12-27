@@ -17,6 +17,7 @@ import {scanCrossVenueArbitrage} from './strategies/crossVenueArbitrage.ts';
 import {scanSingleVenueOverround} from './strategies/singleVenueOverround.ts';
 import {scanCalendarTermStructure} from './strategies/calendarTermStructure.ts';
 import {scanCryptoStrikeMispricing,CRYPTO_STRIKE_SERIES_TICKERS} from './strategies/cryptoStrikeMispricing.ts';
+import {PLAYER_PROP_SERIES_TICKERS} from './propVolatility.ts';
 import {buildEventCategoryIndex,applyEventCategoryJoin} from './eventCategoryJoin.ts';
 
 export const DEFAULT_FEES:FeeModel={takerFeeRate:.01};
@@ -93,8 +94,8 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
  // other, since they're separate hosts with separate rate limits.
  // CoinGecko (cryptoSpotPrices) is a third, unrelated host, so it runs
  // alongside the other two venues rather than after either of them.
- const [[kalshi,kalshiEvents,kalshiCryptoStrike],[polymarket,polymarketEvents,eventMarkets],cryptoSpot]=await Promise.all([
-  (async():Promise<[Awaited<ReturnType<typeof fetchKalshiMarkets>>,Awaited<ReturnType<typeof fetchKalshiEvents>>,Awaited<ReturnType<typeof fetchKalshiMarketsBySeries>>]>=>{
+ const [[kalshi,kalshiEvents,kalshiCryptoStrike,kalshiPlayerProps],[polymarket,polymarketEvents,eventMarkets],cryptoSpot]=await Promise.all([
+  (async():Promise<[Awaited<ReturnType<typeof fetchKalshiMarkets>>,Awaited<ReturnType<typeof fetchKalshiEvents>>,Awaited<ReturnType<typeof fetchKalshiMarketsBySeries>>,Awaited<ReturnType<typeof fetchKalshiMarketsBySeries>>]>=>{
    const kalshiResult=await fetchKalshiMarkets();
    const kalshiEventsResult=await fetchKalshiEvents();
    // Fetched directly by series_ticker, not relied on to be included in
@@ -102,7 +103,13 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
    // header for the real, live-confirmed reason. Same single-host
    // sequencing as the other two Kalshi fetches above.
    const kalshiCryptoStrikeResult=await fetchKalshiMarketsBySeries(CRYPTO_STRIKE_SERIES_TICKERS);
-   return [kalshiResult,kalshiEventsResult,kalshiCryptoStrikeResult];
+   // Standalone NBA/NFL player-prop series — see propVolatility.ts's
+   // PLAYER_PROP_SERIES_TICKERS header for why this exists (same
+   // fetch-depth blind spot as the crypto-strike series above, confirmed
+   // live 2026-12-27). Sequential for the same single-host rate-limit
+   // reason as the rest of this block.
+   const kalshiPlayerPropsResult=await fetchKalshiMarketsBySeries(PLAYER_PROP_SERIES_TICKERS);
+   return [kalshiResult,kalshiEventsResult,kalshiCryptoStrikeResult,kalshiPlayerPropsResult];
   })(),
   (async():Promise<[Awaited<ReturnType<typeof fetchPolymarketMarkets>>,Awaited<ReturnType<typeof fetchPolymarketEvents>>,Awaited<ReturnType<typeof fetchEventMarketsBatch>>]>=>{
    const polymarketResult=await fetchPolymarketMarkets();
@@ -123,7 +130,8 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
  const existingIds=new Set([...kalshi.quotes,...polymarket.quotes].map(q=>q.id));
  const newEventMarketQuotes=eventMarkets.quotes.filter(q=>!existingIds.has(q.id));
  const newKalshiCryptoStrikeQuotes=kalshiCryptoStrike.quotes.filter(q=>!existingIds.has(q.id));
- const rawQuotes=[...kalshi.quotes,...polymarket.quotes,...newEventMarketQuotes,...newKalshiCryptoStrikeQuotes];
+ const newKalshiPlayerPropQuotes=kalshiPlayerProps.quotes.filter(q=>!existingIds.has(q.id));
+ const rawQuotes=[...kalshi.quotes,...polymarket.quotes,...newEventMarketQuotes,...newKalshiCryptoStrikeQuotes,...newKalshiPlayerPropQuotes];
  const feeds:FeedStatus[]=[
   kalshi.ok
    ?{venue:'Kalshi',ok:true,count:kalshi.quotes.length}
@@ -134,7 +142,11 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
   kalshiCryptoStrike.ok
    ?{venue:'Kalshi crypto-strike series',ok:true,count:newKalshiCryptoStrikeQuotes.length}
    :{venue:'Kalshi crypto-strike series',ok:false,count:newKalshiCryptoStrikeQuotes.length,
-     error:`failed series: ${kalshiCryptoStrike.failedSeries.join(', ')}`}
+     error:`failed series: ${kalshiCryptoStrike.failedSeries.join(', ')}`},
+  kalshiPlayerProps.ok
+   ?{venue:'Kalshi player-prop series',ok:true,count:newKalshiPlayerPropQuotes.length}
+   :{venue:'Kalshi player-prop series',ok:false,count:newKalshiPlayerPropQuotes.length,
+     error:`failed series: ${kalshiPlayerProps.failedSeries.join(', ')}`}
  ];
  const eventJoinFeeds:FeedStatus[]=[
   kalshiEvents.ok

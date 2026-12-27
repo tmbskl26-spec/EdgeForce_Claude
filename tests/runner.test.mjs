@@ -38,6 +38,7 @@ runnerSource=runnerSource
  .replace(/^import \{fetchPolymarketEvents\}.*\n/m,"")
  .replace(/^import \{fetchEventMarketsBatch\}.*\n/m,"")
  .replace(/^import \{fetchCryptoSpotPrices\}.*\n/m,"")
+ .replace(/^import \{PLAYER_PROP_SERIES_TICKERS\}.*\n/m,"")
  .replace(/^import \{buildEventCategoryIndex,applyEventCategoryJoin\}.*\n/m,"")
  .replace("from './strategies/crossVenueArbitrage.ts'","from '"+crossVenueUrl+"'")
  .replace("from './strategies/singleVenueOverround.ts'","from '"+overroundUrl+"'")

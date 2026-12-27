@@ -107,19 +107,33 @@ actually use (`propVolatility.ts`) — confirmed against the real scan data
 that this alone eliminates every false positive found, with no change
 needed to the stat-keyword list or name heuristic.
 
-**Separately, and not yet fixed:** even with the classifier correct,
-Kalshi's live feed right now has **zero standalone single-leg player-prop
-quotes at all** — every player-stat market currently live is bundled
-inside `KXMVECROSSCATEGORY` combo/parlay markets (confirmed against a real
-scan: 0 non-combo Kalshi quotes match any stat keyword). Those combo
-markets were already deliberately deferred as "messier, lower priority,
-not attempted" (see #9's note on `KXMVECROSSCATEGORY`). So until either
-Kalshi lists standalone single-leg props again, or this project parses
-individual legs out of the combo markets, this feature will correctly show
-"no player props" rather than garbage — a real improvement over silently
-tracking wrong data, but still not yet actually finding the live
-assist-market-style swings it was built for. Parsing combo-market legs is
-the natural next step if this feature's output still matters to the user.
+**Correction (2026-12-27): the "Kalshi has zero standalone player props"
+conclusion above was wrong — it was this project's own fetch-depth gap,
+not a fact about Kalshi's inventory.** Two independent external AI
+reviewers in the user's multi-AI research collaboration doc (Gemini and
+ChatGPT/"Lt. Dan") reported live standalone (non-combo) Kalshi
+player-prop series with real two-sided quotes, found simply by querying
+`series_ticker=` directly instead of relying on the broad `/markets`
+feed. Checked for real (`.github/workflows/kalshi-player-prop-fields-check.yml`,
+run 2026-12-27): confirmed live — e.g. `KXNBAPTS-26DEC27MINGSW-MINADOSUNMU13-30`,
+title `"Ayo Dosunmu: 30+ points"`, `yes_bid_dollars: "0.0600"`,
+`yes_ask_dollars: "0.0900"`. This is the **exact same blind spot already
+diagnosed and fixed for the 15-minute crypto-strike series** (see #9):
+the broad paginated feed's own 2026-12-26 analysis never reached these
+either, and the code behind the original "zero standalone props" finding
+never queried these series_tickers directly — it only checked whatever
+the broad feed happened to include, same as the crypto case. Fixed the
+same way: `fetchKalshiMarketsBySeries()` is now also called for
+`PLAYER_PROP_SERIES_TICKERS` (`KXNBAPTS`, `KXNBAREB`, `KXNBAAST`,
+`KXNBA3PT`, `KXNFLPASSYDS` — see `propVolatility.ts`), wired into
+`runner.ts`'s live scan alongside the crypto-strike series. The real
+title format (`"<Player Name>: N+ <stat>"`) already passes
+`isPlayerPropTitle()` unchanged — no classifier change was needed, only
+fetching these series at all. `KXMVECROSSCATEGORY` combo markets remain
+separately out of scope (and out of bounds per the user's own standing
+non-negotiable: no parlays/SGPs/combos). Still needs live confirmation
+via a real dispatched scan that these quotes now flow all the way through
+to `prop-price-history.json`.
 
 ## 9. Crypto strike-mispricing (Kalshi's 15-minute markets) — **BUILT (v1)**
 A different category entirely from 1–8: Kalshi's `KXBTC15M`/`KXETH15M`/

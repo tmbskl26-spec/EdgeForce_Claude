@@ -14,6 +14,25 @@
 
 import type {ContractQuote} from './types';
 
+// Kalshi's broad /markets feed doesn't reliably surface these (same blind
+// spot already diagnosed and fixed for the 15-minute crypto-strike series
+// -- see fetchKalshiMarketsBySeries's header in kalshi.ts), so BACKLOG.md
+// #8 originally concluded Kalshi had zero standalone player props at all.
+// That conclusion was wrong: it was this project's own fetch-depth gap,
+// not a fact about Kalshi's inventory. Confirmed live (2026-12-27, via
+// .github/workflows/kalshi-player-prop-fields-check.yml, after two
+// independent external reviewers in the user's multi-AI research doc
+// reported the same thing) -- querying these series_tickers directly
+// returns real, live, two-sided standalone player-prop quotes, e.g.
+// `{"ticker":"KXNBAPTS-26DEC27MINGSW-MINADOSUNMU13-30","title":"Ayo
+// Dosunmu: 30+ points","yes_bid_dollars":"0.0600","yes_ask_dollars":"0.0900"}`.
+// Titles in this exact "<Player Name>: N+ <stat>" shape already pass
+// isPlayerPropTitle() below unchanged -- no classifier change was needed,
+// only fetching these series at all (see runner.ts).
+export const PLAYER_PROP_SERIES_TICKERS=[
+ 'KXNBAPTS','KXNBAREB','KXNBAAST','KXNBA3PT','KXNFLPASSYDS'
+];
+
 const PLAYER_PROP_STAT_KEYWORDS=
  /\b(rebounds?|boards?|assists?|steals?|blocks?|points?|threes?|three[- ]?pointers?|double-double|triple-double|touchdowns?|receptions?|(?:receiving|rushing|passing)\s+yards?|strikeouts?|saves?|goals?|shots?\s+on\s+goal|hits?|home\s+runs?)\b/i;
 

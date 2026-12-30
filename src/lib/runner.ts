@@ -17,6 +17,7 @@ import {scanCrossVenueArbitrage} from './strategies/crossVenueArbitrage.ts';
 import {scanSingleVenueOverround} from './strategies/singleVenueOverround.ts';
 import {scanCalendarTermStructure} from './strategies/calendarTermStructure.ts';
 import {scanCryptoStrikeMispricing,CRYPTO_STRIKE_SERIES_TICKERS} from './strategies/cryptoStrikeMispricing.ts';
+import {scanComboExoticNoMispricing} from './strategies/comboExoticNoMispricing.ts';
 import {PLAYER_PROP_SERIES_TICKERS} from './propVolatility.ts';
 import {buildEventCategoryIndex,applyEventCategoryJoin} from './eventCategoryJoin.ts';
 
@@ -29,6 +30,12 @@ export type ScanOpportunities={
  singleVenueOverround:Opportunity[];
  calendarTermStructure:Opportunity[];
  cryptoStrikeMispricing:Opportunity[];
+ /** Kalshi-only, NO-side only — see comboExoticNoMispricing.ts's header for
+  * the full scope note and the standing-rule carve-out this required. Not
+  * part of scanAllStrategies() because it needs a lookup map of the other
+  * Kalshi quotes fetched the same run (its legs' own tickers), not just the
+  * flat quotes list every other strategy here takes. */
+ comboExoticNoMispricing:Opportunity[];
 };
 
 export type ScanReport={
@@ -69,13 +76,21 @@ export function scanAllStrategies(
  quotes:ContractQuote[],
  fees:FeeModel=DEFAULT_FEES,
  cryptoSpotPrices:Partial<Record<string,number>>={},
- now:string=new Date().toISOString()
+ now:string=new Date().toISOString(),
+ // Separate combo quotes + a lookup of the other Kalshi quotes fetched the
+ // same run, keyed by bare ticker (see comboExoticNoMispricing.ts's header
+ // for why leg coverage has to come from quotes already fetched this run,
+ // not a fresh per-leg call). Both default empty so existing callers/tests
+ // that only pass the first four args are unaffected.
+ comboQuotes:ContractQuote[]=[],
+ leafQuotesByTicker:Map<string,ContractQuote> =new Map()
 ):ScanOpportunities{
  return {
   crossVenueArbitrage:scanCrossVenueArbitrage(quotes,fees),
   singleVenueOverround:scanSingleVenueOverround(quotes,fees),
   calendarTermStructure:scanCalendarTermStructure(quotes),
-  cryptoStrikeMispricing:scanCryptoStrikeMispricing(quotes,cryptoSpotPrices,now)
+  cryptoStrikeMispricing:scanCryptoStrikeMispricing(quotes,cryptoSpotPrices,now),
+  comboExoticNoMispricing:scanComboExoticNoMispricing(comboQuotes,leafQuotesByTicker,fees)
  };
 }
 
@@ -94,8 +109,8 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
  // other, since they're separate hosts with separate rate limits.
  // CoinGecko (cryptoSpotPrices) is a third, unrelated host, so it runs
  // alongside the other two venues rather than after either of them.
- const [[kalshi,kalshiEvents,kalshiCryptoStrike,kalshiPlayerProps],[polymarket,polymarketEvents,eventMarkets],cryptoSpot]=await Promise.all([
-  (async():Promise<[Awaited<ReturnType<typeof fetchKalshiMarkets>>,Awaited<ReturnType<typeof fetchKalshiEvents>>,Awaited<ReturnType<typeof fetchKalshiMarketsBySeries>>,Awaited<ReturnType<typeof fetchKalshiMarketsBySeries>>]>=>{
+ const [[kalshi,kalshiEvents,kalshiCryptoStrike,kalshiPlayerProps,kalshiCombo],[polymarket,polymarketEvents,eventMarkets],cryptoSpot]=await Promise.all([
+  (async():Promise<[Awaited<ReturnType<typeof fetchKalshiMarkets>>,Awaited<ReturnType<typeof fetchKalshiEvents>>,Awaited<ReturnType<typeof fetchKalshiMarketsBySeries>>,Awaited<ReturnType<typeof fetchKalshiMarketsBySeries>>,Awaited<ReturnType<typeof fetchKalshiMarketsBySeries>>]>=>{
    const kalshiResult=await fetchKalshiMarkets();
    const kalshiEventsResult=await fetchKalshiEvents();
    // Fetched directly by series_ticker, not relied on to be included in
@@ -122,7 +137,18 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
    const kalshiPlayerPropsResult=await fetchKalshiMarketsBySeries(
     PLAYER_PROP_SERIES_TICKERS,undefined,1000,1
    );
-   return [kalshiResult,kalshiEventsResult,kalshiCryptoStrikeResult,kalshiPlayerPropsResult];
+   // Combo/exotic (KXMVECROSSCATEGORY) markets — see
+   // comboExoticNoMispricing.ts's header for the full scope note. Same
+   // single-host spacing as the player-prop fetch above (this is the one
+   // call-boundary fetchKalshiMarketsBySeries's own internal per-series
+   // delay doesn't reach, since there's only one series here too).
+   // pageLimit/maxPages are a safety cap, not a known real total — the
+   // live total count of open combo markets hasn't been established yet.
+   await new Promise(resolve=>setTimeout(resolve,300));
+   const kalshiComboResult=await fetchKalshiMarketsBySeries(
+    ['KXMVECROSSCATEGORY'],undefined,1000,2
+   );
+   return [kalshiResult,kalshiEventsResult,kalshiCryptoStrikeResult,kalshiPlayerPropsResult,kalshiComboResult];
   })(),
   (async():Promise<[Awaited<ReturnType<typeof fetchPolymarketMarkets>>,Awaited<ReturnType<typeof fetchPolymarketEvents>>,Awaited<ReturnType<typeof fetchEventMarketsBatch>>]>=>{
    const polymarketResult=await fetchPolymarketMarkets();
@@ -144,7 +170,16 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
  const newEventMarketQuotes=eventMarkets.quotes.filter(q=>!existingIds.has(q.id));
  const newKalshiCryptoStrikeQuotes=kalshiCryptoStrike.quotes.filter(q=>!existingIds.has(q.id));
  const newKalshiPlayerPropQuotes=kalshiPlayerProps.quotes.filter(q=>!existingIds.has(q.id));
- const rawQuotes=[...kalshi.quotes,...polymarket.quotes,...newEventMarketQuotes,...newKalshiCryptoStrikeQuotes,...newKalshiPlayerPropQuotes];
+ const newKalshiComboQuotes=kalshiCombo.quotes.filter(q=>!existingIds.has(q.id));
+ const rawQuotes=[...kalshi.quotes,...polymarket.quotes,...newEventMarketQuotes,...newKalshiCryptoStrikeQuotes,...newKalshiPlayerPropQuotes,...newKalshiComboQuotes];
+ // Lookup of every Kalshi (not Polymarket) quote fetched this run, keyed by
+ // its bare ticker (ids are always 'kalshi:'+ticker — see kalshi.ts) — how
+ // comboExoticNoMispricing.ts resolves a combo leg's own ticker to a real
+ // current quote without a second network call per leg.
+ const kalshiQuotesByTicker=new Map<string,ContractQuote>();
+ for(const q of [...kalshi.quotes,...newKalshiCryptoStrikeQuotes,...newKalshiPlayerPropQuotes]){
+  if(q.venue==='Kalshi'&&q.id.startsWith('kalshi:'))kalshiQuotesByTicker.set(q.id.slice('kalshi:'.length),q);
+ }
  const feeds:FeedStatus[]=[
   kalshi.ok
    ?{venue:'Kalshi',ok:true,count:kalshi.quotes.length}
@@ -159,7 +194,11 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
   kalshiPlayerProps.ok
    ?{venue:'Kalshi player-prop series',ok:true,count:newKalshiPlayerPropQuotes.length}
    :{venue:'Kalshi player-prop series',ok:false,count:newKalshiPlayerPropQuotes.length,
-     error:`failed series: ${kalshiPlayerProps.failedSeries.join(', ')}`}
+     error:`failed series: ${kalshiPlayerProps.failedSeries.join(', ')}`},
+  kalshiCombo.ok
+   ?{venue:'Kalshi combo/exotic series',ok:true,count:newKalshiComboQuotes.length}
+   :{venue:'Kalshi combo/exotic series',ok:false,count:newKalshiComboQuotes.length,
+     error:`failed series: ${kalshiCombo.failedSeries.join(', ')}`}
  ];
  const eventJoinFeeds:FeedStatus[]=[
   kalshiEvents.ok
@@ -174,6 +213,7 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
   ...(polymarketEvents.ok?polymarketEvents.events:[])
  ];
  const {quotes,reclassifiedCount}=applyEventCategoryJoin(rawQuotes,buildEventCategoryIndex(events));
+ const comboQuotes=quotes.filter(q=>q.comboLegs&&q.comboLegs.length>0);
  const generatedAt=new Date().toISOString();
  const cryptoSpotFeed:FeedStatus=cryptoSpot.ok
   ?{venue:'CoinGecko (crypto spot)',ok:true,count:Object.keys(cryptoSpot.prices).length}
@@ -189,7 +229,7 @@ export async function runLiveScan(fees:FeeModel=DEFAULT_FEES):Promise<ScanReport
    quotesAdded:newEventMarketQuotes.length
   },
   cryptoSpotFeed,
-  opportunities:scanAllStrategies(quotes,fees,cryptoSpot.prices,generatedAt),
+  opportunities:scanAllStrategies(quotes,fees,cryptoSpot.prices,generatedAt,comboQuotes,kalshiQuotesByTicker),
   quotes
  };
 }

@@ -9,7 +9,7 @@
 // see singleVenueOverround.ts, which needs a genuine two-sided order book
 // (a CLOB-level feed) to be useful, and will simply not fire without one.
 
-import type {ContractQuote,MarketCategory} from '../types';
+import type {ComboLeg,ContractQuote,MarketCategory} from '../types';
 import {classifyMarketCategory} from '../categoryClassifier.ts';
 
 export type KalshiMarket={
@@ -21,6 +21,15 @@ export type KalshiMarket={
  yes_sub_title?:string;
  yes_bid_dollars?:string|number;
  yes_ask_dollars?:string|number;
+ /** Confirmed live, 2026-12-30 (kalshi-combo-legs-check.yml), present on
+  * KXMVECROSSCATEGORY combo markets alongside the yes_*_dollars fields —
+  * not confirmed yet on ordinary single-leg markets, so this is captured
+  * opportunistically (see normalizeKalshiMarkets) rather than assumed
+  * universal. This is the real two-sided quote comboExoticNoMispricing.ts
+  * needs to price buying NO on a combo; the older yes-side-only limitation
+  * noted below still applies wherever these fields are absent. */
+ no_bid_dollars?:string|number;
+ no_ask_dollars?:string|number;
  last_price_dollars?:string|number;
  volume_fp?:string|number;
  open_interest_fp?:string|number;
@@ -34,6 +43,14 @@ export type KalshiMarket={
  floor_strike?:number;
  cap_strike?:number;
  strike_type?:string;
+ /** Combo/parlay (KXMVECROSSCATEGORY) structure — confirmed live,
+  * 2026-12-30, kalshi-combo-legs-check.yml. Each entry names the exact
+  * single-market ticker and side that has to hit; allowed_leg_misses=0
+  * means every leg must hit (a strict all-legs parlay) — a value above 0
+  * (some slack allowed) is a materially different payoff structure that
+  * this project doesn't model (see comboExoticNoMispricing.ts). */
+ mve_selected_legs?:{event_ticker?:string;market_ticker?:string;side?:string}[];
+ allowed_leg_misses?:number;
 };
 
 export type KalshiMarketsResponse={
@@ -88,6 +105,18 @@ export function normalizeKalshiMarkets(payload:KalshiMarketsResponse):ContractQu
   const strikePrice=numberValue(row.floor_strike??row.cap_strike);
   if(strikePrice!==undefined)quote.strikePrice=strikePrice;
   if(row.strike_type==='greater_or_equal'||row.strike_type==='less_or_equal')quote.strikeType=row.strike_type;
+  // Opportunistic: only confirmed present on combo markets so far (see
+  // KalshiMarket's header comment above) -- captured whenever given rather
+  // than assumed universal, same >0 pattern as yesBid/yesAsk.
+  const noAsk=numberValue(row.no_ask_dollars);
+  if(noAsk!==undefined&&noAsk>0)quote.noAsk=noAsk;
+  if(Array.isArray(row.mve_selected_legs)&&row.mve_selected_legs.length>0){
+   const legs:ComboLeg[]=row.mve_selected_legs
+    .filter(leg=>leg.event_ticker&&leg.market_ticker&&(leg.side==='yes'||leg.side==='no'))
+    .map(leg=>({eventTicker:String(leg.event_ticker),marketTicker:String(leg.market_ticker),side:leg.side as'yes'|'no'}));
+   if(legs.length>0)quote.comboLegs=legs;
+  }
+  if(typeof row.allowed_leg_misses==='number')quote.allowedLegMisses=row.allowed_leg_misses;
   return quote;
  }).filter(q=>q.title&&(q.yesBid!==undefined||q.yesAsk!==undefined));
 }

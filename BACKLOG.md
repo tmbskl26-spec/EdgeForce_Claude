@@ -269,3 +269,80 @@ those games were played:
   more likely to exist (e.g. same-day, not two days after). Worth
   re-running this same check next time Vegas or Anaheim play, rather than
   treating this MISS as a defect.
+
+## 10. Combo/exotic (KXMVECROSSCATEGORY) NO-side mispricing — Kalshi only — **BUILT (v1)**
+
+Scope change, 2026-12-29/30: the user explicitly lifted this project's
+standing "no combos" rule for one specific, narrowly-scoped feature —
+confirmed directly after being asked, since that rule had been repeated and
+unreversed for the whole life of this project. Two things stayed fixed
+regardless of that change, because they're separate rules, not the same
+one: **RFQ is still categorically excluded** (Kalshi's request-for-quote
+mechanism needs real signed API credentials and real trade execution, with
+zero public visibility into quotes — confirmed directly from
+`docs.kalshi.com`'s `get-rfq-quote` endpoint spec, which lists
+`KALSHI-ACCESS-KEY`/`SIGNATURE`/`TIMESTAMP` as required headers and no
+public/anonymous read path at all), and **detect-and-alert only / paper-only
+/ no credentials** still applies to everything this strategy does. What
+*is* in scope: Kalshi's combo/parlay markets (`KXMVECROSSCATEGORY`) also
+trade on the ordinary public order book, zero-key, same as every other
+feed here — that's what this strategy reads.
+
+**User's exact requirement:** bet NO only, never YES, on combos/parlays/
+exotics with a minimum of 3 legs, only flagged when the expected probability
+favors NO after fees — not a blanket bias toward NO.
+
+**Structure, confirmed live (2026-12-30, `kalshi-combo-legs-check.yml`,
+run 52693035788):** each `KXMVECROSSCATEGORY` market's raw
+`mve_selected_legs` array names the exact single-market ticker and side
+("yes"/"no") that has to hit for that leg to count, and `allowed_leg_misses`
+says how much slack is allowed (0 = every leg must hit, a strict all-legs
+parlay). The combo market itself only ever quotes ONE combined
+yes/no price for the whole basket — there's no per-leg pricing inside the
+combo object — but `no_bid_dollars`/`no_ask_dollars` ARE present on these
+markets (not previously captured; `kalshi.ts`'s `KalshiMarket` type and
+`normalizeKalshiMarkets` now parse them, alongside `comboLegs` and
+`allowedLegMisses`, onto `ContractQuote`).
+
+**v1 design (`strategies/comboExoticNoMispricing.ts`):**
+1. Only combos with `allowedLegMisses===0` and >=3 legs are considered —
+   anything else is skipped as an unmodeled payoff structure, not guessed.
+2. Each leg's own ticker is looked up among the OTHER Kalshi quotes already
+   fetched the same scan run (`runner.ts` now builds a `kalshiQuotesByTicker`
+   map for this) — NOT a fresh per-leg network call. A combo with any leg
+   missing from that map is skipped entirely (incomplete leg coverage),
+   rather than estimated from a partial read.
+3. Each leg's hit probability is modeled as that leg's own current mid
+   price (an estimate, not a venue-quoted probability); the combo's modeled
+   YES probability is the PRODUCT of all legs' probabilities — an
+   **independence assumption that is very often wrong in practice**
+   (correlated games, same-slate weather/script correlation). The one
+   correlation check this can run mechanically — two legs sharing the same
+   underlying `event_ticker` — downgrades the result to
+   `status: 'requires_manual_verification'` instead of `'candidate'`;
+   correlation between *different* events is not detected at all. Treat
+   this as a real, unquantified source of error, not a formality.
+4. Only ever emits a NO-side opportunity, and only when the combo's quoted
+   NO ask (plus the same flat `takerFeeRate` approximation every other
+   strategy here uses — not yet checked against Kalshi's real documented
+   per-series combo fee schedule, which the user's multi-AI collaboration
+   doc has separately flagged as something to verify exactly, not assume)
+   is cheaper than the modeled NO probability.
+
+**Not yet done / explicitly out of scope for v1:**
+- Exact combo-series fee schedule (quadratic rounding, per-series
+  exceptions) hasn't been looked up and compared against the flat
+  `takerFeeRate` approximation this reuses from every other strategy here —
+  worth doing before trusting an edge number near the margin.
+- No live confirmation yet that this has actually fired on a real scheduled
+  scan (the diagnostic workflow confirmed the raw shape exists; a live
+  `scan.yml` run with real volume behind a 3+-leg combo hasn't been
+  inspected yet).
+- Leg-coverage will often be incomplete in practice (many legs' series
+  aren't series this project otherwise fetches — e.g. `KXEPLSPREAD`,
+  `KXITFMATCH`, `KXLALIGAGAME` seen in the live sample aren't scanned
+  standalone) — most combos are expected to be skipped for this reason
+  alone until/unless leg-ticker coverage is deliberately widened.
+- This is new and unvalidated against any real settled outcome — same
+  caveat this project applies to every strategy's first live run, but
+  doubly true here given the independence assumption above.

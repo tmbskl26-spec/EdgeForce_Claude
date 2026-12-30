@@ -301,7 +301,10 @@ your Netlify account — not something this sandbox has credentials for.
 
 ## Status
 
-4 of 7 backlog strategies built and tested, wired to live public feeds.
+7 of 10 backlog strategies built and tested, wired to live public feeds
+(#1-4, #8, #9, #10 — see `BACKLOG.md` #10 for the Kalshi-only, NO-side-only
+combo/exotic strategy added 2026-12-30, and its scope carve-out from this
+project's standing no-combos rule).
 See `BACKLOG.md` for what's built, what's next, and why.
 
 Pagination fixed for both feeds (Kalshi cursor-paginated, Polymarket

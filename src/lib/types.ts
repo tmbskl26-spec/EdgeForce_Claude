@@ -42,9 +42,24 @@ export type ContractQuote={
   * ('less_or_equal'). Paired with strikePrice; see
   * strategies/cryptoStrikeMispricing.ts for the one place this is used. */
  strikeType?:'greater_or_equal'|'less_or_equal';
+ /** One leg of a Kalshi multivariate-event (combo/parlay) market —
+  * confirmed live, 2026-12-30, kalshi-combo-legs-check.yml: each
+  * KXMVECROSSCATEGORY market's raw `mve_selected_legs` array names the
+  * exact single-market ticker and side ("yes"/"no") that has to hit for
+  * that leg to count. Only set on combo quotes themselves; see
+  * strategies/comboExoticNoMispricing.ts for the one place this is read. */
+ comboLegs?:ComboLeg[];
+ /** Kalshi's raw `allowed_leg_misses` on a combo market — how many legs
+  * may fail and the combo still pays out. comboExoticNoMispricing.ts only
+  * models the strict all-legs-must-hit case (0); anything else is treated
+  * as unmodeled rather than guessed at. */
+ allowedLegMisses?:number;
  analyticsOnly:true;
  executionEnabled:false;
 };
+
+/** See ContractQuote.comboLegs. */
+export type ComboLeg={eventTicker:string;marketTicker:string;side:'yes'|'no'};
 
 export type FeeModel={
  /** Flat taker fee rate applied to each leg's notional (e.g. 0.01 = 1%). */

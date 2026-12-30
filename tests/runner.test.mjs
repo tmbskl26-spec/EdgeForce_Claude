@@ -27,6 +27,10 @@ const cryptoStrikeUrl=toDataUrl(transpile(
  read('../src/lib/strategies/cryptoStrikeMispricing.ts')
   .replace("import type {ContractQuote,Opportunity} from '../types';\n","")
 ));
+const comboExoticUrl=toDataUrl(transpile(
+ read('../src/lib/strategies/comboExoticNoMispricing.ts')
+  .replace("import type {ContractQuote,FeeModel,Opportunity} from '../types';\n","")
+));
 
 let runnerSource=read('../src/lib/runner.ts');
 runnerSource=runnerSource
@@ -43,7 +47,8 @@ runnerSource=runnerSource
  .replace("from './strategies/crossVenueArbitrage.ts'","from '"+crossVenueUrl+"'")
  .replace("from './strategies/singleVenueOverround.ts'","from '"+overroundUrl+"'")
  .replace("from './strategies/calendarTermStructure.ts'","from '"+calendarUrl+"'")
- .replace("from './strategies/cryptoStrikeMispricing.ts'","from '"+cryptoStrikeUrl+"'");
+ .replace("from './strategies/cryptoStrikeMispricing.ts'","from '"+cryptoStrikeUrl+"'")
+ .replace("from './strategies/comboExoticNoMispricing.ts'","from '"+comboExoticUrl+"'");
 
 const {scanAllStrategies,categoryBreakdownOf,DEFAULT_FEES}=await import(toDataUrl(transpile(runnerSource)));
 
@@ -51,7 +56,7 @@ const quote=(venue,category,title,overrides={})=>({
  id:venue+':'+title,venue,category,title,expiresAt:'2026-12-31',analyticsOnly:true,executionEnabled:false,...overrides
 });
 
-test('scanAllStrategies runs every automatic strategy and returns all four keys',()=>{
+test('scanAllStrategies runs every automatic strategy and returns all five keys',()=>{
  const cheap=quote('Kalshi','CRYPTO','Will Bitcoin be above $100,000 on Dec 31?',{yesAsk:.30,yesBid:.28});
  const expensive=quote('Polymarket','CRYPTO','Bitcoin above 100k by Dec 31?',{yesAsk:.80,yesBid:.75});
  const result=scanAllStrategies([cheap,expensive],DEFAULT_FEES);
@@ -59,6 +64,7 @@ test('scanAllStrategies runs every automatic strategy and returns all four keys'
  assert.ok(Array.isArray(result.singleVenueOverround));
  assert.ok(Array.isArray(result.calendarTermStructure));
  assert.ok(Array.isArray(result.cryptoStrikeMispricing));
+ assert.ok(Array.isArray(result.comboExoticNoMispricing));
  assert.equal(result.crossVenueArbitrage.length,1);
 });
 
@@ -68,6 +74,7 @@ test('scanAllStrategies finds nothing when quotes are empty or non-overlapping',
  assert.deepEqual(result.singleVenueOverround,[]);
  assert.deepEqual(result.calendarTermStructure,[]);
  assert.deepEqual(result.cryptoStrikeMispricing,[]);
+ assert.deepEqual(result.comboExoticNoMispricing,[]);
 });
 
 test('scanAllStrategies wires cryptoSpotPrices/now through to cryptoStrikeMispricing',()=>{

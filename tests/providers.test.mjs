@@ -89,6 +89,39 @@ test('normalizeKalshiMarkets drops a part that is a strict prefix of another kep
  assert.equal(quotes[0].title,'Ayo Dosunmu: 30+ points');
 });
 
+test('normalizeKalshiMarkets parses combo legs, allowed_leg_misses, and a real no_ask_dollars (live combo-market shape, 2026-12-30)',()=>{
+ const quotes=normalizeKalshiMarkets({markets:[
+  {
+   ticker:'KXMVECROSSCATEGORY-X',title:'yes Auburn,yes Kentucky,yes Nebraska',
+   yes_bid_dollars:'0.02',yes_ask_dollars:'0.04',
+   no_bid_dollars:'0.95',no_ask_dollars:'0.97',
+   allowed_leg_misses:0,
+   mve_selected_legs:[
+    {event_ticker:'KXNCAAFGAME-A',market_ticker:'KXNCAAFGAME-A-AUB',side:'yes'},
+    {event_ticker:'KXNCAAFGAME-B',market_ticker:'KXNCAAFGAME-B-UK',side:'yes'},
+    {event_ticker:'KXNCAAFGAME-C',market_ticker:'KXNCAAFGAME-C-NEB',side:'yes'}
+   ]
+  }
+ ]});
+ assert.equal(quotes.length,1);
+ assert.equal(quotes[0].noAsk,0.97);
+ assert.equal(quotes[0].allowedLegMisses,0);
+ assert.deepEqual(quotes[0].comboLegs,[
+  {eventTicker:'KXNCAAFGAME-A',marketTicker:'KXNCAAFGAME-A-AUB',side:'yes'},
+  {eventTicker:'KXNCAAFGAME-B',marketTicker:'KXNCAAFGAME-B-UK',side:'yes'},
+  {eventTicker:'KXNCAAFGAME-C',marketTicker:'KXNCAAFGAME-C-NEB',side:'yes'}
+ ]);
+});
+
+test('normalizeKalshiMarkets leaves comboLegs/allowedLegMisses/noAsk unset for an ordinary (non-combo) market',()=>{
+ const quotes=normalizeKalshiMarkets({markets:[
+  {ticker:'KXNBAPTS-X',title:'Ayo Dosunmu: 30+ points',yes_bid_dollars:'0.06',yes_ask_dollars:'0.09'}
+ ]});
+ assert.equal(quotes[0].comboLegs,undefined);
+ assert.equal(quotes[0].allowedLegMisses,undefined);
+ assert.equal(quotes[0].noAsk,undefined);
+});
+
 test('normalizePolymarketMarkets reads bestBid/bestAsk, classifies category, and filters unquoted rows',()=>{
  const quotes=normalizePolymarketMarkets([
   {id:'1',question:'Will Bitcoin be above $100,000?',category:'Crypto',bestBid:'0.40',bestAsk:'0.44',
